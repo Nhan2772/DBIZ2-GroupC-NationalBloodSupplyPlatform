@@ -157,7 +157,7 @@ Data group (W0 Table 4): **Blood request & shipment records** (ILF).
 - [x] All five states are filled in.
 - [x] Every navigation target is a Screen ID that exists in the Screen List.
 - [x] Every element that displays data names the field it displays.
-- [x] Every linked FR exists in the Function List (FR-01-02, FR-01-03, FR-04-03). AD-UC-08 v0.6 opens a pending request from this screen.
+- [x] Every linked FR exists in the Function List (FR-01-02, FR-01-03, FR-04-03). AD-UC-08 v0.8 opens a pending request from this screen.
 
 ## Changes in v2.2 (21/11/2026)
 

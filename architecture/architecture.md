@@ -222,7 +222,7 @@ visible.
 
 | # | Input | Finding | Handling | Status |
 |---|---|---|---|---|
-| 1 | CVCA | NBC reports performance results to NIHBT, but no use case produces reports. | StR-08 withdrawn on 2026-11-29. Record "Reports to MoH/NIHBT" as Won't-have in W0 Table 3; the data stays in the NBSP database for a later release. | Open (W0 row) |
+| 1 | CVCA | NBC reports performance results to NIHBT, but no use case produces reports. | StR-08 withdrawn on 2026-11-29. Record "Reports to MoH/NIHBT" as Won't-have in W0 Table 3; the data stays in the NBSP database for a later release. | Closed 29/11/2026 |
 | 2 | CVCA | Donors, NIHBT, Viettel and VNPT exchange donor, campaign and HIS/LIS data with NBC, but no use case uses it. | Out of scope for release 1: the BMS stays the source for donation (W0 Table 3, row 1); forecasting uses accepted demand data and NBC allocation history (FR-03-05). No second adapter. | Closed |
 | 3 | Context Diagram | Thresholds need a configuration path. | Set by the NBSP administrator at deployment (W0 Table 3, UI Conventions OQ-07); Context v4.1 has no "configure threshold" flow. | Closed |
 | 4 | Context Diagram | Which alerts hospitals receive. | Hospitals get verification requests only; no dispatch message, no low-stock alerts (ADR-006, W0 Table 3). | Closed |
@@ -232,9 +232,9 @@ visible.
 | 8 | W1 | Account administration, password reset, configuration values (SyR-17) and manual dispatch record (SyR-18) have no FR or estimate. | Add FR-04-06 (administer accounts and configuration) and FR-01-10 (record manual dispatch) to W1, or record them as Won't-have; re-run W2/W5. | Open |
 | 9 | Context Diagram | ADR-006 names an external Email service, but Context v4.1 shows only the BMS. | Add "Email service" as an external system with the flow "notification emails" (NBSP → Email service). | Open |
 | 10 | W1, W6 | ADR-006 promises email INT work and a running cost; W1 has no email INT row and W6 has only the general 12 % running cost. | Add an INT row (email service integration, templates, bounce handling) to W1, and the email subscription to W6 or note that it sits inside the 12 %. | Open |
-| 11 | W0 | ADR-001 asks for "Native mobile app" as Won't-have; W0 Table 3 has no such row, and the row "Regenerating a rejected forecast item" appears twice. | Add the native-app row; delete the duplicate. | Open |
+| 11 | W0 | ADR-001 asks for "Native mobile app" as Won't-have; W0 Table 3 has no such row, and the row "Regenerating a rejected forecast item" appears twice. | Add the native-app row; delete the duplicate. | Closed 29/11/2026 |
 | 12 | Use Case Diagram, SDs | `use-case-diagram.md` says SD lifelines are the elements of the physical design, but every SD uses one "NBSP Backend" lifeline. | Either change that sentence to "analysis-level lifelines", or split the backend lifeline in SD-UC-08, SD-UC-11, SD-UC-15 and SD-UC-17 into the modules of section 4. | Open |
-| 13 | README | README says the `adr/` directory does not exist, and its numbering caution refers to the old `F-xx` functions. | Update README: `adr/` exists (ADR-001 to ADR-010); architecture functions are now `SF-xx`. | Open |
+| 13 | README | README says the `adr/` directory does not exist, and its numbering caution refers to the old `F-xx` functions. | Update README: `adr/` exists (ADR-001 to ADR-010); architecture functions are now `SF-xx`. | Closed 29/11/2026 |
 | 14 | Section 2.2 | NFR targets are proposed, not agreed with NBC. | Confirm or change each Proposed value; add the agreed ones to W1 as NC rows where they need work. | Open |
 | 15 | Section 5 | ADR-008, ADR-009, ADR-010 and the r2/r3 amendments are Proposed. | Team review; set each to Accepted or Rejected and record it in the ADR's revision history. | Open |
 

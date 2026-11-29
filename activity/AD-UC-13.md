@@ -14,7 +14,7 @@
 | Failure end state(s) | (a) No record is flagged: the period is Finalised with nothing to decide. (b) A record is still unresolved at the forecast cut-off: it is excluded from forecasting and flagged, then the period is Finalised |
 | FRs covered | `FR-03-02` · `FR-03-03` · `FR-03-08` · `FR-04-04` · cross-reference `FR-03-04` (UC-14) · `FR-04-03` not drawn (precondition, non-countable) |
 | Business rules applied | Initial anomaly detection rules from the UC list: Missing Data, Invalid Value, Spike, Inconsistency, Duplicate, Late Entry (no BR IDs yet; final rules are open question 2). One verification request per record (proposed, open question 12) |
-| Version / status | v0.9 · Draft (29/11/2026: changes after lecturer review: one end node, loop check merged into d1, Overdue branch removed, analyst no longer waits for the hospital. FR-03-03 wording to be re-approved, open question 13) |
+| Version / status | v0.10 · Draft (29/11/2026: v0.9 changes after lecturer review: one end node, loop check merged into d1, Overdue branch removed, analyst no longer waits for the hospital. v0.10: reading note on why the analyst decides after a hospital response; FR-03-03 EARS v4 written in W1, open question 13) |
 | Author | Owner of F-03 in W0 (name to confirm) |
 
 ## 1. Diagram
@@ -67,6 +67,7 @@ Reading notes:
 - **d1 is both the entry check and the loop exit.** On the first pass it answers "is any record flagged?"; after each decision it answers "is any record still unresolved?". A record is "awaiting decision" when it is flagged and has no final status and is not Pending Verification, or when its verification result has come back.
 - **The analyst does not wait for the hospital.** After s5 the flow goes back to m1 and the analyst carries on with the next record. When the result comes back, the record appears again in the review list with the hospital response (UC-14 notifies the analyst). The analyst decides on it at the same a2/d2 step.
 - **Waiting (w1)** happens only when every other record is decided and only Pending Verification records are left.
+- **Why the analyst still decides after the hospital responds** (lecturer question: "the result is recorded, why validate again?"). It is not a second validation: the anomaly rules are not run again (open question 11) and verification cannot be requested again (guard of d2). It is one short decision on a record the analyst already reviewed, now with the hospital's answer next to it. The hospital only gives information (confirms, corrects or adds a note) and does not set the record status (AD-UC-14); the analyst is accountable for the data that goes into the forecast, and a corrected value can still be unusual (for example 40 corrected to 4 when the recent level is about 12).
 - **No separate Overdue branch.** For the analyst, the result is either "hospital responded" or "no response". The deadline and the Overdue state of the request belong to AD-UC-14. With no response the analyst accepts with a note (for example "no hospital response") or excludes.
 - **No repeated requests.** The `[request verification]` guard is offered only if the record has not been sent for verification before, so a record cannot loop between the analyst and the hospital (open question 12).
 - **Dashed arrows are signals, not control flow.** s5 sends the request that starts AD-UC-14; AD-UC-14 sends back the result that w1 (or the review list) receives. The hospital lane has no flow final because its activity is drawn and ended in AD-UC-14.
@@ -139,8 +140,8 @@ Reading notes:
 | 9 | [NEEDS CLARIFICATION: should the analyst be able to accept or exclude several flagged records at once (for example all records flagged "Late Entry" in the selected range)? If yes, a new FR is needed and each record still gets its own audit record] To: client and integrator | No | One decision per record, as drawn |
 | 10 | [NEEDS CLARIFICATION: should NBSP remind the analyst before the forecast cut-off that N flagged records are still unresolved? If yes, how long before the cut-off?] To: client | No | No reminder; unresolved records are excluded at the cut-off (FR-03-08) |
 | 11 | [NEEDS CLARIFICATION: when the hospital corrects a value, should NBSP re-run the anomaly rules on the new value and show the result to the analyst? Depends on question 2] To: integrator (check with the owner of UC-14) | No | Corrected value is shown with the prior value kept in audit; no automatic re-check |
-| 12 | [NEEDS CLARIFICATION: may a record be sent for verification only once? v0.9 assumes yes to avoid repeated requests. Confirm and add it to FR-03-03] To: client | No | Once per record, as drawn in the guard of d2 |
-| 13 | [NEEDS CLARIFICATION: re-approve FR-03-03 as EARS v4: "When a verification result is received (hospital response or no response by the deadline), the analyst shall accept or exclude the record", replacing the separate overdue decision of EARS v3] To: integrator | No | v0.9 drawn as EARS v4 |
+| 12 | [NEEDS CLARIFICATION: may a record be sent for verification only once? v0.9 assumes yes to avoid repeated requests. Confirm] To: client | No | Once per record, as drawn in the guard of d2; written into W1 FR-03-03 EARS v4 on 29/11/2026 |
+| 13 | RESOLVED 29/11/2026: W1 FR-03-03 rewritten as EARS v4 (verification result returned to the review, note required to accept without hospital response, verification once per record), replacing the separate overdue decision of EARS v3. Integrator approves by merging the change | No | EARS v4 |
 | 14 | [NEEDS CLARIFICATION: when the analyst accepts a record that the hospital corrected, is the corrected value the one used for forecasting?] To: client | No | Yes: the corrected value is used; the prior value stays in the audit record |
 | 15 | [NEEDS CLARIFICATION: must the hospital response deadline always end before the forecast cut-off? If the cut-off comes first, the record is excluded while the request is still Open] To: client and integrator | No | Deadline configured to end before the cut-off; s7 still excludes any record left Pending Verification |
 
@@ -156,7 +157,7 @@ Reading notes:
 | Every system action cites an FR | Pass on reading (h1 is a call to AD-UC-14; w1 cites FR-03-04 as a cross-reference) |  |  |
 | Every FR of this use case appears in the diagram | 4 of 4 (FR-03-02, FR-03-03, FR-03-08, FR-04-04); FR-03-04 is a cross-reference; FR-04-03 is not drawn (precondition) |  |  |
 | Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass (UC list names approved) |  |  |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | To update: SD-UC-13 must drop the Overdue alt and show the analyst continuing after the request (loop over records, cut-off) |  |  |
+| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass: SD-UC-13 v2 (29/11/2026) has the loop over records, the three decisions, the returned result and the cut-off in `par` |  |  |
 | AI critic prompt run, findings resolved or logged as open questions | To be run by the author |  |  |
 
 ---

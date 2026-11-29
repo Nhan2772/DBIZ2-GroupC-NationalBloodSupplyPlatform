@@ -118,7 +118,7 @@ Only the image and Screen Spec **naming patterns** are illustrated above: some s
 | Activity diagram | `AD-UC-nn` | `AD-UC-15` | `activity/AD-UC-15.md` |
 | Screen | `S-Fxx-nn` | `S-F03-04` | Screen List |
 | Screen-local rule | `SR-nnn` or the spec's local convention | `SR-001` | The relevant Screen Spec |
-| Architecture decision | `ADR-nnn`, where referenced | `ADR-001` | Architecture §5; dedicated `adr/` directory not yet present |
+| Architecture decision | `ADR-nnn`, where referenced | `ADR-001` | Architecture §5 and `architecture/adr/ADR-001` to `ADR-010` |
 
 The traceability direction is:
 
@@ -132,7 +132,7 @@ Stakeholder requirement (StR)
     → Wireframes and acceptance tests
 ```
 
-**Numbering caution:** the local `F-xx` labels in *Architecture §3 (Functional design)* describe subfunctions and do **not** match the four business features `F-01`–`F-04` in **W0 Table 2**. For feature ownership and `FR-xx-yy` prefixes, always use **W0/W1**. Do not conflate these two numbering schemes.
+**Numbering caution:** *Architecture §3 (Functional design)* numbers its system functions `SF-xx`; they are **not** the four business features `F-01`–`F-04` in **W0 Table 2**. For feature ownership and `FR-xx-yy` prefixes, always use **W0/W1**. Do not conflate these two numbering schemes.
 
 ## 5. Common workflows for editing and building
 
@@ -171,7 +171,7 @@ This section is an **audit snapshot of `main` on 22 November 2026**, not an appr
 | Project | `project/project-brief.md` | Present. There is no separate decision log: decisions live in the W0 business rules, W1 acceptance criteria, the ADRs and the resolved open questions of each document. |
 | Context | `context/cvca.md`, `context/context-diagram.md` | Present. |
 | Use cases | `use-case/use-case-diagram.md`, `SD-UC-01.md` through `SD-UC-17.md` | Present; diagram content still needs normal review and trace checks. |
-| Architecture | `architecture/architecture.md` | Present. It refers to an `architecture/adr/` directory that does **not** exist on `main`; decisions appear in Architecture §5. |
+| Architecture | `architecture/architecture.md`, `architecture/adr/ADR-001` to `ADR-010` | Present. ADR-008, ADR-009, ADR-010 and some amendments are still Proposed (Architecture §6, open point 15). |
 | Function List | W0, W1, W2, W4, W5, W6 | All six current filenames exist as mapped in section 2. **W4 effective priorities** govern scope. |
 | Activity diagrams | `activity-index.md` and **10 `AD-UC-xx.md` files** | Present. The Activity Index contains stale feature-number references and historical “open” findings; reconcile against current W0/W1 before treating its rows as authoritative. |
 | External design | `usage-flow.md`, `screen-list.md`, `screen-transition.md`, `ui-conventions.md` | Present; Screen List declares **13 screens**. |

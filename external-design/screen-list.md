@@ -26,7 +26,6 @@ Note on S-F01-02: the request list is not a separate FR. It is counted inside FR
  
 | Modal | Opened from screen | Purpose |
 |---|---|---|
-| Confirm approve & dispatch | S-F01-04 | Shows the request ID, the number and blood type of the selected units and the ETA, and asks the Dept to confirm; on confirm NBSP reserves the units in the Blood Management Software and sets the request to Dispatched (FR-01-03, AD-UC-08 section 5) |
 | Not approve request | S-F01-04 | Choose the reason (No eligible stock, Request data incorrect, Cancelled by hospital, Other + note) and confirm Not approved (FR-01-09, BR-02) |
  
 ## What is deliberately not a screen

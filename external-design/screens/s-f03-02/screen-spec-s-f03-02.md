@@ -13,7 +13,7 @@
 | Frame size | **1440 × 1024 px**, desktop, 1× (no mobile mockup) |
 | Mockup images | `img/s-f03-02-{default,empty,loading,error,success}.png` and each corresponding `-numbered.png` (10 PNG) |
 | Design reference | **Canonical screen `external-design/screens/s-f01-01`** (same outer layout); project UI Conventions v2.0 |
-| Version | v3.1 · 21/11/2026 |
+| Version | v3.2 · 29/11/2026 (AD-UC-13 v0.10, SD-UC-13 v2, FR-03-03 EARS v4) |
 | Status | Draft — pending group review |
 
 ## 1. Purpose
@@ -82,11 +82,11 @@ Every number refers to a visible element or UI group; English terms in the spec 
 | 17 | Chi tiết bản ghi | Support card | Record context: hospital, day, blood group | Yes | Right card reuses form/card style of S-F01-01. |
 | 18 | Trạng thái bản ghi | Status chip | UI anomaly flag / request `Overdue` / record `Pending Verification` | If record | Distinguish the anomaly flag, the verification-request Overdue state and the demand-record Pending Verification state; do not combine them into one database status. |
 | 19 | Các chỉ số bản ghi | Read-only key/value | Hospital, blood group, used units, patient count, planned demand | If selected | Must match selected `record.id`. |
-| 20 | Lý do cần xem xét | Warning notice | `flag_reason` or overdue explanation supplied by system | If flagged | Does not invent anomaly threshold. |
-| 21 | Ghi chú quyết định | Textarea | `decision.note` | Conditional | Required for Overdue acceptance; otherwise per W1. |
-| 22 | Chấp nhận bản ghi | Primary button | `decision.action=accept` | If eligible | Overdue branch requires non-empty note; no save when validation fails. |
+| 20 | Lý do cần xem xét | Warning notice | `flag_reason`; for a record returned from verification, also the hospital response (`verification.response_type`, corrected value with the prior value, note) or "Bệnh viện không phản hồi" | If flagged | Does not invent anomaly threshold. |
+| 21 | Ghi chú quyết định | Textarea | `decision.note` | Conditional | Required to accept a record whose verification ended without hospital response; otherwise optional (FR-03-03 v4). |
+| 22 | Chấp nhận bản ghi | Primary button | `decision.action=accept` | If eligible | Without hospital response a non-empty note is required; no save when validation fails. |
 | 23 | Loại khỏi dự báo | Secondary button | `decision.action=exclude` | If eligible | Store Excluded + audit; no automatic forecast publish. |
-| 24 | Yêu cầu xác minh | Secondary button | `decision.action=request_verification` | If eligible | Create request, mark Pending Verification and notify Hospital via the verification email; prevent duplicate requests while one is pending (if enforced by backend; not a new state). |
+| 24 | Yêu cầu xác minh | Secondary button | `decision.action=request_verification` | If eligible | Create request, mark Pending Verification and notify Hospital via the verification email. Shown only if the record was never sent for verification (FR-03-03 v4, AD-UC-13 guard of d2); hidden on a returned record. While the record is Pending Verification the panel shows "Đang chờ bệnh viện phản hồi" instead of the three actions. |
 
 ### 3.3. State-specific elements
 
@@ -120,7 +120,7 @@ Every number refers to a visible element or UI group; English terms in the spec 
 | 3 | Filters | Select hospital, dates, blood group | Updates temporary selections; validates scope. | Stays |
 | 4 | Áp dụng bộ lọc | Click | Retrieve demand data / flags for selected scope; Loading → Default or Empty. | Stays |
 | 5 | Table row “Xem” | Click | Loads matching record into right card. | Stays |
-| 6 | Chấp nhận bản ghi | Click | Stores Accepted + audit if conditions met; missing overdue note → Error. | Stays |
+| 6 | Chấp nhận bản ghi | Click | Stores Accepted + audit if conditions met; missing note on a record without hospital response → Error. | Stays |
 | 7 | Loại khỏi dự báo | Click | Stores Excluded + audit; record excluded from forecast inputs. | Stays |
 | 8 | Yêu cầu xác minh | Click | Saves request and marks Pending Verification; display Success after server confirms. | Stays |
 | 9 | Pagination | Click | Returns next page of authorised filtered data. | Stays |
@@ -133,19 +133,20 @@ Every number refers to a visible element or UI group; English terms in the spec 
 | SR-13-01 | Actor must be NBC Forecasting Analyst; menu/data/action scope verified by backend. | FR-04-03 |
 | SR-13-02 | Display usage, patient counts, planned demand, flags and reasons; do not define thresholds in the frontend. | FR-03-02 |
 | SR-13-03 | Decisions apply to exactly one selected flagged record. | FR-03-03, AD-UC-13 |
-| SR-13-04 | Overdue verification can be accepted **only with note**, or excluded. | FR-03-03 v3 |
+| SR-13-04 | A record whose verification ended **without hospital response** can be accepted **only with a note**, or excluded. There is no separate overdue step: the record returns to the same review. | FR-03-03 v4, AD-UC-13 v0.10 |
 | SR-13-05 | Sending verification leaves record Pending Verification; Hospital answers later in UC-14. | FR-03-03, FR-03-04 |
 | SR-13-06 | Save action, actor, timestamp and prior/next values in audit log. | FR-04-04 |
 | SR-13-07 | Closing a period / generating Draft happens in background, not through UC-13 screen. | FR-03-08, FR-03-05 |
 | SR-13-08 | Error/Loading/Success are UI states, not new business-object statuses. | UI Conventions §3 |
-| SR-13-09 | If the selected scope has data but **no flagged records**, show ordinary records without validation actions; this is not the Empty state. | AD-UC-13 d1 (no flagged record) |
+| SR-13-09 | If the selected scope has data but **no flagged records**, show ordinary records without validation actions; this is not the Empty state. | AD-UC-13 d1 (no unresolved record) |
+| SR-13-10 | Verification can be requested **once per record**. A record returned from verification shows the hospital response (or "no response") and offers only Accept and Exclude. A record waiting for the hospital shows "Đang chờ bệnh viện phản hồi" and no actions; the analyst goes on with other records. | FR-03-03 v4, AD-UC-13 v0.10 |
 
 ## 7. Linked requirements
 
 | Requirement | Coverage on this screen |
 |---|---|
 | FR-03-02 | Filter scope, retrieve demand records and show anomaly flags/reasons. |
-| FR-03-03 | Record Accepted/Excluded/Pending Verification; require a note for Overdue acceptance. |
+| FR-03-03 | Record Accepted/Excluded/Pending Verification; verification once per record; show the returned result; require a note to accept without hospital response. |
 | FR-04-03 | Actor-scoped data and actions. |
 | FR-04-04 | Append decision audit entries. |
 | FR-03-04 / UC-14 | Hospital response is outside this screen; returning to review after verification. |
@@ -192,6 +193,13 @@ Every number refers to a visible element or UI group; English terms in the spec 
 - [x] Navigation targets exist in Screen List; no extra screen for error/success.
 - [x] Error and Success show server-state distinctions clearly.
 - [ ] Actual anomaly thresholds and deadlines to be agreed before code handoff.
+- [ ] Mockup v3.2: draw a returned record (hospital response next to the prior value, Request Verification hidden) and the "Đang chờ bệnh viện phản hồi" panel (SR-13-10).
+
+## Changes in v3.2 (29/11/2026)
+
+- Aligned with AD-UC-13 v0.10, SD-UC-13 v2 and FR-03-03 EARS v4 (lecturer feedback on UC-13): no separate overdue step; a record whose verification ended returns to the same review.
+- Elements 20 to 22 and 24, interaction 6, SR-13-04 and section 7 reworded from "Overdue" to "without hospital response"; the drawn Error state (accept without a note) stays valid.
+- New SR-13-10: verification once per record, hospital response shown on a returned record, "Đang chờ bệnh viện phản hồi" while waiting. Not drawn in the mockup yet (checklist).
 
 ## Changes in v3.1 (21/11/2026)
 

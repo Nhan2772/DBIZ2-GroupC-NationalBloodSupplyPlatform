@@ -8,17 +8,17 @@
 | Priority | Must (screen-list.md). The "Không phê duyệt yêu cầu" action serves FR-01-09, priority Should in W4 v2 |
 | Feature | F-01 Blood Ordering & Fulfillment |
 | Use cases / FRs | UC-08 · FR-01-03, FR-01-08, FR-01-09 |
-| Activity diagrams | AD-UC-08 v0.6, SD-UC-08 v3 (checked against this spec on 21/11/2026) |
+| Activity diagrams | AD-UC-08 v0.8, SD-UC-08 v4 (checked against this spec on 29/11/2026) |
 | Usage flow | NBC Dept Flow 1 "Fulfil hospital blood requests": S-F01-03 → **S-F01-04** → S-F01-03 |
-| Mockup images | `img/s-f01-04-default.png`, `img/s-f01-04-empty.png`, `img/s-f01-04-loading.png`, `img/s-f01-04-error-eta.png`, `img/s-f01-04-error.png` (insufficient stock), `img/s-f01-04-error-taken.png`, `img/s-f01-04-error-not-pending.png`, `img/s-f01-04-error-bms.png`, `img/s-f01-04-error-save.png`, `img/s-f01-04-success.png`, `img/s-f01-04-success-not-approved.png`, `img/s-f01-04-modal-confirm.png`, `img/s-f01-04-modal-not-approve.png`; numbered: the same names ending in `-numbered.png` (section 2) |
+| Mockup images | `img/s-f01-04-default.png`, `img/s-f01-04-empty.png`, `img/s-f01-04-loading.png`, `img/s-f01-04-error-eta.png`, `img/s-f01-04-error.png` (insufficient stock), `img/s-f01-04-error-taken.png`, `img/s-f01-04-error-not-pending.png`, `img/s-f01-04-error-bms.png`, `img/s-f01-04-error-save.png`, `img/s-f01-04-success.png`, `img/s-f01-04-success-not-approved.png`, `img/s-f01-04-modal-not-approve.png` (`img/s-f01-04-modal-confirm.png` is no longer used since v2.3, see the changes at the end); numbered: the same names ending in `-numbered.png` (section 2) |
 | Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), 1024 px high in all states |
 | Source of the mockup | `nbsp-ui-mockups.html` v3 (21/11/2026), tab "S-F01-04" (11 states; the two modals open from the buttons, and "Xác nhận không phê duyệt" leads to the state "Success: không phê duyệt") |
-| Version | v2.2, 21/11/2026 (changes at the end of this file) |
+| Version | v2.3, 29/11/2026 (changes at the end of this file) |
 | Status | Draft |
 
 ## 1. Purpose
 
-**Shown when:** Dept staff opened a Pending request from the request queue. They check the request and the eligible NBC units, choose the units and the ETA and approve and dispatch the order, or record that the request is not approved, with a reason (UC-08).
+**Shown when:** Dept staff opened a Pending request from the request queue. They check the request and the eligible NBC units, keep or change the pre-selected units, enter the ETA and approve and dispatch the order with one click, or record that the request is not approved, with a reason (UC-08).
 
 **The user leaves this screen when:** the dispatch or the non-approval is confirmed by the server and the user presses "Quay lại hàng đợi", or the user opens the queue from the breadcrumb or another menu item, or signs out.
 
@@ -26,9 +26,9 @@
 
 ![S-F01-04 default](img/s-f01-04-default.png)
 
-**Layout:** same shell as S-F01-01. Left card: request information (read-only). Right card: eligible units with a checkbox per row, the selection counter, the ETA, the three buttons; in the success states it is replaced by the shipment summary or the decision result. The two modals open over the frame.
+**Layout:** same shell as S-F01-01. Left card: request information (read-only). Right card: eligible units with a checkbox per row, the selection counter, the ETA, the three buttons; in the success states it is replaced by the shipment summary or the decision result. The not-approve modal opens over the frame.
 
-**Numbered images:** each number is the # of the element inventory (section 3). Elements 8, 14, 18 to 23 appear only in some states or in the modals.
+**Numbered images:** each number is the # of the element inventory (section 3). Elements 8, 14, 19 to 23 appear only in some states or in the modal. Element 18 was removed in v2.3.
 
 | State or modal | Image | Numbers shown |
 |---|---|---|
@@ -43,7 +43,6 @@
 | Error: shipment not saved, reservation released | ![](img/s-f01-04-error-save-numbered.png) | 1–13, 15–17 |
 | Success (dispatched) | ![](img/s-f01-04-success-numbered.png) | 1–9, 21 |
 | Success (not approved) | ![](img/s-f01-04-success-not-approved-numbered.png) | 1–9, 23 |
-| Modal "Confirm approve & dispatch" | ![](img/s-f01-04-modal-confirm-numbered.png) | 18 |
 | Modal "Not approve request" | ![](img/s-f01-04-modal-not-approve-numbered.png) | 19 |
 
 The numbered version of each image has the same name ending in `-numbered.png`. The uncertain-result error (connection lost) is described in section 4 only.
@@ -73,11 +72,11 @@ Data groups (W0 Table 4): **Blood request & shipment records** (ILF) and **NBC i
 |---|---|---|---|---|---|
 | 9 | Request info | Card of rows | "Mã yêu cầu" `request.id`, "Bệnh viện" `hospital.name`, "Nhóm máu" `request.blood_type`, "Chế phẩm máu" `request.blood_product`, "Số lượng" `request.quantity`, "Mức độ khẩn" `request.urgency` (chip with the Vietnamese label of S-F01-03: Cấp cứu, Khẩn, Định kỳ), "Cần trước ngày" `request.needed_by`, "Lý do yêu cầu" `request.reason`, "Người liên hệ" `request.contact_name` · `request.contact_phone`, "Gửi lúc" `request.created_at`, "Trạng thái" `request.status` (chip "Đang chờ xử lý", "Đã xuất kho / đang vận chuyển" or "Không phê duyệt"; plain text "Không còn ở trạng thái Đang chờ xử lý" in that error) | Yes | read-only |
 | 10 | Eligible units | Table with a checkbox per row (caption for assistive technology) | `unit.id`, `unit.blood_type`, `unit.expiry_date` (dd/MM/yyyy), days left, from the NBC inventory snapshot; only eligible units (not expired, available, BR-04); earliest expiry first and pre-selected up to the requested quantity (BR-09). A unit that was taken meanwhile stays in the list, struck through, with "Không còn khả dụng". Unchecked boxes have a #62756B border; boxes are greyed only while locked (loading, request no longer Pending) | Yes | selected units = requested quantity (no partial dispatch) |
-| 11 | Sync note | Helper text | "Đồng bộ gần nhất: [dd/MM/yyyy HH:mm]. Hệ thống kiểm tra lại tình trạng đơn vị khi gửi điều phối." (`inventory.last_sync_at`, FR-02-05) | Yes | shown when the snapshot has a timestamp (conventions §3) |
+| 11 | Sync note | Helper text | "Đồng bộ gần nhất: [dd/MM/yyyy HH:mm]. Các đơn vị được giữ chỗ trong Blood Management Software khi bạn phê duyệt và điều phối." (`inventory.last_sync_at`, FR-02-05) | Yes | shown when the snapshot has a timestamp (conventions §3) |
 | 12 | Selection counter | Text | "Đã chọn N / Q đơn vị yêu cầu", N = selected, Q = `request.quantity` | Yes | read-only |
 | 13 | ETA | Date and time input with label and helper | label "Dự kiến đến (ETA) *"; `shipment.eta`; empty when the screen opens (the user enters it, FR-01-03); helper "Định dạng dd/MM/yyyy HH:mm, giờ Việt Nam; phải sau thời điểm hiện tại."; placeholder "dd/MM/yyyy HH:mm" when empty | Yes | valid date and time; after the current time; on error see element 22 |
 | 14 | Disabled reason | Helper text | under the buttons while "Phê duyệt và điều phối" is disabled (not loading), one text per cause (conventions §3: a disabled action says why): fewer units selected "Cần chọn đủ Q đơn vị (hiện N) để phê duyệt và điều phối."; invalid or empty ETA "Nhập ETA hợp lệ để phê duyệt và điều phối."; no eligible unit "Không có đơn vị máu hợp lệ để điều phối."; insufficient stock "Kho NBC chỉ có N / Q đơn vị [nhóm máu] hợp lệ. Có thể chọn “Không phê duyệt yêu cầu” và ghi lý do, hoặc mở lại sau lần đồng bộ tồn kho tiếp theo."; request no longer Pending "Yêu cầu không còn ở trạng thái Đang chờ xử lý nên không thể điều phối hoặc không phê duyệt." | No | shown only while the approve button is disabled |
-| 15 | Approve and dispatch | Primary button | label "Phê duyệt và điều phối"; in the loading state a spinner and "Đang điều phối…" | Yes | enabled only when N = Q and ETA is valid and the request is Pending; disabled while loading |
+| 15 | Approve and dispatch | Primary button | label "Phê duyệt và điều phối"; one click approves and dispatches, with no confirmation dialog (AD-UC-08 v0.8); in the loading state a spinner and "Đang điều phối…" | Yes | enabled only when N = Q and ETA is valid and the request is Pending; disabled while loading |
 | 16 | Not approve | Secondary (destructive) button | label "Không phê duyệt yêu cầu" | Yes | disabled while loading and when the request is no longer Pending |
 | 17 | Back to queue | Secondary button | label "Quay lại hàng đợi" | Yes | disabled while loading |
 
@@ -85,7 +84,7 @@ Data groups (W0 Table 4): **Blood request & shipment records** (ILF) and **NBC i
 
 | # | Element | Type | Content / data source | Required | Validation |
 |---|---|---|---|---|---|
-| 18 | Confirm modal | Modal (`role="dialog"`) | title "Xác nhận phê duyệt và điều phối"; request ID, number and blood type of units, ETA; helper "Hệ thống sẽ giữ chỗ các đơn vị này trong Blood Management Software và chuyển đơn sang Đã xuất kho."; buttons "Hủy" and "Phê duyệt và điều phối" | No | opened by element 15; closes with Escape without changing anything |
+| 18 | (removed in v2.3) | — | The confirmation modal "Xác nhận phê duyệt và điều phối" is removed: element 15 approves and dispatches directly (lecturer feedback on UC-08, AD-UC-08 v0.8). The number is kept so that the other numbers do not change. | — | — |
 | 19 | Not-approve modal | Modal (`role="dialog"`) | title "Nhập lý do không phê duyệt"; text "Yêu cầu [Mã yêu cầu] sẽ chuyển sang trạng thái Không phê duyệt và bệnh viện sẽ thấy lý do."; single choice of 4 reasons, none selected at first: "Không còn đủ tồn kho hợp lệ", "Dữ liệu yêu cầu không chính xác", "Bệnh viện đã hủy yêu cầu", "Khác"; note field (label "Ghi chú (bắt buộc nếu chọn Khác)", helper "Tối đa 500 ký tự."); helper "Chọn một lý do để tiếp tục." (or "Nhập ghi chú khi chọn Khác."); buttons "Hủy" and "Xác nhận không phê duyệt" | No | opened by element 16; the confirm button stays disabled until one reason is chosen (and a note when "Khác" is chosen); note at most 500 characters; closes with Escape |
 | 20 | Empty message | Message block | static: "Không có đơn vị máu hợp lệ" + "Kho NBC hiện không có đơn vị [nhóm máu] nào hợp lệ để điều phối. Có thể chọn “Không phê duyệt yêu cầu” và ghi lý do." | No | shown only in the empty state, in place of the unit table |
 | 21 | Shipment summary | Card of rows | `request.id`, `request.blood_type`, `request.quantity`, selected units with the earliest expiry date, `shipment.eta`, `request.status` (chip "Đã xuất kho / đang vận chuyển") and the primary button "Quay lại hàng đợi" | No | read-only; shown only in the dispatched success state |
@@ -98,8 +97,8 @@ Data groups (W0 Table 4): **Blood request & shipment records** (ILF) and **NBC i
 |---|---|---|
 | Default (with data) | Request info (9), eligible units (10) with the earliest-expiry units pre-selected up to the requested quantity, sync note (11), counter "Đã chọn Q / Q", ETA entered by the user, "Phê duyệt và điều phối" enabled. On opening, the ETA is empty and the button is disabled with "Nhập ETA hợp lệ để phê duyệt và điều phối." | Request is Pending and the eligible units cover the requested quantity |
 | Empty (no data) | Request info (9), the empty message (20) instead of the unit table, counter "Đã chọn 0 / Q", empty ETA, "Phê duyệt và điều phối" disabled with its reason (14); "Không phê duyệt yêu cầu" stays enabled | Request is Pending and no eligible unit of that blood type exists in the NBC inventory snapshot (FR-01-08 with zero units) |
-| Loading | Loading banner (8), unit checkboxes and ETA disabled, "Phê duyệt và điều phối" shows a spinner and "Đang điều phối…", the other buttons disabled so the order cannot be sent twice. The same disabling applies, with skeleton rows instead of the table, while the screen first loads the request and the units, and while "Xác nhận không phê duyệt" is being sent (described here, not drawn) | The user confirmed in a modal and the server has not answered, or the screen is opening |
-| Error | No change to the request or to the stock in any case below. **Invalid ETA (drawn):** no banner; red border and message (22) under the ETA, value kept, approve disabled with its reason (14). **Insufficient stock (drawn, FR-01-08):** banner "Không đủ đơn vị máu hợp lệ để điều phối. Đơn chưa được chuyển sang Đã xuất kho." (ui-conventions §4.2), counter "Đã chọn N / Q", approve disabled with the insufficient-stock reason (14); "Không phê duyệt yêu cầu" stays enabled. **Unit taken by another request (drawn, FR-01-03):** "Không thể điều phối: một đơn vị đã chọn vừa được điều phối cho yêu cầu khác. Đơn vẫn ở trạng thái Đang chờ xử lý. Vui lòng chọn lại đơn vị."; the unit is struck through and the Dept reselects. The same text covers a reservation that the Blood Management Software refuses because the unit is no longer available. **Request no longer Pending (drawn, FR-01-03, SR-001):** "Không thể điều phối: yêu cầu này không còn ở trạng thái Đang chờ xử lý. Quay lại hàng đợi để xem danh sách mới."; units, ETA, approve and not-approve locked; only "Quay lại hàng đợi" and the menu stay usable. **Blood Management Software not answering (drawn, FR-01-03):** "Chưa thể điều phối vì Blood Management Software không phản hồi. Chưa có đơn vị nào được giữ chỗ, đơn vẫn ở trạng thái Đang chờ xử lý. Vui lòng thử lại sau."; selection and ETA kept, approve enabled for a retry. A BMS answer later than the timeout (10 s, ADR-003) counts here: it is a known result from the server. **Shipment not saved (drawn, FR-01-03):** "Chưa lưu được lô hàng nên hệ thống đã hủy giữ chỗ các đơn vị. Đơn vẫn ở trạng thái Đang chờ xử lý. Vui lòng thử lại."; selection and ETA kept, approve enabled. **Uncertain result (not drawn):** "Chưa xác định được kết quả thao tác. Hãy tải lại trạng thái hiện tại trước khi thử lại." (ui-conventions §4.2); only when the connection between the browser and NBSP is lost before the server answers | ETA invalid or in the past; available units fewer than requested when opening or at the check before saving; a unit or the request changed meanwhile; the Blood Management Software refuses, errors or does not answer in time; NBSP cannot save the shipment and releases the reservation (SD-UC-08 "Save failed"); the connection is lost |
+| Loading | Loading banner (8), unit checkboxes and ETA disabled, "Phê duyệt và điều phối" shows a spinner and "Đang điều phối…", the other buttons disabled so the order cannot be sent twice. The same disabling applies, with skeleton rows instead of the table, while the screen first loads the request and the units, and while "Xác nhận không phê duyệt" is being sent (described here, not drawn) | The user clicked "Phê duyệt và điều phối" or confirmed the not-approve modal and the server has not answered, or the screen is opening |
+| Error | No change to the request or to the stock in any case below. **Invalid ETA (drawn):** no banner; red border and message (22) under the ETA, value kept, approve disabled with its reason (14). **Insufficient stock (drawn, FR-01-08):** banner "Không đủ đơn vị máu hợp lệ để điều phối. Đơn chưa được chuyển sang Đã xuất kho." (ui-conventions §4.2), counter "Đã chọn N / Q", approve disabled with the insufficient-stock reason (14); "Không phê duyệt yêu cầu" stays enabled. **Unit taken by another request (drawn, FR-01-03):** "Không thể điều phối: một đơn vị đã chọn vừa được điều phối cho yêu cầu khác. Đơn vẫn ở trạng thái Đang chờ xử lý. Vui lòng chọn lại đơn vị."; the unit is struck through and the Dept reselects. The same text covers a reservation that the Blood Management Software refuses because the unit is no longer available. **Request no longer Pending (drawn, FR-01-03, SR-001):** "Không thể điều phối: yêu cầu này không còn ở trạng thái Đang chờ xử lý. Quay lại hàng đợi để xem danh sách mới."; units, ETA, approve and not-approve locked; only "Quay lại hàng đợi" and the menu stay usable. **Blood Management Software not answering (drawn, FR-01-03):** "Chưa thể điều phối vì Blood Management Software không phản hồi. Chưa có đơn vị nào được giữ chỗ, đơn vẫn ở trạng thái Đang chờ xử lý. Vui lòng thử lại sau."; selection and ETA kept, approve enabled for a retry. A BMS answer later than the timeout (10 s, ADR-003) counts here: it is a known result from the server. **Shipment not saved (drawn, FR-01-03):** "Chưa lưu được lô hàng nên hệ thống đã hủy giữ chỗ các đơn vị. Đơn vẫn ở trạng thái Đang chờ xử lý. Vui lòng thử lại."; selection and ETA kept, approve enabled. **Uncertain result (not drawn):** "Chưa xác định được kết quả thao tác. Hãy tải lại trạng thái hiện tại trước khi thử lại." (ui-conventions §4.2); only when the connection between the browser and NBSP is lost before the server answers | ETA invalid or in the past; available units fewer than requested when the request is opened (snapshot); a unit was reserved by another request or the request changed meanwhile; the Blood Management Software refuses, errors or does not answer in time; NBSP cannot save the shipment and releases the reservation (SD-UC-08 "Save failed"); the connection is lost |
 | Success / confirmation | **Dispatched (drawn):** success banner (8), request info with status chip "Đã xuất kho / đang vận chuyển", shipment summary (21), button "Quay lại hàng đợi". **Not approved (drawn):** banner "Đã ghi nhận quyết định không phê duyệt cùng lý do.", request info with status chip "Không phê duyệt", decision result (23) with the chosen reason and note, button "Quay lại hàng đợi" | The server confirmed the dispatch (units reserved, shipment created, request Dispatched, FR-01-03), or confirmed the non-approval (FR-01-09) |
 
 ## 5. Interactions and navigation
@@ -108,9 +107,9 @@ Data groups (W0 Table 4): **Blood request & shipment records** (ILF) and **NBC i
 |---|---|---|---|---|
 | 1 | Unit checkbox (10) | click | Selects or clears that unit; updates the counter, the approve button and its reason | stays |
 | 2 | ETA (13) | enter | Stores the value and checks it (format, after the current time); if invalid, shows element 22 and the ETA reason (14); if valid, clears them | stays |
-| 3 | Approve and dispatch (15) | click | Opens the confirm modal (18) | stays |
-| 4 | Confirm modal, "Phê duyệt và điều phối" | click | Shows the loading state; re-checks that the request is still Pending and the units are still available; reserves the units in the Blood Management Software; creates the shipment and sets Dispatched (FR-01-03); else shows the matching error state (section 4) | stays (success or error state) |
-| 5 | Confirm modal, "Hủy" or Escape | click, key | Closes the modal, nothing changes | stays |
+| 3 | Approve and dispatch (15) | click | No confirmation dialog. Shows the loading state; checks that the request is still Pending; reserves the selected units in the Blood Management Software; creates the shipment and sets Dispatched (FR-01-03); else shows the matching error state (section 4) | stays (success or error state) |
+| 4 | (removed in v2.3) | — | The confirm modal no longer exists; see interaction 3 | — |
+| 5 | (removed in v2.3) | — | The confirm modal no longer exists | — |
 | 6 | Not approve (16) | click | Opens the not-approve modal (19) | stays |
 | 7 | Not-approve modal, reason and note | choose, enter | Enables "Xác nhận không phê duyệt" once a reason is chosen (and a note for "Khác") | stays |
 | 8 | Not-approve modal, "Xác nhận không phê duyệt" | click | Shows the loading state; records Not approved with the reason and note and blocks dispatch (FR-01-09); shows the not-approved success state. If the request is no longer Pending, shows that error | stays |
@@ -136,7 +135,7 @@ Data groups (W0 Table 4): **Blood request & shipment records** (ILF) and **NBC i
 | SR-008 | The screen shows "success" only after the server confirmed; while it waits, the fields and buttons are disabled so the order cannot be sent twice. | ui-conventions §3, W1 FR-01-03 (idempotency) |
 | SR-009 | State is never shown by colour alone: chips have marker and text, an error has an icon and text, a selected unit has a tick. | ui-conventions §5 |
 | SR-010 | The Dept sees only requests and data allowed for its role. | BR-06, FR-04-03 |
-| SR-011 | The unit list is a periodic snapshot and is shown with its last sync time; the system re-checks availability when the order is submitted. | FR-02-05, ui-conventions §3, SD-UC-08 |
+| SR-011 | The unit list is a periodic snapshot and is shown with its last sync time. The user does not check the stock again: when the order is submitted, the units are reserved in the Blood Management Software, which refuses a unit that is no longer available. | FR-02-05, ui-conventions §3, SD-UC-08, ADR-003 |
 | SR-012 | If NBSP cannot save the shipment after the units were reserved, the reservation is released and the request stays Pending. A Blood Management Software error or timeout blocks dispatch and keeps the request Pending. | FR-01-03, SD-UC-08, ADR-003 |
 
 ## 7. Linked requirements
@@ -172,7 +171,7 @@ Data groups (W0 Table 4): **Blood request & shipment records** (ILF) and **NBC i
 | 10 | [NEEDS CLARIFICATION: the sync note (11) is a design choice (ui-conventions §3 allows it); FR-01-03 does not ask for it. Keep?] | No | Open. Default: keep. |
 | 11 | RESOLVED 21/11/2026: AD-UC-08 v0.6 section 5 now says that the user stays on S-F01-04 (success state) and leaves with "Quay lại hàng đợi", and has a row for the non-approval. | No | Closed |
 | 12 | [NEEDS CLARIFICATION: maximum length of the non-approval note. The mockup uses 500 characters, as the request reason in BR-10.] | No | Open. Default: 500. |
-| 13 | RESOLVED 21/11/2026: the row "Confirm approve & dispatch" is added to the table "Modals and overlays" of `screen-list.md` (to push to GitHub). | No | Closed |
+| 13 | SUPERSEDED 29/11/2026: the confirm modal is removed (AD-UC-08 v0.8), and its row is removed from the table "Modals and overlays" of `screen-list.md`. | No | Closed |
 
 ---
 
@@ -186,7 +185,17 @@ Data groups (W0 Table 4): **Blood request & shipment records** (ILF) and **NBC i
 - [x] All five states are filled in.
 - [x] Every navigation target is a Screen ID that exists in the Screen List.
 - [x] Every element that displays data names the field it displays.
-- [x] Every linked FR exists in the Function List, and every action of this screen in AD-UC-08 v0.6 is covered by an interaction row.
+- [x] Every linked FR exists in the Function List, and every action of this screen in AD-UC-08 v0.8 is covered by an interaction row.
+- [ ] Mockup v2.3 to export again: default and loading (new sync-note text of element 11); delete `s-f01-04-modal-confirm.png` and `s-f01-04-modal-confirm-numbered.png`.
+
+## Changes in v2.3 (29/11/2026)
+
+Lecturer feedback on UC-08 (no second check by the user, no double confirmation) and AD-UC-08 v0.8, SD-UC-08 v4.
+
+- Confirmation modal (element 18, interactions 4 and 5) removed: one click on "Phê duyệt và điều phối" approves and dispatches (interaction 3). The numbers are kept.
+- The reservation in the Blood Management Software stays (ADR-003) and runs inside that click; the sync note (11) and SR-011 now say that the units are reserved on submit instead of "re-checked".
+- The shortage is found when the request is opened (snapshot), not again on submit; error trigger text updated.
+- Header: AD-UC-08 v0.8, SD-UC-08 v4. Question 13 superseded. Checklist: mockup to export again.
 
 ## Changes in v2.2 (21/11/2026)
 

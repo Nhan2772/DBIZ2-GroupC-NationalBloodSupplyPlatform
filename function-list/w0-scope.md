@@ -51,6 +51,7 @@ Feature count: 4 (allowed 3 to 6): PASS. Coverage against the CVCA: every primar
 | Regenerating a rejected forecast item | AD-UC-15 | A rejected item is not regenerated in release 1; its reason goes to the NBSP Data/ML Team outside NBSP, which owns the model (see model development above). |
 | Import of surgical schedules from hospital information systems (HIS) | Lecturer feedback on UC-05 | Release 1: Hospital Staff enter the daily total in NBSP (BR-11), which needs no data about single surgeries. An HIS interface would add an external system per hospital, an integration requirement and a data mapping; it is left to a later release. |
 | Native mobile app (iOS / Android) | ADR-001 | Release 1 is one responsive web app. Users work at desks; no use case needs camera, offline mode or push; app-store releases and two more platforms to test are not covered by W2. |
+| Reports to MoH / NIHBT (performance reporting) | CVCA; Architecture §6, open point 1 | StR-08 was withdrawn on 29/11/2026: no use case produces reports in release 1. NBC keeps reporting outside NBSP; the request, dispatch and usage data stay in the NBSP database for a later release. |
 
 ## Table 4. Data functions
 

@@ -82,7 +82,7 @@ flowchart LR
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 | UC-06 Sign in with Hospital account | not needed (as in Hospital Staff Flow 1) | S-F04-01 |
-| 2 | UC-14 Respond to Data Verification Request | `AD-UC-14.md` (v1.0) | S-F03-03 |
+| 2 | UC-14 Respond to Data Verification Request | `AD-UC-14.md` (v1.1) | S-F03-03 |
 
 NBC checks the blood usage (UC-04) and the blood demand (UC-05) that the hospital submitted. When it finds a problem (for example an unusually high usage, a missing value or an invalid value), it flags the data and sends it back, and the hospital gets an email. UC-04, UC-05 and the NBC check itself are not boxes here: the first two happened earlier in Hospital Staff Flow 2, and the check is done by NBC. The hospital answers on its own screen (S-F03-03), inside UC-14, so it does not go back to UC-04 or UC-05; how it answers each kind of problem is drawn in `AD-UC-14.md`.
 
@@ -101,14 +101,14 @@ flowchart LR
   D2 -->|"no"| Z(["Requests dispatched, not approved with a reason, or left Pending with the reason shown"])
 ```
 
-A request that cannot be dispatched (stock shortage, or the stock service is unavailable) stays Pending and the reason is shown. The Dept can also close a Pending request as Not approved with a reason (No eligible stock, Request data incorrect, Cancelled by hospital, Other), for example after a shortage or when the hospital phones to cancel (FR-01-09, AD-UC-08 v0.5).
+A request that cannot be dispatched (stock shortage, or the stock service is unavailable) stays Pending and the reason is shown. The Dept can also close a Pending request as Not approved with a reason (No eligible stock, Request data incorrect, Cancelled by hospital, Other), for example after a shortage or when the hospital phones to cancel (FR-01-09, AD-UC-08 v0.8). The Dept sees the stock first, from the inventory snapshot, and approves and dispatches with one click; NBSP then reserves the units in the Blood Management Software (ADR-003).
 
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 | UC-12 Sign in with NBC account | "not needed": the same sign-in for every user in every flow; other ADs only state "signed in" as a precondition (lecturer's guidance) | S-F04-01 |
 | 2 | UC-07 View Request Queue | "not needed" (suggested: one display step, no decision; confirm in activity-index) | S-F01-03 |
 | 3 (optional) | UC-09 View Inventory Dashboard | "later" (Should) | S-F02-02 |
-| 4 | UC-08 Approve & Dispatch Blood Order | `AD-UC-08.md` (v0.5) | S-F01-04 |
+| 4 | UC-08 Approve & Dispatch Blood Order | `AD-UC-08.md` (v0.8) | S-F01-04 |
 
 ## NBC Blood Storage and Distribution Department: Flow 2 — Monitor stock and near-expiry units
 
@@ -145,7 +145,7 @@ flowchart LR
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 (if no active session) | UC-12 Sign in with NBC account | "not needed" (as in the Dept Flow 1) | S-F04-01 |
-| 2 | UC-13 Validate Clinical Demand Data | `AD-UC-13.md` (v0.7) | S-F03-02 |
+| 2 | UC-13 Validate Clinical Demand Data | `AD-UC-13.md` (v0.10) | S-F03-02 |
 
 Inside UC-13, not separate boxes: the Analyst selects hospital, date range and blood group, and NBSP shows blood usage, transfusion-patient counts, scheduled demand and anomaly reasons (FR-03-02). For a flagged record the Analyst can Accept, Exclude or Request Verification (FR-03-03). A verification request becomes Pending Verification and goes to Hospital Staff, who answer in UC-14 (see "Hospital Staff: Flow 3 — Respond to a data verification request"). An overdue verification may be accepted with a note or excluded.
 
