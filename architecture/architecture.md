@@ -116,12 +116,13 @@ flowchart TB
  end
  subgraph B["2 Business layer (one deployable, ADR-007)"]
    direction LR
+   ACC["Access and Audit module<br>(ADR-002, ADR-010)"]
    ORD["Order service"]
    CLN["Clinical data service"]
    FC["Forecast service"]
-   INV["Inventory service"]
+   INV["Inventory service<br>(NBC and hospital stock, ADR-010)"]
    SCH["Scheduler (ADR-004)"]
-   BMSA["BMS adapter (ADR-003)"]
+   BMSA["BMS adapter (ADR-003, ADR-009)"]
    NOT["Notification adapter (ADR-006)"]
  end
  subgraph D["3 Data access layer"]
@@ -142,13 +143,21 @@ flowchart TB
 ```
 
 
-Solid arrows are calls inside NBSP, the dotted arrow is the audit write, and thick arrows go to
-external systems. Every request from the web app passes the Access and Audit module before it
-reaches a domain module. The Scheduler starts
-the inventory sync, the threshold check after each valid sync, the draft forecast, the Overdue
-check and the cut-off. Only the Forecast service (verification requests, draft ready, Overdue) and
-the Inventory service (below-threshold alerts) send notifications: hospitals get no message on
-dispatch (ADR-006). The Forecast model runtime sits outside the deployable (ADR-005).
+Solid arrows run from layer to layer or between business elements; dotted arrows go to external
+systems. Inside the business layer, the Scheduler starts the inventory sync (through the BMS
+adapter), the threshold check after each valid sync, and in the Forecast service the draft
+forecast, the Overdue check and the cut-off. The Order service calls the BMS adapter directly to
+reserve and release units.
+
+Not drawn, to keep the diagram readable (see the table below and ADR-010):
+
+- Every request from the web app passes the Access and Audit module before it reaches a service;
+  the Forecast service writes its audit records there.
+- The Order service (receipt) and the Clinical data service (usage, opening balance) change
+  hospital stock only through the Inventory service, in one transaction.
+- Only the Forecast service and the Inventory service send messages through the Notification
+  adapter; hospitals get no message on dispatch (ADR-006).
+- The Forecast model package runs as a batch job outside the deployable (ADR-005).
 
 | Function | Element | Layer | ADR |
 |---|---|---|---|
