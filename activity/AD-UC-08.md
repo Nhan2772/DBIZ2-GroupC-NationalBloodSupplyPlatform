@@ -20,24 +20,60 @@
  
 ```mermaid
 flowchart TB
-  start(("Start"))
-  a1("Open a pending blood request and ask to view available blood")
+  start(( ))
+  a1("Open a pending blood request and ask to check the blood stock")
   s1("Ask the Blood Management Software for the available units (FR-01-03)")
-  b1("Return the available units")
-  d1{"Enough blood for the requested quantity?"}
-  a2("Approve & dispatch: select the units and enter the ETA")
-  s2("Save the shipment details and set the request to Dispatched (FR-01-03)")
-  o1["Blood request<br/>[Dispatched]"]
-  e1((("End")))
-  a3("Not approve: confirm with reason No eligible stock")
-  s3("Set the request to Not approved and store the reason (FR-01-08, FR-01-09)")
-  o2["Blood request<br/>[Not approved]"]
-  e2((("End")))
-
+  b1("Return the available units or an error (FR-01-03)")
+  d1{"Enough available units<br>for the requested quantity?"}
+ 
+  s2("Report stock shortage and block dispatch (FR-01-08)")
+  a2("Confirm Not approved with reason No eligible stock")
+  s3("Set the request to Not approved and store the reason (FR-01-09)")
+  o2["Blood request [Not approved]"]
+  stop1((( )))
+ 
+  s4("Show that the stock service is unavailable, keep the request Pending (FR-01-03)")
+  stop2((( )))
+ 
+  s5("Show the request and the available units (FR-01-03)")
+  m1{" "}
+  a3("Select the units, enter the ETA and approve & dispatch")
+  s6("Revalidate request status and unit availability (FR-01-03)")
+  d2{"Request still Pending and<br>units still available?"}
+  m2{" "}
+  s7("Reject the submission and show the reason (FR-01-03)")
+  s8("Ask the Blood Management Software to reserve the units (FR-01-03)")
+  b2("Reserve the units or return an error (FR-01-03)")
+  d3{"Reservation succeeded?"}
+ 
+  s9("Block approve & dispatch and show that the stock service is unavailable (FR-01-03)")
+  stop3((( )))
+ 
+  s10("Save the shipment details (units, expiry dates, ETA) and set the request to Dispatched (FR-01-03)")
+  d4{"Shipment saved?"}
+  o1["Blood request [Dispatched]"]
+  a4("See the request Dispatched")
+  stop4((( )))
+ 
+  s11("Ask the Blood Management Software to cancel the reservation (FR-01-03)")
+  b3("Release the reserved units (FR-01-03)")
+  s12("Keep the request Pending and show that the shipment was not saved (FR-01-03)")
+  stop5((( )))
+ 
   start --> a1 --> s1 --> b1 --> d1
-  d1 -->|"[enough]"| a2 --> s2 --> o1 --> e1
-  d1 -->|"[not enough]"| a3 --> s3 --> o2 --> e2
+  d1 -->|"[not enough units]"| s2 --> a2 --> s3 --> o2 --> stop1
+  d1 -->|"[service unavailable or error]"| s4 --> stop2
+  d1 -->|"[enough units]"| s5 --> m1 --> a3 --> s6 --> d2
+  d2 -->|"[no longer valid]"| m2
+  d3 -->|"[units refused: no longer available]"| m2
+  m2 --> s7 --> m1
+  d2 -->|"[valid]"| s8 --> b2 --> d3
+  d3 -->|"[service unavailable or error]"| s9 --> stop3
+  d3 -->|"[reserved]"| s10 --> d4
+  d4 -->|"[saved]"| o1 --> a4 --> stop4
+  d4 -->|"[save failed]"| s11 --> b3 --> s12 --> stop5
 ```
+ 
  
 Reading notes:
  
