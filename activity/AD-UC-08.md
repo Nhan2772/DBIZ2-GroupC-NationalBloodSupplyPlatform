@@ -123,11 +123,11 @@ everywhere.
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on GitHub (`swimlane-beta`) | Rendered with Mermaid CLI 11.16 without errors; to be confirmed on GitHub by the author | | 29/11/2026 |
-| Every decision has guards on all outgoing flows | Pass (d1: [enough], [not enough]) | | 29/11/2026 |
+| Renders on GitHub (`swimlane-beta`) | Rendered with Mermaid CLI 11.16 without errors; to be confirmed on GitHub by the author | | |
+| Every decision has guards on all outgoing flows | Pass (d1: [enough], [not enough]) | |  |
 | Every fork has a matching join | n/a (no forks) | | |
-| Every system action cites an FR | Pass | | 29/11/2026 |
-| Every FR of UC-08 appears in the diagram | Pass (3 of 3: FR-01-03, FR-01-08, FR-01-09); the IF clauses of FR-01-03 are not drawn (open question 1) | | 29/11/2026 |
-| Lane names match the Context Diagram | Pass (Hospital Staff, Dept, NBSP, Blood Management Software) | | 29/11/2026 |
+| Every system action cites an FR | Pass | |  |
+| Every FR of UC-08 appears in the diagram | Pass (3 of 3: FR-01-03, FR-01-08, FR-01-09); the IF clauses of FR-01-03 are not drawn (open question 1) | | |
+| Lane names match the Context Diagram | Pass (Hospital Staff, Dept, NBSP, Blood Management Software) | |  |
 | Related sequence diagram uses the same names and FR IDs | To be redone: SD-UC-08 v3 has no stock check through the Blood Management Software before the approval | | |
-| AI critic prompt run, findings resolved or logged | Findings logged as open questions 1 to 4 | | 29/11/2026 |
+| AI critic prompt run, findings resolved or logged | Findings logged as open questions 1 to 4 | |  |
