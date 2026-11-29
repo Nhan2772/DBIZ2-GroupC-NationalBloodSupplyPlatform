@@ -87,13 +87,12 @@ const SPECS=[
  {key:'error-denied',label:'Error – permission denied (Hospital Staff)',role:'hosp',state:'denied'},
  {key:'success',label:'Success',role:'dept',state:'success'}];
 const BUILD=S0203;const PREFIX='s-f02-03';const FILE='S-F02-03 Đơn vị máu gần hết hạn – wireframe v1.3';
-const old=figma.currentPage.children.filter(n=>n.name===FILE);old.forEach(n=>n.remove());
-const sec=figma.createSection();sec.name=FILE;
-let first=null;const out=[];let y=160;const EX=[{format:'PNG',constraint:{type:'SCALE',value:1}}];
-const lbl=T(FILE+' · originals (left) and numbered versions (right) · frame name = PNG file name in img/',24,'Bold',K.ink);sec.appendChild(lbl);lbl.x=80;lbl.y=40;
-for(const sp of SPECS){const f=BUILD(sp);f.name=PREFIX+'-'+sp.key;f.exportSettings=EX;sec.appendChild(f);f.x=80;f.y=y;const nb=Numbered(f);nb.node.name=f.name+'-numbered';nb.node.exportSettings=EX;sec.appendChild(nb.node);nb.node.x=80+1440+160;nb.node.y=y;
- const cap=T(sp.label+'  ·  '+f.name+'.png  |  '+f.name+'-numbered.png',18,'Semi Bold',K.gray);sec.appendChild(cap);cap.x=80;cap.y=y-36;
- if(!first)first=nb.node; out.push({key:sp.key,id:f.id,nid:nb.node.id,h:f.height,shown:nb.shown.join(',')});y+=f.height+200;}
-sec.resizeWithoutConstraints(80+1440+160+1440+80,y);sec.x=0;sec.y=0;
-figma.viewport.scrollAndZoomIntoView([sec]);
-print(JSON.stringify({section:sec.id,frames:out},null,1));
+// Remove frames from an earlier run of this script, then draw the frames directly on the page (no section, no labels).
+figma.currentPage.children.filter(n=>n.type==='FRAME'&&n.name.startsWith(PREFIX+'-')).forEach(n=>n.remove());
+figma.currentPage.children.filter(n=>n.type==='SECTION'&&n.name===FILE).forEach(n=>n.remove());
+const EX=[{format:'PNG',constraint:{type:'SCALE',value:1}}];const out=[];const made=[];let y=0;
+for(const sp of SPECS){const f=BUILD(sp);f.name=PREFIX+'-'+sp.key;f.exportSettings=EX;figma.currentPage.appendChild(f);f.x=0;f.y=y;
+ const nb=Numbered(f);nb.node.name=f.name+'-numbered';nb.node.exportSettings=EX;figma.currentPage.appendChild(nb.node);nb.node.x=1440+160;nb.node.y=y;
+ made.push(f,nb.node);out.push(f.name+'  [numbers: '+nb.shown.join(',')+']');y+=f.height+160;}
+figma.viewport.scrollAndZoomIntoView(made);
+print(out.join('\n'));

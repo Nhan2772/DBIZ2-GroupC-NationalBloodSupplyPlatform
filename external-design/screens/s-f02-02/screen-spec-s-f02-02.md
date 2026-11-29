@@ -12,7 +12,7 @@
 | Activity diagrams | AD-UC-09 not drawn yet ("later", usage-flow v2.3); related: AD-UC-11 (alert shown here), AD-UC-17 (snapshot and timestamp read here) |
 | Mockup images | 8 frames, each with a numbered version (section 2): 5 states for the Dept, Error (permission denied), Hospital Staff and NBC Operations variants |
 | Frame width | 1440px (desktop, exported at 1x). Height grows with content, minimum 1024px; Default is 1440 × 1296 |
-| Figma frame | [NBSP – S-F02-02 Tổng quan tồn kho, section "wireframe v1.3"](https://www.figma.com/design/N6HhnBVAxExLAYNgn8tQML?node-id=7-2): 8 frames and their numbered versions, redrawn 29/11/2026 from this spec. Each row of section 2 links its frame. Tokens still proposed, UI Conventions OQ-08 |
+| Figma frame | [NBSP – S-F02-02 Tổng quan tồn kho, wireframe v1.3](https://www.figma.com/design/N6HhnBVAxExLAYNgn8tQML): 8 frames and their numbered versions, redrawn 29/11/2026 from this spec. Each row of section 2 links its frame. Tokens still proposed, UI Conventions OQ-08 |
 | Status | Reviewed draft (v1.3, 29/11/2026, wireframes redrawn in Figma; PNGs in `img/` to be re-exported from Figma, see Changes in v1.3; open questions in section 9) |
 
 ## 1. Purpose
@@ -169,11 +169,11 @@ All colours, fonts and corners come from the design tokens in
 
 ## Changes in v1.3 (29/11/2026)
 
-- All 8 frames and their 8 numbered versions redrawn as editable layers in the Figma file (section "S-F02-02 Tổng quan tồn kho – wireframe v1.3"), directly from sections 3 and 4 of this spec. Each row of section 2 links its frame.
+- All 8 frames and their 8 numbered versions redrawn as editable layers in the Figma file, directly on the canvas, directly from sections 3 and 4 of this spec. Each row of section 2 links its frame.
 - Section 2 is now one table with four columns (State, Original image, Numbered image, Element numbers shown); images are shown larger and open at full size on click. The duplicate "Frame | Image" table is removed.
 - The permission-denied frame has its own files (`s-f02-02-error-denied*.png`); before, it pointed to the read-failed image.
 - The "Element numbers shown" lists are the numbers actually placed on each Figma frame.
-- **To do:** export the 16 frames from Figma as PNG 1x into `img/` (frame name = file name; run `external-design/figma-scripts/s-f02-02-finish.scripter.js` once to set the names and export settings). Until then the old v1.2 images are shown, and the three new files (`error-denied`, `hospital-default`, `ops-default`) are missing.
+- **To do:** export the 16 frames from Figma as PNG 1x into `img/` (frame name = file name; run `external-design/figma-scripts/s-f02-02-finish.scripter.js` once to set the names and export settings and remove the section background). Until then the old v1.2 images are shown, and the three new files (`error-denied`, `hospital-default`, `ops-default`) are missing.
 
 ## Changes in v1.2 (22/11/2026)
 
