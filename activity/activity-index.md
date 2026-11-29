@@ -30,7 +30,7 @@ covers two use cases.
 | UC-05 | Log Surgical Schedules with Blood Demand | F-03 | Must | AD-UC-05.md | v0.2 Draft |  |
 | UC-06 | Sign in with Hospital account | F-04 | Must | not needed |  | Same sign-in for every flow, no business decision |
 | UC-07 | View Request Queue | F-01 | Must | not needed |  | Single display step |
-| UC-08 | Approve & Dispatch Blood Order | F-01 | Must | AD-UC-08.md | v0.6 Draft |  |
+| UC-08 | Approve & Dispatch Blood Order | F-01 | Must | AD-UC-08.md | v0.7 Draft |  |
 | UC-09 | View Inventory Dashboard | F-02 | Must | not needed |  | Single display step |
 | UC-10 | View Near-Expiry Blood Units | F-02 | Should | not needed |  | Should priority; one lane; only a list or empty-list display |
 | UC-11 | Receive Below-Threshold Alert | F-02 | Must | AD-UC-11.md | v1.0 Draft |  |
