@@ -14,8 +14,8 @@
 | Failure end state(s) | None in this flow: invalid input is rejected with reasons and the flow returns to validation until the input is valid. Abandoning the request is not modeled (no FR covers it). |
 | FRs covered | `FR-01-01` · `FR-01-06` |
 | Business rules applied | BR-01 (valid blood type, blood product, urgency, quantity), BR-10 (needed-by date and time, contact name and phone, optional reason) |
-| Version / status | v0.4 · Draft (21/11/2026: fields and rules aligned with W1 FR-01-01 / FR-01-06, BR-01, BR-10 and SD-UC-01 v2; to be reviewed) |
-| Author | Nhàn |
+| Version / status | v0.4 · Draft |
+| Author | Vu Thanh Nhan |
 
 ## 1. Diagram
 
@@ -95,9 +95,9 @@ Values in these rows are examples that follow BR-01 and BR-10.
 | Renders on mermaid.live | | | |
 | Every decision has guards on all outgoing flows, no overlap, no gap | Pass | | |
 | No action has two incoming flows (merge used instead) | Pass | | |
-| Every fork has a matching join | n/a (no forks) | | |
-| Every system action cites an FR | Pass (s4 cites FR-01-06) | | |
-| Every FR of this use case appears in the diagram | 2 of 2 (FR-01-01, FR-01-06) | | |
+| Every fork has a matching join | | | |
+| Every system action cites an FR | Pass | | |
+| Every FR of this use case appears in the diagram | Pass (2 of 2) | | |
 | Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass on reading (Hospital Staff, NBSP; Context Diagram v4.1) | | |
 | Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-01 v2: alt "valid request" / "invalid data" = d1) | | |
 | AI critic prompt run, findings resolved or logged as open questions | | | |
