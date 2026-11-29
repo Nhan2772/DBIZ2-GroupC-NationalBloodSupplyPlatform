@@ -90,7 +90,7 @@ Reading notes:
 
 | Actor action | Screen ID |
 |---|---|
-| Open, review, decide, publish | S-F03-04 |
+| Open, review, decide, publish | S-F03-03 |
 
 ## 6. Open questions
 

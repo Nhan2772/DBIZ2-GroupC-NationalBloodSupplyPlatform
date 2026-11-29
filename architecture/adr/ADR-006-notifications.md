@@ -28,9 +28,9 @@ in the app only where its subject already lives:
 | Notification | Email to | Visible in the app as |
 |---|---|---|
 | Below-threshold alert (FR-02-04) | Dept, NBC Operations | Banner and "Dưới ngưỡng" badge on S-F02-02 |
-| Verification request (FR-03-03) | Hospital Staff of that hospital | Open request in the list of S-F03-03 |
-| Verification answered or Overdue (FR-03-04) | Forecasting Analyst | Record status on S-F03-02 |
-| Draft forecast ready (FR-03-05) | Forecasting Analyst | Draft batch on S-F03-04 |
+| Verification request (FR-03-03) | Hospital Staff of that hospital | Open request in the list of S-F03-02 |
+| Verification answered or Overdue (FR-03-04) | Forecasting Analyst | Record status on S-F03-01 |
+| Draft forecast ready (FR-03-05) | Forecasting Analyst | Draft batch on S-F03-03 |
 
 Each email carries a short subject, the record ID and a link to the screen. It carries no patient
 data (NBSP stores none, BR-11) and no stock figures, so a forwarded email leaks nothing that needs

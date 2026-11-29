@@ -104,9 +104,9 @@ Reading notes:
 
 | Actor action | Screen ID |
 |---|---|
-| Open, review and respond | S-F03-03 |
-| Missing value or note (s1) | S-F03-03 (error state, entered data kept) |
-| Open a request after it is Overdue | S-F03-03 (read-only Overdue state; to be added to the S-F03-03 spec) |
+| Open, review and respond | S-F03-02 |
+| Missing value or note (s1) | S-F03-02 (error state, entered data kept) |
+| Open a request after it is Overdue | S-F03-02 (read-only Overdue state; to be added to the S-F03-02 spec) |
 
 ## 6. Open questions
 

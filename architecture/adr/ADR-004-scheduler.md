@@ -46,7 +46,7 @@ row in the database).
 ## Consequences
 
 - UC-17, UC-11, FR-03-05 and FR-03-08 have no screen of their own; their results appear on
-  S-F02-02, S-F03-02 and S-F03-04 or by notification (Screen List, "What is deliberately not a
+  S-F02-02, S-F03-01 and S-F03-03 or by notification (Screen List, "What is deliberately not a
   screen").
 - The sync interval, the forecast trigger time, the verification deadline and the cut-off are
   configuration values (W0 Table 3), set by the NBSP administrator.

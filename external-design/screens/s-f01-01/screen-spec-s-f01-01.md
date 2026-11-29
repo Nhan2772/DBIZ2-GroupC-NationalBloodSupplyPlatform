@@ -140,7 +140,7 @@ Vietnamese labels are written as they appear in the mockup.
 | 7 | Menu item "Yêu cầu cấp máu" (2) | click | Current screen; opens the empty form if the success state is shown | stays |
 | 8 | Menu item "Chi tiết lô hàng" (2) | click | Opens the shipment screen | S-F01-02 |
 | 9 | Menu item "Sử dụng & nhu cầu máu" (2) | click | Opens the blood usage and demand record (tabs "Sử dụng máu", "Nhu cầu theo kế hoạch", "Số dư đầu kỳ") | S-F02-01 |
-| 10 | Menu item "Phản hồi xác minh" (2) | click | Opens the verification response | S-F03-03 |
+| 10 | Menu item "Phản hồi xác minh" (2) | click | Opens the verification response | S-F03-02 |
 | 11 | Menu item "Tổng quan tồn kho" (2) | click | Opens the inventory dashboard | S-F02-02 |
 | 12 | Sign out (4) | click | Ends the session | S-F04-01 |
 

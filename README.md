@@ -116,7 +116,7 @@ Only the image and Screen Spec **naming patterns** are illustrated above: some s
 | Business rule | `BR-nn` | `BR-03` | W0 Business rules |
 | Sequence diagram | `SD-UC-nn` | `SD-UC-08` | `use-case/SD-UC-08.md` |
 | Activity diagram | `AD-UC-nn` | `AD-UC-15` | `activity/AD-UC-15.md` |
-| Screen | `S-Fxx-nn` | `S-F03-04` | Screen List |
+| Screen | `S-Fxx-nn` | `S-F03-03` | Screen List |
 | Screen-local rule | `SR-nnn` or the spec's local convention | `SR-001` | The relevant Screen Spec |
 | Architecture decision | `ADR-nnn`, where referenced | `ADR-001` | Architecture §5 and `architecture/adr/ADR-001` to `ADR-010` |
 
@@ -174,12 +174,12 @@ This section is an **audit snapshot of `main` on 22 November 2026**, not an appr
 | Architecture | `architecture/architecture.md`, `architecture/adr/ADR-001` to `ADR-010` | Present. ADR-008, ADR-009, ADR-010 and some amendments are still Proposed (Architecture §6, open point 15). |
 | Function List | W0, W1, W2, W4, W5, W6 | All six current filenames exist as mapped in section 2. **W4 effective priorities** govern scope. |
 | Activity diagrams | `activity-index.md` and **10 `AD-UC-xx.md` files** | Present. The Activity Index contains stale feature-number references and historical “open” findings; reconcile against current W0/W1 before treating its rows as authoritative. |
-| External design | `usage-flow.md`, `screen-list.md`, `screen-transition.md`, `ui-conventions.md` | Present; Screen List declares **12 screens** (S-F03-01 merged into S-F02-01). |
-| Screen Specs | **12 screen folders** with Screen Specs and `img/` | `S-F03-01` was merged into `S-F02-01` (tab "Nhu cầu theo kế hoạch"), so it has no folder. Existing screens may be drafts and require final review. |
-| Screen Spec filenames | `s-f02-02/screen-specs-s-f02-02.md`, `s-f03-03/screen-spec-s-f03-03-2.md` | These two names **differ from** the canonical `screen-spec-s-fxx-nn.md` pattern; resolve references before renaming. |
+| External design | `usage-flow.md`, `screen-list.md`, `screen-transition.md`, `ui-conventions.md` | Present; Screen List declares **12 screens** (former S-F03-01 "Blood demand log" merged into S-F02-01). |
+| Screen Specs | **12 screen folders** with Screen Specs and `img/` | The former `S-F03-01` "Blood demand log" was merged into `S-F02-01` (tab "Nhu cầu theo kế hoạch"), so it has no folder. Existing screens may be drafts and require final review. |
+| Screen Spec filenames | All 12 follow `screen-spec-s-fxx-nn.md` | F-03 screens were renumbered on 29/11/2026 after the merge of the former S-F03-01 into S-F02-01: the old S-F03-02 to S-F03-05 are now S-F03-01 to S-F03-04. |
 | Development | No app source code / automated test suite at repository root | This is a **design handover**, not a working deployable application. |
 
-**Other consistency checkpoints:** the current Screen List marks `S-F03-02` as `Must`, while the associated W4 FR-03-02/FR-03-03 effective priorities are `Should`; the discrepancy should be reviewed in the *owning* sources. Do not silently upgrade an FR’s priority to match a screen. The original root README also linked several old paths (for example `function-list/w1-function-list-2.md` and nested `external-design/usage-flow/`); this replacement README uses the actual paths on `main`.
+**Other consistency checkpoints:** the current Screen List marks `S-F03-01` as `Must`, while the associated W4 FR-03-02/FR-03-03 effective priorities are `Should`; the discrepancy should be reviewed in the *owning* sources. Do not silently upgrade an FR’s priority to match a screen. The original root README also linked several old paths (for example `function-list/w1-function-list-2.md` and nested `external-design/usage-flow/`); this replacement README uses the actual paths on `main`.
 
 ### Screen Spec availability at this snapshot
 
@@ -190,13 +190,13 @@ This section is an **audit snapshot of `main` on 22 November 2026**, not an appr
 | `S-F01-02` | [Shipment details and receipt](external-design/screens/s-f01-02/screen-spec-s-f01-02.md) | Hospital Staff |
 | `S-F01-03` | [Request queue](external-design/screens/s-f01-03/screen-spec-s-f01-03.md) | NBC Dept |
 | `S-F01-04` | [Order review and dispatch](external-design/screens/s-f01-04/screen-spec-s-f01-04.md) | NBC Dept |
-| `S-F02-01` | [Blood usage record](external-design/screens/s-f02-01/screen-spec-s-f02-01.md) | Hospital Staff |
-| `S-F02-02` | [Inventory dashboard](external-design/screens/s-f02-02/screen-specs-s-f02-02.md) | Nonstandard filename; three roles |
+| `S-F02-01` | [Blood usage and demand record](external-design/screens/s-f02-01/screen-spec-s-f02-01.md) | Hospital Staff |
+| `S-F02-02` | [Inventory dashboard](external-design/screens/s-f02-02/screen-spec-s-f02-02.md) | Three roles |
 | `S-F02-03` | [Near-expiry units](external-design/screens/s-f02-03/screen-spec-s-f02-03.md) | NBC Dept |
-| `S-F03-02` | [Demand data review](external-design/screens/s-f03-02/screen-spec-s-f03-02.md) | NBC Forecasting Analyst |
-| `S-F03-03` | [Verification response](external-design/screens/s-f03-03/screen-spec-s-f03-03-2.md) | Nonstandard filename |
-| `S-F03-04` | [Forecast review and approval](external-design/screens/s-f03-04/screen-spec-s-f03-04.md) | NBC Forecasting Analyst |
-| `S-F03-05` | [Published forecast](external-design/screens/s-f03-05/screen-spec-s-f03-05.md) | NBC Operations |
+| `S-F03-01` | [Demand data review](external-design/screens/s-f03-01/screen-spec-s-f03-01.md) | NBC Forecasting Analyst |
+| `S-F03-02` | [Verification response](external-design/screens/s-f03-02/screen-spec-s-f03-02.md) | Hospital Staff |
+| `S-F03-03` | [Forecast review and approval](external-design/screens/s-f03-03/screen-spec-s-f03-03.md) | NBC Forecasting Analyst |
+| `S-F03-04` | [Published forecast](external-design/screens/s-f03-04/screen-spec-s-f03-04.md) | NBC Operations |
 
 ## 8. Reading order for people
 

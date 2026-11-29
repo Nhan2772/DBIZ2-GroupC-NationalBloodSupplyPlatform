@@ -133,7 +133,7 @@ Vietnamese labels are written as they appear in the mockup (after the correction
 | 8 | Menu item "Yêu cầu cấp máu" (2) | click | Opens the request form | S-F01-01 |
 | 9 | Menu item "Chi tiết lô hàng" (2) | click | Current screen; reloads the list | stays |
 | 10 | Menu item "Sử dụng & nhu cầu máu" (2) | click | Opens the usage and planned demand record | S-F02-01 |
-| 11 | Menu item "Phản hồi xác minh" (2) | click | Opens the verification response | S-F03-03 |
+| 11 | Menu item "Phản hồi xác minh" (2) | click | Opens the verification response | S-F03-02 |
 | 12 | Menu item "Tổng quan tồn kho" (2) | click | Opens the inventory dashboard | S-F02-02 |
 | 13 | Sign out (4) | click | Ends the session | S-F04-01 |
  
@@ -187,7 +187,7 @@ Vietnamese labels are written as they appear in the mockup (after the correction
 - [ ] Every colour in the mockup is a design token from ui-conventions.md. *(non-token colours, see open question 2)*
 - [x] Every input element has a validation rule or an explicit "none". *(elements 10, 17, 18)*
 - [x] All five states are filled in.
-- [x] Every navigation target is a Screen ID that exists in the Screen List. *(S-F01-01, S-F02-01, S-F02-02, S-F03-03, S-F04-01)*
+- [x] Every navigation target is a Screen ID that exists in the Screen List. *(S-F01-01, S-F02-01, S-F02-02, S-F03-02, S-F04-01)*
 - [x] Every element that displays data names the field it displays.
 - [x] Every linked FR exists in the Function List, and every action of this screen in AD-UC-03 is covered by an interaction row. *(FR-01-04, FR-01-05, FR-01-07, FR-04-03 in W1; "Confirm arrival of dispatched shipment" → interaction 4)*
  

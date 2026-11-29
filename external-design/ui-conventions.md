@@ -6,10 +6,10 @@ These conventions apply to the **12 screens** in `screen-list.md`, to the flows 
 
 | Actor | What the actor does (Usage Flow) | Main screens |
 |---|---|---|
-| **Hospital Staff** (*Nhân viên bệnh viện*) | Sign in; request blood; view the list of requests and shipments, confirm receipt; record blood usage and the opening balance; log planned demand; respond to data verification; view inventory within their scope | `S-F04-01`, `S-F01-01`, `S-F01-02`, `S-F02-01`, `S-F02-02`, `S-F03-03` |
+| **Hospital Staff** (*Nhân viên bệnh viện*) | Sign in; request blood; view the list of requests and shipments, confirm receipt; record blood usage and the opening balance; log planned demand; respond to data verification; view inventory within their scope | `S-F04-01`, `S-F01-01`, `S-F01-02`, `S-F02-01`, `S-F02-02`, `S-F03-02` |
 | **NBC Blood Storage and Distribution Department** (*Bộ phận Lưu trữ & Phân phối máu NBC*, "the Dept") | View the request queue; check stock; approve and dispatch, or not approve with a reason; monitor near-expiry units; receive below-threshold alerts | `S-F01-03`, `S-F01-04`, `S-F02-02`, `S-F02-03` |
-| **NBC Forecasting Analyst** (*Chuyên viên phân tích dự báo NBC*) | Review demand data and anomalies; record validation decisions; review draft forecast items and publish a version | `S-F03-02`, `S-F03-04` |
-| **NBC Operations** (*Bộ phận Vận hành NBC*) | View the published forecast; check the stock position (read-only, same data scope as the Dept); receive below-threshold alerts | `S-F03-05`, `S-F02-02` |
+| **NBC Forecasting Analyst** (*Chuyên viên phân tích dự báo NBC*) | Review demand data and anomalies; record validation decisions; review draft forecast items and publish a version | `S-F03-01`, `S-F03-03` |
+| **NBC Operations** (*Bộ phận Vận hành NBC*) | View the published forecast; check the stock position (read-only, same data scope as the Dept); receive below-threshold alerts | `S-F03-04`, `S-F02-02` |
 
 **Cross-cutting rules:**
 
@@ -148,13 +148,13 @@ For **every screen where the risk applies**, check the states below. They are **
 | `S-F01-02` — **Chi tiết lô hàng & xác nhận nhận máu** | Hospital Staff | List of the hospital's requests with their status (with the reason when Không được phê duyệt); shipment details (units, expiry dates, ETA) once `Dispatched`; confirm only after physical check; block early or repeated confirmation | UC-02, UC-03 · FR-01-04, FR-01-05, FR-01-07 |
 | `S-F01-03` — **Hàng đợi yêu cầu** | Dept | Pending requests in scope, ordered by urgency then submission time (BR-05); link to open a request | UC-07 · FR-01-02 |
 | `S-F01-04` — **Xem xét & điều phối đơn máu** | Dept | Request details, available stock, FEFO pre-selected units and ETA per spec; stock-shortage branch; **"Không phê duyệt yêu cầu"** modal with a reason from the list (FR-01-09) | UC-08 · FR-01-03, FR-01-08, FR-01-09 |
-| `S-F02-01` — **Ghi nhận sử dụng và nhu cầu máu** | Hospital Staff | Tab "Ghi nhận sử dụng": quantity used or discarded and reason; no inventory change if the data is invalid or exceeds stock. Tab "Số dư đầu kỳ": entered once, per blood type the quantity and the earliest expiry date at a cut-off date, stored as one lot; later changes by the NBSP administrator Tab "Nhu cầu theo kế hoạch" (UC-05, replaces S-F03-01): plan type (scheduled surgery or periodic transfusion), date, blood type, product and the total units of that day (BR-11); nothing saved if the plan is invalid or its forecast period is closed. | UC-04, UC-05 · FR-02-01, FR-02-06, FR-02-07, FR-03-01 |
+| `S-F02-01` — **Ghi nhận sử dụng và nhu cầu máu** | Hospital Staff | Tab "Ghi nhận sử dụng": quantity used or discarded and reason; no inventory change if the data is invalid or exceeds stock. Tab "Số dư đầu kỳ": entered once, per blood type the quantity and the earliest expiry date at a cut-off date, stored as one lot; later changes by the NBSP administrator Tab "Nhu cầu theo kế hoạch" (UC-05, replaces former S-F03-01 "Blood demand log"): plan type (scheduled surgery or periodic transfusion), date, blood type, product and the total units of that day (BR-11); nothing saved if the plan is invalid or its forecast period is closed. | UC-04, UC-05 · FR-02-01, FR-02-06, FR-02-07, FR-03-01 |
 | `S-F02-02` — **Tổng quan tồn kho** | Hospital Staff, Dept, NBC Operations (read-only, same scope as the Dept) | Only data within the permitted scope; list and totals; latest sync time when available; for NBC roles, a banner and a "Dưới ngưỡng" badge on the affected blood-type tiles (UC-11) | UC-09 · FR-02-02 (FR-02-04 display) |
 | `S-F02-03` — **Đơn vị máu gần hết hạn** | Dept | Expiry date, days remaining, list by the configured criterion, earliest expiry first | UC-10 · FR-02-03 |
-| `S-F03-02` — **Rà soát dữ liệu nhu cầu** | Forecasting Analyst | Filters for hospital, date range and blood type; anomaly flag + reason; Chấp nhận / Loại / Yêu cầu xác minh | UC-13 · FR-03-02, FR-03-03 |
-| `S-F03-03` — **Phản hồi yêu cầu xác minh** | Hospital Staff | Flagged record and analyst note; confirm, correct or supplement (UC-14); change history kept | UC-14 · FR-03-04 |
-| `S-F03-04` — **Xem xét & duyệt dự báo** | Forecasting Analyst | Two groups Cần xem xét / Bình thường; a decision **per item** (approve as is, adjust and approve with a reason, reject with a reason); approve the Normal group; publish a version containing only approved items | UC-15 · FR-03-06 |
-| `S-F03-05` — **Dự báo đã duyệt** | NBC Operations | Only the published forecast, with forecast period and data scope; read access by role | UC-16 · FR-03-07 |
+| `S-F03-01` — **Rà soát dữ liệu nhu cầu** | Forecasting Analyst | Filters for hospital, date range and blood type; anomaly flag + reason; Chấp nhận / Loại / Yêu cầu xác minh | UC-13 · FR-03-02, FR-03-03 |
+| `S-F03-02` — **Phản hồi yêu cầu xác minh** | Hospital Staff | Flagged record and analyst note; confirm, correct or supplement (UC-14); change history kept | UC-14 · FR-03-04 |
+| `S-F03-03` — **Xem xét & duyệt dự báo** | Forecasting Analyst | Two groups Cần xem xét / Bình thường; a decision **per item** (approve as is, adjust and approve with a reason, reject with a reason); approve the Normal group; publish a version containing only approved items | UC-15 · FR-03-06 |
+| `S-F03-04` — **Dự báo đã duyệt** | NBC Operations | Only the published forecast, with forecast period and data scope; read access by role | UC-16 · FR-03-07 |
 
 **No screen** for `UC-11` (below-threshold alert), `UC-17` (automatic sync), `FR-03-05` (automatic draft forecast), `FR-03-08` (close validation period), `FR-04-03` (authorisation) or `FR-04-04` (audit). Show the relevant feedback on the related screen, by email, or as a background process.
 
@@ -194,13 +194,13 @@ The messages below are **UI copy**. They add no behaviour or business branch bey
 | No near-expiry units | **"Không tìm thấy đơn vị máu gần hết hạn theo phạm vi đang chọn."** | `S-F02-03`, empty (shorter wording is S-F02-03 OQ-13) |
 | Below threshold | **"Tồn kho nhóm máu [Nhóm máu] đang thấp hơn ngưỡng quy định. Xem tổng quan tồn kho."** | UC-11 email; banner on `S-F02-02` |
 | Inventory may be outdated | **"Dữ liệu tồn kho được đồng bộ gần nhất lúc [Ngày giờ]. Vui lòng kiểm tra trước khi quyết định."** | `S-F02-02`, when a timestamp exists |
-| Anomalous demand data | **"Bản ghi này có dấu hiệu bất thường: [Lý do]. Vui lòng chọn hướng xử lý."** | `S-F03-02`, next to the record |
-| Verification requested | **"Đã ghi nhận yêu cầu xác minh. Bản ghi đang chờ phản hồi từ bệnh viện."** | `S-F03-02`, success |
-| Hospital responded | **"Đã gửi thông tin xác minh. Hệ thống đã ghi nhận phản hồi để chuyên viên xem xét."** | `S-F03-03`, success |
-| Verification overdue | **"Yêu cầu xác minh đã quá hạn. Vui lòng xem lại bản ghi và quyết định hướng xử lý theo quy định."** | `S-F03-02`, warning |
-| Forecast item approved | **"Đã duyệt mục dự báo."** | `S-F03-04`, action status |
-| Forecast item rejected | **"Đã ghi nhận quyết định từ chối mục dự báo cùng lý do. Mục này không được công bố."** | `S-F03-04`, action status |
-| Forecast version published | **"Đã công bố phiên bản dự báo. Phiên bản chỉ gồm các mục đã duyệt và sẵn sàng cho bộ phận vận hành xem."** | `S-F03-04`, success |
+| Anomalous demand data | **"Bản ghi này có dấu hiệu bất thường: [Lý do]. Vui lòng chọn hướng xử lý."** | `S-F03-01`, next to the record |
+| Verification requested | **"Đã ghi nhận yêu cầu xác minh. Bản ghi đang chờ phản hồi từ bệnh viện."** | `S-F03-01`, success |
+| Hospital responded | **"Đã gửi thông tin xác minh. Hệ thống đã ghi nhận phản hồi để chuyên viên xem xét."** | `S-F03-02`, success |
+| Verification overdue | **"Yêu cầu xác minh đã quá hạn. Vui lòng xem lại bản ghi và quyết định hướng xử lý theo quy định."** | `S-F03-01`, warning |
+| Forecast item approved | **"Đã duyệt mục dự báo."** | `S-F03-03`, action status |
+| Forecast item rejected | **"Đã ghi nhận quyết định từ chối mục dự báo cùng lý do. Mục này không được công bố."** | `S-F03-03`, action status |
+| Forecast version published | **"Đã công bố phiên bản dự báo. Phiên bản chỉ gồm các mục đã duyệt và sẵn sàng cho bộ phận vận hành xem."** | `S-F03-03`, success |
 | No matching data | **"Không có dữ liệu phù hợp với bộ lọc hiện tại. Hãy thay đổi bộ lọc hoặc thử lại."** | Tables and lists, empty |
 | Unknown result (connection lost) | **"Chưa xác định được kết quả thao tác. Hãy tải lại trạng thái hiện tại trước khi thử lại."** | Screens that write data, banner |
 
@@ -260,12 +260,12 @@ The values below use a **green/white/grey palette** close to the "HuyếtMạch"
 ## 7. Links between screens, actors and use cases
 
 - **Hospital — Flow 1:** `S-F04-01` → `S-F01-01` → *(NBC dispatches or does not approve: a step of another actor)* → `S-F01-02` (request list; UC-02 and UC-03 on the same screen). There is no separate sign-in screen per actor.
-- **Hospital — Flows 2 and 3:** from the shared sign-in to `S-F02-01` (Flow 2: tab "Sử dụng máu" or "Nhu cầu theo kế hoạch") or `S-F03-03` (Flow 3, also from the link in the verification email); `S-F02-02` is available by permission (UC-09).
+- **Hospital — Flows 2 and 3:** from the shared sign-in to `S-F02-01` (Flow 2: tab "Sử dụng máu" or "Nhu cầu theo kế hoạch") or `S-F03-02` (Flow 3, also from the link in the verification email); `S-F02-02` is available by permission (UC-09).
 - **Dept — Flow 1:** `S-F04-01` → `S-F01-03` → optionally the inventory on `S-F02-02` → `S-F01-04` (approve and dispatch, or not approve with a reason). A stock shortage does not create a new page; it is explained on the dispatch screen.
 - **Dept — Flow 2:** `S-F04-01` → `S-F02-02` → optionally `S-F02-03`. The UC-11 alert arrives by email and is shown on `S-F02-02`; it is not a screen.
-- **Analyst — Flow 1:** `S-F04-01` → `S-F03-02`; a verification request goes to the hospital by email and is answered on `S-F03-03` (UC-14). Do not assume that UC-13 creates a forecast immediately.
-- **Analyst — Flow 2:** when a draft is ready (email), `S-F04-01` (if not signed in) → `S-F03-04`; item decisions, the Normal-group approval and publishing all happen on this screen.
-- **NBC Operations — Flows 1 and 2:** `S-F04-01` → `S-F03-05` (published forecast) or `S-F02-02` (inventory, read-only). No threshold configuration screen.
+- **Analyst — Flow 1:** `S-F04-01` → `S-F03-01`; a verification request goes to the hospital by email and is answered on `S-F03-02` (UC-14). Do not assume that UC-13 creates a forecast immediately.
+- **Analyst — Flow 2:** when a draft is ready (email), `S-F04-01` (if not signed in) → `S-F03-03`; item decisions, the Normal-group approval and publishing all happen on this screen.
+- **NBC Operations — Flows 1 and 2:** `S-F04-01` → `S-F03-04` (published forecast) or `S-F02-02` (inventory, read-only). No threshold configuration screen.
 
 **Traceability:** screen names and IDs follow `screen-list.md`; journeys follow `usage-flow.md` (current version v2.3); the original conventions came from `NBSP_UI_Conventions_Hospital_Flow1(2).md`. Every screen spec refers to this document instead of copying it into its own version.
 
@@ -279,7 +279,7 @@ The values below use a **green/white/grey palette** close to the "HuyếtMạch"
 | **OQ-02** | The usage flow said NBC Operations also uses UC-09 (`S-F02-02`) while the Screen List named only Hospital Staff and the Dept. | Menu rights and data scope per actor. | **Decided 21/11/2026:** NBC Operations sees `S-F02-02` read-only with the same scope as the Dept; Screen List and SD-UC-09 updated. |
 | **OQ-03** | The UC-11 alert channel was described as an in-system notification while the Screen List said the channel was to confirm. | Banner/notification position and deep links. | **Decided 21/11/2026:** email to the Dept and NBC Operations; inside NBSP only a banner and a "Dưới ngưỡng" badge on `S-F02-02`; no menu badge. |
 | **OQ-04** | The near-expiry window of UC-10 (number of days, per product) is not defined; it is configurable (W0 Table 3). Urgency values are now defined in BR-01. | The near-expiry filter text and sample values cannot be fixed. | Open: business owner / W1; do not invent the window. Urgency labels in §1.2 are proposed and need client confirmation. |
-| **OQ-05** | Five screen specs exist (`S-F01-01`, `S-F02-02`, `S-F02-03`, `S-F03-02`, `S-F03-04`); eight are still planned paths in the Screen List (`screens/s-fxx-nn/screen-spec-s-fxx-nn.md`). | Field- and interaction-level details of those eight screens cannot be checked yet. | Check every spec against this document before handover to development, starting with `S-F01-02` and `S-F01-04`. |
+| **OQ-05** | Five screen specs exist (`S-F01-01`, `S-F02-02`, `S-F02-03`, `S-F03-01`, `S-F03-03`); eight are still planned paths in the Screen List (`screens/s-fxx-nn/screen-spec-s-fxx-nn.md`). | Field- and interaction-level details of those eight screens cannot be checked yet. | Check every spec against this document before handover to development, starting with `S-F01-02` and `S-F01-04`. |
 | **OQ-06** | `Dispatched` does not mean "delivered to the hospital"; physical receipt is the hospital's action in UC-03. | The receipt wireframe must not show delivery success from the ETA alone. | Decide a delivery-proof source only if a separate progress step is wanted. |
 | **OQ-07** | The usage flow says thresholds are configured at deployment, with no configuration screen; the Context Diagram needed a fix. | Avoid adding a screen or rights to manage thresholds outside the current scope. | **Done:** Context Diagram v4.1 has no "configure thresholds"; W0 Table 3 records threshold configuration as Won't-have. |
 | **OQ-08** | Colours, fonts and some component sizes are **proposed** from the HuyếtMạch wireframe; there is no approved design system. `color/border-strong` and `color/disabled-bg` have no value yet. | UI consistency once all screens are integrated. | The team approves the tokens once in Figma / this document, then everyone uses them. |

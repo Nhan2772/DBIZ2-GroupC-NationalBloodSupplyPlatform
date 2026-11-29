@@ -82,9 +82,9 @@ flowchart LR
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 | UC-06 Sign in with Hospital account | not needed (as in Hospital Staff Flow 1) | S-F04-01 |
-| 2 | UC-14 Respond to Data Verification Request | `AD-UC-14.md` (v1.1) | S-F03-03 |
+| 2 | UC-14 Respond to Data Verification Request | `AD-UC-14.md` (v1.1) | S-F03-02 |
 
-NBC checks the blood usage (UC-04) and the blood demand (UC-05) that the hospital submitted. When it finds a problem (for example an unusually high usage, a missing value or an invalid value), it flags the data and sends it back, and the hospital gets an email. UC-04, UC-05 and the NBC check itself are not boxes here: the first two happened earlier in Hospital Staff Flow 2, and the check is done by NBC. The hospital answers on its own screen (S-F03-03), inside UC-14, so it does not go back to UC-04 or UC-05; how it answers each kind of problem is drawn in `AD-UC-14.md`.
+NBC checks the blood usage (UC-04) and the blood demand (UC-05) that the hospital submitted. When it finds a problem (for example an unusually high usage, a missing value or an invalid value), it flags the data and sends it back, and the hospital gets an email. UC-04, UC-05 and the NBC check itself are not boxes here: the first two happened earlier in Hospital Staff Flow 2, and the check is done by NBC. The hospital answers on its own screen (S-F03-02), inside UC-14, so it does not go back to UC-04 or UC-05; how it answers each kind of problem is drawn in `AD-UC-14.md`.
 
 ## NBC Blood Storage and Distribution Department: Flow 1 — Fulfil hospital blood requests
 
@@ -145,7 +145,7 @@ flowchart LR
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 (if no active session) | UC-12 Sign in with NBC account | "not needed" (as in the Dept Flow 1) | S-F04-01 |
-| 2 | UC-13 Validate Clinical Demand Data | `AD-UC-13.md` (v0.10) | S-F03-02 |
+| 2 | UC-13 Validate Clinical Demand Data | `AD-UC-13.md` (v0.10) | S-F03-01 |
 
 Inside UC-13, not separate boxes: the Analyst selects hospital, date range and blood group, and NBSP shows blood usage, transfusion-patient counts, scheduled demand and anomaly reasons (FR-03-02). For a flagged record the Analyst can Accept, Exclude or Request Verification (FR-03-03). A verification request becomes Pending Verification and goes to Hospital Staff, who answer in UC-14 (see "Hospital Staff: Flow 3 — Respond to a data verification request"). An overdue verification may be accepted with a note or excluded.
 
@@ -163,7 +163,7 @@ flowchart LR
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 (if no active session) | UC-12 Sign in with NBC account | "not needed" (as in the Dept Flow 1) | S-F04-01 |
-| 2 | UC-15 Review and Approve Blood Forecast | `AD-UC-15.md` (v1.0) | S-F03-04 |
+| 2 | UC-15 Review and Approve Blood Forecast | `AD-UC-15.md` (v1.0) | S-F03-03 |
 
 Inside UC-15, not separate boxes: the system produces the draft batch after the data is finalised (FR-03-05). The Analyst reviews it item by item: each Needs Review item is approved as is, adjusted with a reason and approved, or rejected with a reason; the Normal group is then approved in one action, and the Analyst publishes. NBSP records each decision and the audit history, and publishes only the approved items as a new version; rejected and undecided (Draft) items are not published, and earlier versions are kept (FR-03-06, FR-04-04, `AD-UC-15.md` v1.0).
 
@@ -181,7 +181,7 @@ flowchart LR
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 | UC-12 Sign in with NBC account | "not needed" (as in the Dept Flow 1) | S-F04-01 |
-| 2 | UC-16 View Validated Blood Forecast | "not needed" (a display step, no decision) | S-F03-05 |
+| 2 | UC-16 View Validated Blood Forecast | "not needed" (a display step, no decision) | S-F03-04 |
 
 The planning of mobilisation projects is outside NBSP, so it is only the end of the flow and not a box.
 

@@ -89,7 +89,7 @@ Values are examples. The forecast period is assumed weekly (Monday to Sunday) wi
 
 | Actor action | Screen ID |
 |---|---|
-| Select plan type, enter and correct plan details, see confirmation | S-F02-01, tab "Nhu cầu theo kế hoạch" (S-F03-01 was merged into S-F02-01) |
+| Select plan type, enter and correct plan details, see confirmation | S-F02-01, tab "Nhu cầu theo kế hoạch" (former S-F03-01 "Blood demand log" was merged into S-F02-01) |
 
 ## 6. Open questions
 

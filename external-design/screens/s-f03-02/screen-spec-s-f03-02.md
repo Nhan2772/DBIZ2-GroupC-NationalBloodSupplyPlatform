@@ -1,214 +1,244 @@
-# Screen Spec: S-F03-02 Demand Data Review
+# Screen Spec: S-F03-02 Verification response
 
 | Field | Value |
 |---|---|
-| Screen ID | `S-F03-02` |
-| Screen name | Demand Data Review (UI title: **“Rà soát dữ liệu nhu cầu”**) |
-| Actor | NBC Forecasting Analyst — Chuyên viên phân tích dự báo NBC |
-| Priority | Should (per Screen List; does not change any FR priorities) |
+| Screen ID | S-F03-02 |
+| Screen name | Verification response, "Verification Respond" (Vietnamese UI title: "Phản hồi yêu cầu xác minh"; menu label and breadcrumb "Phản hồi xác minh") |
+| Actor | Hospital Staff |
+| Priority | Could (`screen-list.md`; W4 effective priority of FR-03-04: Could, release R3) |
 | Feature | F-03 Clinical Demand & Forecasting |
-| Use cases / FRs | UC-13 · FR-03-02, FR-03-03; related FR-03-04, FR-03-08, FR-04-03, FR-04-04 |
-| Activity / Sequence | [`AD-UC-13`](../../../activity/AD-UC-13.md) · [`SD-UC-13`](../../../use-case/SD-UC-13.md) |
-| Usage Flow | NBC Forecasting Analyst Flow 1, [`usage-flow.md`](../usage-flow.md) |
-| Frame size | **1440 × 1024 px**, desktop, 1× (no mobile mockup) |
-| Mockup images | `img/s-f03-02-{default,empty,loading,error,success}.png` and each corresponding `-numbered.png` (10 PNG) |
-| Design reference | **Canonical screen `external-design/screens/s-f01-01`** (same outer layout); project UI Conventions v2.0 |
-| Version | v3.2 · 29/11/2026 (AD-UC-13 v0.10, SD-UC-13 v2, FR-03-03 EARS v4) |
-| Status | Draft — pending group review |
+| Use cases / FRs | UC-14 · FR-03-04 (as in `screen-list.md`); supporting: FR-04-04 (change history) |
+| Activity diagrams | AD-UC-14 (v1.0) |
+| Sequence diagrams | SD-UC-14 |
+| Usage flow | Hospital Staff Flow 3 "Respond to a data verification request" (`usage-flow.md` v2.3): verification email from NBC → S-F04-01 (if signed out) → **S-F03-02** |
+| Mockup images | `img/s-f03-02-default.png`, `img/s-f03-02-empty.png`, `img/s-f03-02-loading.png`, `img/s-f03-02-error.png`, `img/s-f03-02-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
+| Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), exported at 2x (2880 px). Height grows with the content: 1455 px (default), 1024 px (empty), 1527 px (loading), 1551 px (error), 1131 px (success); the page scrolls vertically |
+| Figma frame | Not yet in Figma. Draft frames on the design canvas https://claude.ai/artifact/BF77VmyRjL3vdqqTiHCMYU (frames "S-F03-02 · Phản hồi xác minh · 1 to 5") |
+| Version | v2.0, 21/11/2026 (changes at the end of this file) |
+| Status | Draft |
 
 ## 1. Purpose
 
-**Shown when:** an authorised NBC Forecasting Analyst opens the clinical demand review workspace through the common sign-in (`S-F04-01`) or Analyst menu. The analyst selects a hospital, date range and blood group. NBSP loads usage quantities, transfusion-patient counts, scheduled demand, flags and their reasons (`FR-03-02`).
+**Shown when:** an NBC Forecasting Analyst has flagged a demand record of the hospital (a usage record or a planned demand, both recorded on S-F02-01) and sent a verification request (UC-13, FR-03-03). The hospital receives an email. Hospital Staff open the request from the email link or from the menu, read the flagged record, the reason it was flagged and the analyst's note, then answer before the deadline in one of three ways: confirm the data is correct, correct it (new value and a reason), or supplement it (more information) (UC-14). NBSP saves the response and the change history, sets the request Responded and notifies the analyst (FR-03-04, FR-04-04).
 
-**Main task:** choose a flagged record and **Chấp nhận bản ghi**, **Loại khỏi dự báo**, or **Yêu cầu xác minh**. A verification request becomes `Pending Verification` and is handed off to Hospital Staff on UC-14; it is **not** an instant successful verification. When a verification is `Overdue`, acceptance requires a note; exclusion remains possible (`FR-03-03`). The server appends the decision history (`FR-04-04`).
+**The user leaves this screen when:** the response is sent and the user opens the next request, opens another menu item, or signs out. The screen has no other way out (`screen-transition.md`: S-F03-02 ends its task and is left through the menu).
 
-**Leaves this screen when:** the user explicitly selects “Xem xét & duyệt dự báo” (`S-F03-04`) from the sidebar or logs out to `S-F04-01`. Completing UC-13 does **not** immediately navigate to UC-15: closing the demand period and generating a forecast draft are background processes (`FR-03-08`, `FR-03-05`).
+**Entry points** (`screen-list.md`, `screen-transition.md`): link in the verification email from NBC (through S-F04-01 when signed out, then back to the request); menu item "Phản hồi xác minh". There is no in-app badge or notification centre.
 
 ## 2. Mockup
 
-![s-f03-02 Default](img/s-f03-02-default.png)
+![S-F03-02 default](img/s-f03-02-default.png)
 
-**Shared NBSP layout:** the same role-aware left sidebar, NBSP brand, 64px account/logout bar, breadcrumb, page heading, subtitle, white rounded cards, form controls, typography, colors, spacing and desktop margins used by the group's **S-F01-01** reference. The only structural difference is the business content: a demand/forecast table in the primary (left) card and its record-review panel in the supporting (right) card. **No alternate HuyếtMạch logo, top-bar global search, analytics KPI card row, or bottom account avatar.**
+**Layout (all states):** sidebar on the left (brand, role group, menu for Hospital Staff); top bar (hospital name, role, Sign out); breadcrumb, title and subtitle; main card on the left of the content area (request header, flagged record, then the response form, or the response summary in the success state); on the right, the card "Yêu cầu của bệnh viện" (the hospital's verification requests, the open one highlighted) and the card "Trạng thái yêu cầu".
 
-**Numbered images:** the blue numbers in each image refer directly to the element IDs in §3. **Five original + five numbered** images are provided, following the sample S-F01-01's exact naming convention.
+**Numbered images:** each number is the # in the element inventory (section 3), placed at the top-right corner of the element (at the left edge for elements 29, 31 and 42, at the end of the text for one-line texts). Every visible element has its own number: a field's label and control are one element, its helper text is a separate element, and each part of a card is numbered separately. A repeated element (a list row, a status chip in a list) is numbered once, on its first occurrence. Elements 28 and 29 are numbered once, on the "Giá trị đúng" field; 28 replaces the helper texts 22 and 25 in the error image.
 
-| State | Numbered image | Numbers visible |
+| State | Numbered image | Numbers shown |
 |---|---|---|
-| **Default** | ![s-f03-02 default numbered](img/s-f03-02-default-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 |
-| **Empty** | ![s-f03-02 empty numbered](img/s-f03-02-empty-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 25 |
-| **Loading** | ![s-f03-02 loading numbered](img/s-f03-02-loading-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 26 |
-| **Error** | ![s-f03-02 error numbered](img/s-f03-02-error-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 27, 28 |
-| **Success** | ![s-f03-02 success numbered](img/s-f03-02-success-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 29, 30 |
+| Default | ![](img/s-f03-02-default-numbered.png) | 1–7, 11–27, 30–36 |
+| Empty | ![](img/s-f03-02-empty-numbered.png) | 1–7, 30, 33–36, 45–46 |
+| Loading | ![](img/s-f03-02-loading-numbered.png) | 1–7, 9, 11–27, 30–36 |
+| Error | ![](img/s-f03-02-error-numbered.png) | 1–8, 11–21, 23–24, 26–36 |
+| Success | ![](img/s-f03-02-success-numbered.png) | 1–7, 10–13, 30–44 |
 
-| State | Original PNG |
-|---|---|
-| **Default** | [`img/s-f03-02-default.png`](img/s-f03-02-default.png) |
-| **Empty** | [`img/s-f03-02-empty.png`](img/s-f03-02-empty.png) |
-| **Loading** | [`img/s-f03-02-loading.png`](img/s-f03-02-loading.png) |
-| **Error** | [`img/s-f03-02-error.png`](img/s-f03-02-error.png) |
-| **Success** | [`img/s-f03-02-success.png`](img/s-f03-02-success.png) |
+| State | Image | What it shows |
+|---|---|---|
+| Default (with data) | `img/s-f03-02-default.png` | Open request for a planned demand of 40 đơn vị O+; "Sửa dữ liệu" chosen, new value 14 and a reason; Send enabled |
+| Empty | `img/s-f03-02-empty.png` | The hospital has no verification request |
+| Loading | `img/s-f03-02-loading.png` | Sending banner, response cards and fields disabled, Send with spinner |
+| Error | `img/s-f03-02-error.png` | "Sửa dữ liệu" chosen with no new value and no reason (AD-UC-14 d2 [incomplete]): banner and a message under each missing field; the request stays Open |
+| Success | `img/s-f03-02-success.png` | Success banner, request now "Đã phản hồi", response summary, change history, next request |
 
-All UI labels are Vietnamese. The output is a **1440 × 1024 px desktop image**, using the tokens in [UI Conventions v2.0](../../ui-conventions.md). Representative values are test data, not real hospital records or new business thresholds.
+The Overdue and Responded views of a request have no image; they are described in section 4. An Overdue request appears in the list of every image.
+
+All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../ui-conventions.md#6-design-tokens)), except the colours listed in open question 8.
 
 ## 3. Element inventory
 
-Every number refers to a visible element or UI group; English terms in the spec are for engineering traceability, while labels rendered in the images are Vietnamese.
+Vietnamese labels are written as they appear in the mockup.
 
-### 3.1. Page frame — all states
+### 3.1 Page frame and banners (all states)
 
-| # | Element | Type | Content / data source | Required | Validation and behaviour |
-|---:|---|---|---|---|---|
-| 1 | Brand | Logo + text | `NBSP`; “Chuỗi cung ứng máu” | Yes | Exact structure/position as S-F01-01; no actor-specific rebranding. |
-| 2 | Menu for Forecasting Analyst | Role-based navigation | “Rà soát dữ liệu nhu cầu”, “Xem xét & duyệt dự báo”; active item highlighted | Yes | Only screens authorised to Analyst are displayed (FR-04-03). |
-| 3 | Account header | Read-only session text | NBC unit/account display name from the authenticated session (exact API field pending); role “Chuyên viên phân tích dự báo” | Yes | No unrelated account or simulated personal name. |
-| 4 | Đăng xuất | Secondary button | Static action label | Yes | Ends session; navigates to `S-F04-01`. |
-| 5 | Breadcrumb | Read-only navigation context | “Dự báo và dữ liệu / [Tên màn hình]” | Yes | Text contextual only; does not create a new screen/route. |
-| 6 | Page title | Heading | Screen title in Vietnamese | Yes | Must equal UI Conventions and Screen List. |
-| 7 | Subtitle | Supporting text | One short description of business task | Yes | No claim that the system has completed a task prematurely. |
+| # | Element | Type | Content / data source | Required | Validation |
+|---|---|---|---|---|---|
+| 1 | Brand | Logo and text | static: "NBSP", "Chuỗi cung ứng máu" | Yes | none |
+| 2 | Menu | Navigation | static; role group "NHÂN VIÊN BỆNH VIỆN" and the items allowed for Hospital Staff (FR-04-03): "Yêu cầu cấp máu", "Chi tiết lô hàng", "Sử dụng & nhu cầu máu", "Phản hồi xác minh" (current, marked by background, left bar and bold text), "Tổng quan tồn kho". No count badge on any item (`screen-list.md`, UI conventions OQ-03) | Yes | none |
+| 3 | Account info | Text | `hospital.name` ("[Tên bệnh viện]") and the role "Nhân viên bệnh viện", from the session | Yes | none |
+| 4 | Sign out | Secondary button | label "Đăng xuất" | Yes | none |
+| 5 | Breadcrumb | Text | static: "Phản hồi xác minh" | Yes | none |
+| 6 | Title | Header | static: "Phản hồi yêu cầu xác minh" | Yes | none |
+| 7 | Subtitle | Text | static: "Xem bản ghi NBC gắn cờ và xác nhận, sửa hoặc bổ sung dữ liệu trước hạn phản hồi." | Yes | none |
+| 8 | Error banner | Banner (`role="alert"`) | static: "Chưa gửi phản hồi. Yêu cầu vẫn đang chờ phản hồi. Vui lòng nhập các trường được đánh dấu và gửi lại." (proposed copy, open question 9) | No | shown only after an incomplete response |
+| 9 | Sending banner | Banner (`role="status"`) with spinner | static: "Đang gửi phản hồi xác minh. Vui lòng chờ hệ thống xác nhận." | No | shown only while the server has not answered |
+| 10 | Success banner | Banner (`role="status"`) with tick icon | static: "Đã gửi thông tin xác minh. Hệ thống đã ghi nhận phản hồi để chuyên viên xem xét." (UI conventions §4.2) | No | shown only after the server confirms |
 
-### 3.2. Demand data and review controls
+### 3.2 Request and flagged record (default, loading, error and success states)
 
-| # | Element | Type | Content / data source | Required | Validation and behaviour |
-|---:|---|---|---|---|---|
-| 8 | Dữ liệu nhu cầu heading | Card title + description | Section title and purpose | Yes | Left main card is aligned with S-F01-01 primary card. |
-| 9 | Bệnh viện | Select | `filter.hospital_id` — sample “Bệnh viện A” | Yes | Authorised hospital only, required for filtered query. |
-| 10 | Khoảng thời gian | Date-range select | `filter.date_from`, `date_to`, `dd/MM/yyyy` | Yes | Start ≤ end; dates are not invented by the UI. |
-| 11 | Nhóm máu | Select | `filter.blood_group`: example O+ | Yes | Only configured ABO+Rh values; may change before query. |
-| 12 | Áp dụng bộ lọc | Primary button | Run demand-data query | Yes | Disabled while query is loading. |
-| 13 | Phạm vi / số liệu tổng | Read-only summary strip | Response counts: all records, flagged, Pending Verification | If loaded | Numbers refer to same filter and returned dataset. 24/3/1 are mock values. |
-| 14 | Bảng dữ liệu nhu cầu | Table | `record.date`, `hospital`, `blood_group`, `usage_units`, `patient_count`, `scheduled_demand_units`, `record.status` | If records | One row per record; clinic counts labelled; no fabricated hospital privacy scope. |
-| 15 | Dòng đang chọn | Selected table row | `record.id`, highlighted first row with “Xem” action | If selected | Panel must reference exactly this record; highlight uses green bar + background. |
-| 16 | Phân trang | Pagination | Current page, total records | If multiple records | Shown 1–5/24 only as mock data; number of rows configurable. |
-| 17 | Chi tiết bản ghi | Support card | Record context: hospital, day, blood group | Yes | Right card reuses form/card style of S-F01-01. |
-| 18 | Trạng thái bản ghi | Status chip | UI anomaly flag / request `Overdue` / record `Pending Verification` | If record | Distinguish the anomaly flag, the verification-request Overdue state and the demand-record Pending Verification state; do not combine them into one database status. |
-| 19 | Các chỉ số bản ghi | Read-only key/value | Hospital, blood group, used units, patient count, planned demand | If selected | Must match selected `record.id`. |
-| 20 | Lý do cần xem xét | Warning notice | `flag_reason`; for a record returned from verification, also the hospital response (`verification.response_type`, corrected value with the prior value, note) or "Bệnh viện không phản hồi" | If flagged | Does not invent anomaly threshold. |
-| 21 | Ghi chú quyết định | Textarea | `decision.note` | Conditional | Required to accept a record whose verification ended without hospital response; otherwise optional (FR-03-03 v4). |
-| 22 | Chấp nhận bản ghi | Primary button | `decision.action=accept` | If eligible | Without hospital response a non-empty note is required; no save when validation fails. |
-| 23 | Loại khỏi dự báo | Secondary button | `decision.action=exclude` | If eligible | Store Excluded + audit; no automatic forecast publish. |
-| 24 | Yêu cầu xác minh | Secondary button | `decision.action=request_verification` | If eligible | Create request, mark Pending Verification and notify Hospital via the verification email. Shown only if the record was never sent for verification (FR-03-03 v4, AD-UC-13 guard of d2); hidden on a returned record. While the record is Pending Verification the panel shows "Đang chờ bệnh viện phản hồi" instead of the three actions. |
+| # | Element | Type | Content / data source | Required | Validation |
+|---|---|---|---|---|---|
+| 11 | Request label and code | Text | "Yêu cầu xác minh" and `verification.id` ("[Mã yêu cầu xác minh]") | Yes | read-only |
+| 12 | Request status chip | Chip | `verification.status`: Open "Chờ phản hồi" (clock), Responded "Đã phản hồi" (tick), Overdue "Quá hạn" (alert) | Yes | read-only |
+| 13 | Deadline line | Text with clock icon | Open: "Hạn phản hồi: `verification.deadline` · còn N ngày"; Responded: "Phản hồi lúc `verification.responded_at` · hạn `verification.deadline`"; Overdue: "Đã quá hạn lúc `verification.deadline`" | Yes | deadline from configuration (W0 Table 3) |
+| 14 | Flagged record title | Header | static: "Bản ghi bị gắn cờ" | Yes | none |
+| 15 | Flagged record rows | Label–value rows | "Loại dữ liệu" `record.kind` (Sử dụng máu · Đã sử dụng/Đã loại bỏ, or Nhu cầu theo kế hoạch · Phẫu thuật theo lịch/Truyền máu định kỳ); "Mã bản ghi" `record.id`; the record date ("Ngày sử dụng", "Ngày phẫu thuật" or "Ngày bắt đầu"); "Nhóm máu · chế phẩm"; row 16; "Gửi lúc" `record.created_at` | Yes | read-only |
+| 16 | Sent value row | Label–value row | "Giá trị đã gửi" `record.flagged_value` + unit | Yes | read-only |
+| 17 | Flag reason | Notice with flag icon | title "Lý do gắn cờ"; `verification.flag_reason`, the reason produced by the configured validation rule (FR-03-02); the mockup shows "[Lý do theo quy tắc kiểm tra] · Ví dụ: …" | Yes | read-only; the screen does not invent a threshold |
+| 18 | Analyst note | Note box | "Ghi chú của chuyên viên NBC · `verification.created_at`"; `verification.analyst_note` | No | read-only; hidden when empty |
 
-### 3.3. State-specific elements
+### 3.3 Response form (default, loading and error states)
 
-| # | Element | Type | Content / data source | Required | Validation and behaviour |
-|---:|---|---|---|---|---|
-| 25 | Empty placeholder | Info state | “Không có dữ liệu phù hợp”; adjust filters | Empty | Means current query is empty, not necessarily that the full dataset is empty. |
-| 26 | Loading skeleton | Placeholder | Demand table and selected-record panel while retrieving | Loading | No record decision can be submitted while loading. |
-| 27 | Error banner | Alert | “Chưa thể chấp nhận bản ghi”; overdue note required | Error | Server record remains unchanged. |
-| 28 | Inline note error | Validation text | “Nhập ghi chú trước khi chấp nhận bản ghi quá hạn.” | Error | Displayed beneath textarea; error not conveyed by color alone. |
-| 29 | Success banner | Status message | “Đã ghi nhận yêu cầu xác minh…” | Success | Shown after verified server response. |
-| 30 | Pending Verification information | Read-only notice | Record now waiting for Hospital UC-14 | Success | Not confused with Accepted/verified. |
+| # | Element | Type | Content / data source | Required | Validation |
+|---|---|---|---|---|---|
+| 19 | Response title | Header | static: "Phản hồi của bệnh viện" | Yes | none |
+| 20 | Response type | Label and single-choice cards (3) | label "Hướng phản hồi *"; `response.type`: "Xác nhận dữ liệu đúng" (Giữ nguyên giá trị đã gửi), "Sửa dữ liệu" (Nhập giá trị đúng và lý do sửa), "Bổ sung thông tin" (Giữ giá trị, giải thích thêm) | Yes | exactly one value (FR-03-04) |
+| 21 | Corrected value | Label and number input with unit | shown only for "Sửa dữ liệu"; "Giá trị đúng *"; `response.corrected_value`; placeholder "Nhập số đơn vị đúng"; unit of the flagged field | Yes for Correct | whole number of 1 or more [0 allowed? open question 4]; different from the sent value |
+| 22 | Corrected value hint | Helper text | static: "Số nguyên từ 1 trở lên." | Yes for Correct | replaced by the error message when invalid |
+| 23 | Sent value reminder | Text beside element 21 | "Giá trị đã gửi: `record.flagged_value`" | Yes for Correct | read-only |
+| 24 | Response text | Label and multi-line text | label by type: "Ghi chú (không bắt buộc)" for Confirm, "Lý do sửa *" for Correct, "Thông tin bổ sung *" for Supplement; `response.note` | Yes for Correct and Supplement | not empty for Correct and Supplement (AD-UC-14 d2); maximum length [TBD] |
+| 25 | Response text hint | Helper text | static: "Chuyên viên NBC đọc ghi chú này khi xem lại bản ghi." | Yes | replaced by the error message when invalid |
+| 26 | Send response | Primary button | label "Gửi phản hồi xác minh"; while sending a spinner and "Đang gửi…" | Yes | disabled while sending; hidden when the request is not Open |
+| 27 | Cancel changes | Secondary button | label "Hủy thay đổi" | No | disabled while sending |
+| 28 | Field error messages | Inline text with error icon | one message under each missing or invalid field, in place of its helper text (texts in section 4) | No | shown only after an incomplete response |
+| 29 | Invalid field marker | Border | red 2 px border on each invalid field, together with element 28 | No | shown only after an incomplete response |
+
+### 3.4 Right column (all states)
+
+| # | Element | Type | Content / data source | Required | Validation |
+|---|---|---|---|---|---|
+| 30 | Request list title | Header | static: "Yêu cầu của bệnh viện" | Yes | none |
+| 31 | Request list | List of links | the hospital's verification requests, Open first then by deadline; each row: `verification.id`, the record ("Nhu cầu" or "Sử dụng máu" · `blood_type` · record date), "Hạn `deadline`" or "Phản hồi `responded_at`"; the request shown in the main card has a green border and background (`aria-current`) | Yes | only the signed-in hospital's requests (BR-06, FR-04-03) |
+| 32 | Row status chip | Chip in each row | "Chờ phản hồi", "Đã phản hồi" or "Quá hạn" | Yes | read-only |
+| 33 | Status guide title | Header | static: "Trạng thái yêu cầu" | Yes | none |
+| 34 | Step "Chờ phản hồi" | Status chip and one line | static: "Bệnh viện xác nhận, sửa hoặc bổ sung trước hạn." | Yes | none |
+| 35 | Step "Đã phản hồi" | Status chip and one line | static: "Phản hồi và lịch sử thay đổi được lưu; chuyên viên NBC được thông báo." | Yes | none |
+| 36 | Step "Quá hạn" | Status chip and one line | static: "Hết hạn mà chưa phản hồi: yêu cầu đóng lại, chuyên viên NBC tự quyết định." | Yes | none |
+
+### 3.5 Response summary (success state)
+
+| # | Element | Type | Content / data source | Required | Validation |
+|---|---|---|---|---|---|
+| 37 | Summary title | Header | static: "Phản hồi đã gửi" | No | none |
+| 38 | Response summary | Label–value rows | "Bản ghi" `record.id` · `blood_type` · `blood_product` · record date; "Hướng phản hồi" `response.type`; row 39; "Lý do sửa" / "Thông tin bổ sung" / "Ghi chú" `response.note` ("—" when empty); "Trạng thái yêu cầu" (element 40) | No | read-only |
+| 39 | Value change row | Label–value row | "Giá trị": `record.flagged_value` → `response.corrected_value` (Correct only) | No | read-only |
+| 40 | Status chip | Chip | `verification.status` = Responded, "Đã phản hồi" | No | read-only |
+| 41 | History title | Header | static: "Lịch sử thay đổi" | No | none |
+| 42 | Change history | Timeline | entries of the audit trail for this record, oldest first: `audit.at`, the action ("Bệnh viện lưu kế hoạch", "NBC yêu cầu xác minh", "Bệnh viện sửa dữ liệu"), prior and final value, `audit.actor`; the newest entry has a filled green dot (FR-04-04) | No | read-only, append-only |
+| 43 | Next-step note | Banner (note) with info icon | static: "Chuyên viên NBC sẽ quyết định chấp nhận hoặc loại bản ghi khỏi dự báo. Bệnh viện không cần làm thêm cho yêu cầu này." | No | none |
+| 44 | Open next request | Primary button with arrow icon | label "Mở yêu cầu tiếp theo" | No | hidden when no other request is Open |
+
+### 3.6 Empty state
+
+| # | Element | Type | Content / data source | Required | Validation |
+|---|---|---|---|---|---|
+| 45 | Empty message | Empty-state panel with inbox icon | static: "Không có yêu cầu xác minh cần phản hồi" and "Khi NBC gắn cờ dữ liệu sử dụng hoặc nhu cầu của bệnh viện, yêu cầu sẽ hiện ở đây và được gửi kèm email." | No | shown only when the hospital has no verification request, in place of 11 to 29 |
+| 46 | List empty message | Text | static: "Chưa có yêu cầu xác minh nào." | No | in place of element 31 |
 
 ## 4. States
 
 | State | What the user sees | Trigger |
 |---|---|---|
-| **Default** | Shared NBSP shell; demand filter, slim summary (not separate analytics cards), result table and selected-record detail on right. Analyst chooses Accept/Exclude/Request Verification. | Valid query returns at least one record. |
-| **Empty** | Filter controls remain; left table area shows “Không có dữ liệu phù hợp”; right card explains no record is selected; no decision actions. | Filtered query returns zero rows. |
-| **Loading** | Filter values persist but action is disabled; table and detail become skeletons, no success message. | Initial load or filter submission before server responds. |
-| **Error** | Right panel shows overdue verification, missing-note banner and inline error. Existing values and selected row are preserved. | Analyst attempts Accept on Overdue without a note. No decision is stored. |
-| **Success** | Right panel shows verified creation of a verification request; selected record shows “Đang chờ xác minh”. | Server records request and reports success; Hospital response is still outstanding. |
-
-**Other supported behaviours not illustrated as separate PNGs:** Non-empty result sets with no flagged rows (read-only, no decision), Accepted/Excluded confirmation messages, a hospital response returning an item for analyst re-review, uncertain network outcome, and the background deadline/cut-off rule. A Pending Verification record cannot be presented as Accepted merely because the email was sent. Each uses this same Screen ID and is described in AD/SD.
+| Default (with data) | Request "[Mã yêu cầu xác minh]", status "Chờ phản hồi", deadline 24/11/2026 17:00 (còn 3 ngày). Flagged record: planned demand, scheduled surgery 26/11/2026, O+ · Hồng cầu lắng, 40 đơn vị, sent 18/11/2026 09:12; flag reason; analyst note of 20/11/2026 14:05. Response "Sửa dữ liệu" chosen, "Giá trị đúng" 14, "Lý do sửa" filled. Send and Cancel enabled. The list shows 4 requests (2 Open, 1 Overdue, 1 Responded), the first highlighted | The user opens an Open request from the email link or the list |
+| Empty (no data) | The main card shows only the empty message (element 45); the list says "Chưa có yêu cầu xác minh nào."; the status guide stays | The hospital has no verification request |
+| Loading | Sending banner (element 9) at the top of the main card; response cards and fields disabled (grey) and keep their values; Send shows a spinner and "Đang gửi…"; Cancel disabled | The user pressed Send and the server has not answered |
+| Error | Error banner (element 8). Under each missing or invalid field, a red border, an error icon and the message that replaces the hint: "Chọn hướng phản hồi.", "Nhập giá trị đúng là số nguyên từ 1 trở lên.", "Giá trị đúng phải khác giá trị đã gửi.", "Nhập lý do sửa dữ liệu.", "Nhập thông tin bổ sung.". Nothing is saved, the request stays Open and every value already entered is kept (AD-UC-14 s1). **Uncertain result** (no image): banner "Chưa xác định được kết quả thao tác. Hãy tải lại trạng thái hiện tại trước khi thử lại."; values kept, nothing shown as sent. **Deadline passed while the form is open** (no image): the server refuses the response; banner "Yêu cầu xác minh đã quá hạn. Phản hồi không được ghi nhận; chuyên viên NBC sẽ quyết định với bản ghi." (proposed copy); the request becomes "Quá hạn" | Correct or Supplement without its value or text; or the connection is lost; or the deadline passed before the server received the response |
+| Success / confirmation | The form is replaced by the success banner, the request header with "Đã phản hồi" and the response time, the response summary, the change history, the next-step note and "Mở yêu cầu tiếp theo". In the list the request shows "Đã phản hồi" | The server saved the response and the change history, set the request Responded and notified the analyst (FR-03-04, FR-04-04) |
+| Overdue request (no image) | Header with "Quá hạn" and "Đã quá hạn lúc `deadline`"; the flagged record, reason and note read-only; no response form and no Send button; warning banner "Yêu cầu đã quá hạn phản hồi. Chuyên viên NBC sẽ quyết định chấp nhận hoặc loại bản ghi." (proposed copy) | The user opens a request whose deadline has passed (AD-UC-14 t1, open question 2) |
+| Responded request (no image) | Same as the success state without the success banner and without "Mở yêu cầu tiếp theo" | The user opens a request already answered |
 
 ## 5. Interactions and navigation
 
-| # | Element | User action | System response | Screen |
-|---:|---|---|---|---|
-| 1 | Sidebar review | Click | Retains or reopens current workspace. | `S-F03-02` |
-| 2 | Sidebar forecast | Click | Opens draft-review workspace; does not create draft. | `S-F03-04` |
-| 3 | Filters | Select hospital, dates, blood group | Updates temporary selections; validates scope. | Stays |
-| 4 | Áp dụng bộ lọc | Click | Retrieve demand data / flags for selected scope; Loading → Default or Empty. | Stays |
-| 5 | Table row “Xem” | Click | Loads matching record into right card. | Stays |
-| 6 | Chấp nhận bản ghi | Click | Stores Accepted + audit if conditions met; missing note on a record without hospital response → Error. | Stays |
-| 7 | Loại khỏi dự báo | Click | Stores Excluded + audit; record excluded from forecast inputs. | Stays |
-| 8 | Yêu cầu xác minh | Click | Saves request and marks Pending Verification; display Success after server confirms. | Stays |
-| 9 | Pagination | Click | Returns next page of authorised filtered data. | Stays |
-| 10 | Đăng xuất | Click | Ends the session. | `S-F04-01` |
+| # | Element | User action | System response | Goes to screen |
+|---|---|---|---|---|
+| 1 | Request in the list (31) | click | Shows that request in the main card: the form for an Open request, the read-only view for a Responded or Overdue one; unsent values of the previous request are discarded | stays |
+| 2 | Response type (20) | click | Selects that type; shows "Giá trị đúng" only for "Sửa dữ liệu"; changes the label and required mark of the response text; clears the related errors | stays |
+| 3 | Corrected value (21), response text (24) | enter | Stores the value; clears its error message and red border | stays |
+| 4 | Gửi phản hồi xác minh (26) | click, or Enter | Loading, then: if complete, saves the response and the change history, sets the request Responded, notifies the analyst (FR-03-04, FR-04-04), success state; if incomplete, saves nothing, error state, the request stays Open | stays |
+| 5 | Hủy thay đổi (27) | click | Clears the response type, value, text and messages; the request stays Open | stays |
+| 6 | Mở yêu cầu tiếp theo (44) | click | Shows the next Open request of the list | stays |
+| 7 | Link in the verification email | open | After sign-in if needed, opens this screen with that request selected | S-F03-02 (through S-F04-01 when signed out) |
+| 8 | Menu item "Yêu cầu cấp máu" | click | Opens the blood request form | S-F01-01 |
+| 9 | Menu item "Chi tiết lô hàng" | click | Opens the shipment screen | S-F01-02 |
+| 10 | Menu item "Sử dụng & nhu cầu máu" | click | Opens the blood usage and demand record | S-F02-01 |
+| 11 | Menu item "Phản hồi xác minh" | click | Current screen; selects the first Open request | stays |
+| 12 | Menu item "Tổng quan tồn kho" | click | Opens the inventory dashboard | S-F02-02 |
+| 13 | Sign out | click | Ends the session | S-F04-01 |
+
+Leaving the screen with unsent values discards them; no confirmation dialog is shown (no modal for this screen in `screen-list.md`).
 
 ## 6. Screen-level rules
 
-| ID | Rule | Source |
+| Rule ID | Rule | Source |
 |---|---|---|
-| SR-13-01 | Actor must be NBC Forecasting Analyst; menu/data/action scope verified by backend. | FR-04-03 |
-| SR-13-02 | Display usage, patient counts, planned demand, flags and reasons; do not define thresholds in the frontend. | FR-03-02 |
-| SR-13-03 | Decisions apply to exactly one selected flagged record. | FR-03-03, AD-UC-13 |
-| SR-13-04 | A record whose verification ended **without hospital response** can be accepted **only with a note**, or excluded. There is no separate overdue step: the record returns to the same review. | FR-03-03 v4, AD-UC-13 v0.10 |
-| SR-13-05 | Sending verification leaves record Pending Verification; Hospital answers later in UC-14. | FR-03-03, FR-03-04 |
-| SR-13-06 | Save action, actor, timestamp and prior/next values in audit log. | FR-04-04 |
-| SR-13-07 | Closing a period / generating Draft happens in background, not through UC-13 screen. | FR-03-08, FR-03-05 |
-| SR-13-08 | Error/Loading/Success are UI states, not new business-object statuses. | UI Conventions §3 |
-| SR-13-09 | If the selected scope has data but **no flagged records**, show ordinary records without validation actions; this is not the Empty state. | AD-UC-13 d1 (no unresolved record) |
-| SR-13-10 | Verification can be requested **once per record**. A record returned from verification shows the hospital response (or "no response") and offers only Accept and Exclude. A record waiting for the hospital shows "Đang chờ bệnh viện phản hồi" and no actions; the analyst goes on with other records. | FR-03-03 v4, AD-UC-13 v0.10 |
+| SR-001 | A response is saved only if a type is chosen and, for "Sửa dữ liệu", the new value and the reason are filled, or, for "Bổ sung thông tin", the information is filled; otherwise nothing is saved and the request stays Open. | FR-03-04, AD-UC-14 d2 |
+| SR-002 | After an incomplete response every value already entered stays in the form. | AD-UC-14 s1, UI conventions §4.1 |
+| SR-003 | Only an Open request can be answered, and only once. A Responded or Overdue request is shown read-only. | AD-UC-14 (states Open, Responded, Overdue, activity-index), open question 2 |
+| SR-004 | Each response appends the actor, time, prior value, final value and note to the change history; earlier entries are never overwritten. | FR-03-04, FR-04-04 |
+| SR-005 | The response does not decide the record: after a correction the analyst still accepts or excludes it in UC-13. The screen never shows the record as Accepted or verified. | AD-UC-14 reading note, FR-03-03 |
+| SR-006 | "Success" is shown only after the server confirms; while it waits, the fields and buttons are disabled so the response cannot be sent twice. If the result is unknown, the screen does not say that it was sent or failed. | UI conventions v2.0 §3, §4.1 |
+| SR-007 | Hospital Staff see and answer only their own hospital's verification requests. | BR-06, FR-04-03 |
+| SR-008 | A request still unanswered at the forecast cut-off is excluded from the forecast; the screen does not promise otherwise. | BR-08, FR-03-08 |
+| SR-009 | No count badge is shown on the menu: verification requests reach the hospital by email, and the menu item leads to them. | `screen-list.md`, `screen-transition.md`, UI conventions OQ-03 |
+| SR-010 | State is never shown by colour alone: a selected response type has a filled radio and a border, an error an icon and text, a status chip a marker and a word. | UI conventions v2.0 §5 |
 
 ## 7. Linked requirements
 
-| Requirement | Coverage on this screen |
+| FR ID | What this screen does for it |
 |---|---|
-| FR-03-02 | Filter scope, retrieve demand records and show anomaly flags/reasons. |
-| FR-03-03 | Record Accepted/Excluded/Pending Verification; verification once per record; show the returned result; require a note to accept without hospital response. |
-| FR-04-03 | Actor-scoped data and actions. |
-| FR-04-04 | Append decision audit entries. |
-| FR-03-04 / UC-14 | Hospital response is outside this screen; returning to review after verification. |
-| FR-03-08 | Forecast cut-off runs independently; no extra button. |
+| FR-03-04 | Shows the flagged record, the reason and the analyst note; provides the confirm, correct and supplement response and the Send action; shows Responded after the save; shows Overdue requests read-only |
+| FR-04-04 | Shows the change history of the record in the success state; every response adds an entry |
+| FR-04-03 | Shows only the menu items and the verification requests allowed for the signed-in Hospital Staff |
 
-## 8. Desktop and accessibility notes
+## 8. Responsive and accessibility notes
 
-- **1440 × 1024 px** rendered at 1×; desktop only. The frame uses the exact S-F01-01 visual shell (16px outer margin, 235–240px sidebar, 64px topbar, 2 rounded white content cards).
-- Sidebar only contains role-authorised screens; there is no invented global search or user avatar card. `S-F04-01` remains the shared login, not a workspace.
-- Table headers and numerical units remain visible. Long content should scroll/paginate at implementation; never shrink to illegibility.
-- Each input keeps a persistent label; error messages appear next to related fields and are announced (`role="alert"`), while Success uses `role="status"`.
-- Keyboard order: menu → filters → table → detail → note → actions. Focus visible. Minimum meaningful control contrast and text contrast follow UI Conventions §5.
+- The mockups are drawn at 1440 px wide only (UI conventions §2.1). If a narrow window is added later, the request list moves above the main card.
+- Every field has a visible label that stays when a value is entered; placeholders never replace labels. Required fields are marked with *, and an optional note says "(không bắt buộc)".
+- The response type cards are a `radiogroup`; arrow keys move between them. When the type changes, the change of fields is announced (`aria-live="polite"`) and focus stays on the card.
+- Error messages sit under their field and are linked to it (`aria-invalid`, `aria-describedby`); the error banner uses `role="alert"`, the sending and success banners `role="status"`.
+- The request list is a list of links; the selected request has `aria-current="true"` as well as its green border.
+- Keyboard: Tab follows the reading order (request list, then response type, value, text, Send, Cancel); a focus outline is visible; Enter on Send sends the response.
+- Body text contrast at least 4.5:1; borders of inputs and cards at least 3:1. Disabled fields in the loading state keep their values readable.
+- The deadline is written as a date and time and "còn N ngày", not shown by colour alone.
+- Body text 14–16 px; helper and error text 13 px.
 
-## 9. Mockup corrections and source consistency
+## 9. Mockup corrections
 
-| Issue in earlier file | Correction in this version |
-|---|---|
-| HuyếtMạch branding, account avatar and independent sidebar language | Replaced with **NBSP / Chuỗi cung ứng máu** and shared Analyst-role sidebar matching S-F01-01. |
-| Topbar had different navigation and badges | Replaced with account title and outlined “Đăng xuất” button. |
-| Multiple standalone KPI cards made it look like a different product | Replaced with a compact summary strip inside the main business card. |
-| Data grid and controls floated across multiple dashboard panels | Consolidated under one left white card, with one supporting review card on the right. |
-| 5 numbered files were incomplete or did not use current reference style | Exported all 5 numbered screenshots using blue element IDs matching §3. |
-| Error/Success semantics risked changing the record too early | Error keeps record unchanged; Success confirms verification request only, not hospital response. |
+| # | Image | Problem | Fix |
+|---|---|---|---|
+| 1 | All | The frames exist only on the design canvas, not in the team's Figma file | Rebuild them in Figma as frames "S-F03-02 · Phản hồi xác minh · 1 to 5", then export again |
+| 2 | — | No image for the Overdue and Responded views, nor for the response types "Xác nhận dữ liệu đúng" and "Bổ sung thông tin" | Add frames if the team wants them; section 4 describes them |
+| 3 | Default, loading, error | The flag reason is a placeholder with a sample sentence | Replace with the real rule text once the anomaly rules are configured (W0 Table 3) |
 
 ## 10. Open questions
 
 | # | Question | Blocking? | Status |
 |---|---|---|---|
-| 1 | What precise anomaly rules/thresholds are configured by the client? | Yes | Open; illustrated reason is only an example. |
-| 2 | What deadline applies to a hospital verification request? | No | Open; overdue branch uses system-provided flag. |
-| 3 | What are the backend record IDs, precise sorting and page-size rules? | No | Open; only proposed presentation in mock. |
-| 4 | Should supplementary light warning/status backgrounds be formalized as UI color tokens? | No | Open; follow project UI Conventions OQ-08. |
-| 5 | Screen List assigns `Should` to S-F03-02 while W1 marks FR-03-02 and FR-03-03 `Must`. Which priority controls delivery? | Yes for scope planning | Leave Screen List priority unchanged until the team resolves the discrepancy. |
+| 1 | [NEEDS CLARIFICATION: what response deadline does the hospital get? (AD-UC-14 Q1, W5 Q2)] | No | Open. Configurable (W0 Table 3); the mockup shows 24/11/2026 17:00. |
+| 2 | [NEEDS CLARIFICATION: can the hospital still respond after the request is Overdue? (AD-UC-14 Q2)] | No | Open. Default: no; read-only, the analyst decides in UC-13. |
+| 3 | [NEEDS CLARIFICATION: when the flagged record is a usage record, does a correction change the hospital inventory and lots, or only the demand data for the forecast?] | Yes | Open. The mockup uses a planned demand, so no stock is involved. |
+| 4 | [NEEDS CLARIFICATION: which fields of a record can be corrected (quantity only, or also date, blood type, product, number of patients)? May the corrected value be 0?] | Yes | Open. Default: only the flagged numeric value, 1 or more. |
+| 5 | [NEEDS CLARIFICATION: is the note required for "Xác nhận dữ liệu đúng"?] | No | Open. Default: optional. |
+| 6 | Can one request concern several records? | No | Closed (AD-UC-14): one record per request. |
+| 7 | [NEEDS CLARIFICATION: no FR asks for the list of requests (element 31). Keep it?] | No | Open. Default: keep, read-only; it is the way to reach a request from the menu. |
+| 8 | Colours in the mockup that are proposed and not yet in the UI conventions v2.0 §6: border-strong `#AFC0B5`, warning-bg `#FDEDE4` (flag reason, chip "Chờ phản hồi"), error-bg `#FBEAED` (chip "Quá hạn", error banner), disabled/loading grey `#EEF1EF`, text-secondary `#5A6D63`. | No | Open. Same list as S-F02-01. |
+| 9 | The UI conventions §4.2 have only the success copy for S-F03-02. Add the error, sending, overdue and deadline-passed texts used here. | No | Open. |
 
 ---
 
 ## Completion checklist
 
-- [x] 5 original PNG + 5 numbered PNG, lower-case and in this screen's `img/` folder.
-- [x] All screenshots **1440 × 1024 px** and aligned to reference S-F01-01.
-- [x] Every numbered bubble corresponds to §3; each state contains only its relevant numbers.
-- [x] UI copy is Vietnamese; labels/values use formats from UI Conventions.
-- [x] Every action traces to the listed UC/FR or an open question.
-- [x] Navigation targets exist in Screen List; no extra screen for error/success.
-- [x] Error and Success show server-state distinctions clearly.
-- [ ] Actual anomaly thresholds and deadlines to be agreed before code handoff.
-- [ ] Mockup v3.2: draw a returned record (hospital response next to the prior value, Request Verification hidden) and the "Đang chờ bệnh viện phản hồi" panel (SR-13-10).
+- [x] The mockup images are separate files, named with the Screen ID, at the frame width. *(five images, 2x)*
+- [x] The numbered images exist, and their numbers match the # column of the element inventory.
+- [x] Every visible element in the mockup appears in the element inventory.
+- [ ] Every colour in the mockup is a design token from the UI conventions. *(five proposed colours, see question 8)*
+- [x] Every input element has a validation rule or an explicit "none".
+- [x] All five states are filled in. *(plus the Overdue and Responded views, without images)*
+- [x] Every navigation target is a Screen ID that exists in the Screen List.
+- [x] Every element that displays data names the field it displays.
+- [x] Every linked FR exists in the Function List, and every action of this screen in AD-UC-14 is covered by an interaction row. *(open → 1, 7; review → elements 11–18; confirm/correct/supplement → 2–3; complete → 4 and Success; incomplete → Error; deadline → Overdue view)*
 
-## Changes in v3.2 (29/11/2026)
+## Changes in v2.0 (21/11/2026)
 
-- Aligned with AD-UC-13 v0.10, SD-UC-13 v2 and FR-03-03 EARS v4 (lecturer feedback on UC-13): no separate overdue step; a record whose verification ended returns to the same review.
-- Elements 20 to 22 and 24, interaction 6, SR-13-04 and section 7 reworded from "Overdue" to "without hospital response"; the drawn Error state (accept without a note) stays valid.
-- New SR-13-10: verification once per record, hospital response shown on a returned record, "Đang chờ bệnh viện phản hồi" while waiting. Not drawn in the mockup yet (checklist).
-
-## Changes in v3.1 (21/11/2026)
-
-- Corrected the relative Usage Flow link to `../usage-flow.md` and retained the real GitHub source paths.
-- Clarified the separation of anomaly flag, verification-request Overdue and demand-record Pending Verification.
-- Kept UC-13 decisions single-record and UC-14 response / FR-03-08 cut-off asynchronous, per authoritative AD-UC-13 v0.7.
-- Screen priority remains **Should** as in Screen List; the two linked W1 functions are individually **Must**. This project-level prioritisation mismatch must not be silently overwritten.
-
-
-- Rebuilt layout to match group's **S-F01-01** visually; did not import unrelated LabDesk content.
-- Removed analytics-dashboard chrome and independent branding from all five states.
-- Regenerated 10 PNG images; updated numbered element mapping and screen-level details.
+- Same frame as S-F02-01 v2.0: the menu has five items, with "Sử dụng & nhu cầu máu" in place of the two former items; no count badge (SR-009). Entry points are the email link and the menu only.
+- The flagged record can come from either tab of S-F02-01 (usage or planned demand); labels "Sử dụng máu" / "Nhu cầu theo kế hoạch".
+- Element inventory renumbered 1 to 46 in the detailed style of the S-F02-02 numbered images (v1.0 had 29): request label, status chip and deadline, record rows, sent value, helper texts, list chip and each status step have their own number.
+- Images exported again at 2x (2880 px wide).

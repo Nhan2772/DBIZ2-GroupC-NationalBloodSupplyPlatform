@@ -25,7 +25,7 @@
 
 The dashboard reads the inventory snapshot stored by UC-17 (synchronisation with the Blood Management Software). It never triggers a sync itself.
 
-**The user leaves this screen when:** the Dept opens the near-expiry list (S-F02-03) or goes back to the request queue (S-F01-03); NBC Operations opens the published forecast (S-F03-05) from its menu; Hospital Staff opens another screen of its own menu; or any user signs out (S-F04-01).
+**The user leaves this screen when:** the Dept opens the near-expiry list (S-F02-03) or goes back to the request queue (S-F01-03); NBC Operations opens the published forecast (S-F03-04) from its menu; Hospital Staff opens another screen of its own menu; or any user signs out (S-F04-01).
 
 ## 2. Mockup
 
@@ -119,8 +119,8 @@ All colours, fonts and corners come from the design tokens in
 | 6 | Below-threshold banner or "Dưới ngưỡng" chip | read | Nothing; no acknowledge action | stays |
 | 7 | Xem đơn vị máu gần hết hạn | tap (Dept) | Opens the near-expiry list | S-F02-03 |
 | 8 | Về hàng đợi yêu cầu | tap (Dept) | Opens the request queue | S-F01-03 |
-| 9 | Menu "Dự báo đã duyệt" | tap (NBC Operations) | Opens the published forecast | S-F03-05 |
-| 10 | Menu items | tap (Hospital Staff) | Opens the chosen screen | S-F01-01, S-F01-02, S-F02-01 or S-F03-03 |
+| 9 | Menu "Dự báo đã duyệt" | tap (NBC Operations) | Opens the published forecast | S-F03-04 |
+| 10 | Menu items | tap (Hospital Staff) | Opens the chosen screen | S-F01-01, S-F01-02, S-F02-01 or S-F03-02 |
 | 11 | Đăng xuất | tap | Ends the session | S-F04-01 |
 
 ## 6. Screen-level rules
@@ -165,7 +165,7 @@ All colours, fonts and corners come from the design tokens in
 | 6 | usage-flow v2.3 still says the UC-11 channel is "to confirm" and lists only the Dept as recipient under "Use cases without a flow". | No | Open. UI Conventions OQ-03 (email to Dept and NBC Operations) is followed here; update usage-flow. |
 | 7 | usage-flow v2.3 says Hospital Staff "has no dashboard flow of its own yet". | No | Open. Entry for Hospital Staff taken from the Screen List (menu, S-F02-01 success). |
 | 8 | The second line of banners, the result panels and element 31 are new helper copy, and the banner drops "Xem tổng quan tồn kho." (an email link, pointless on this screen). | No | Open. Images v1.2 use the UI Conventions §4.2 primary messages; add the helper lines to the message library or shorten them. |
-| 9 | The Hospital Staff sidebar labels in `s-f02-02-hospital-default.png` are working names. v1.3 uses one item per Screen List screen: "Tạo yêu cầu máu" (S-F01-01), "Yêu cầu & lô hàng" (S-F01-02), "Sử dụng & nhu cầu máu" (S-F02-01, which now also holds the former S-F03-01), "Tổng quan tồn kho" (S-F02-02), "Phản hồi xác minh" (S-F03-03). The mockup still shows the old separate items. | No | Open. Confirm the labels in UI Conventions (menu wording). |
+| 9 | The Hospital Staff sidebar labels in `s-f02-02-hospital-default.png` are working names. v1.3 uses one item per Screen List screen: "Tạo yêu cầu máu" (S-F01-01), "Yêu cầu & lô hàng" (S-F01-02), "Sử dụng & nhu cầu máu" (S-F02-01, which now also holds the former former S-F03-01 "Blood demand log"), "Tổng quan tồn kho" (S-F02-02), "Phản hồi xác minh" (S-F03-02). The mockup still shows the old separate items. | No | Open. Confirm the labels in UI Conventions (menu wording). |
 
 ## Changes in v1.3 (29/11/2026)
 

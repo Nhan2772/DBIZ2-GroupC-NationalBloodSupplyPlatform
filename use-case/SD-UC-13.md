@@ -7,7 +7,7 @@
 | Feature | F-03 |
 | Primary actor | NBC Forecasting Analyst |
 | Supporting actor | Hospital Staff (verification handoff) |
-| Screen | S-F03-02 — Demand Data Review |
+| Screen | S-F03-01 — Demand Data Review |
 | Function trace | FR-03-02; FR-03-03 (EARS v4); FR-03-08 (closure rule); cross-reference FR-03-04 |
 | Related use cases | UC-12 (sign in); UC-14 (verification response); UC-15 (downstream forecast review) |
 | Version | v2 (29/11/2026: aligned with AD-UC-13 v0.10: loop over records, the analyst does not wait for the hospital, no separate overdue decision, one verification request per record, cut-off) |

@@ -101,9 +101,9 @@ Vietnamese labels are written as they appear in the mockup.
 | 4 | Sign in (11) | click, or Enter in the form | If the account name or the password is empty: error state, nothing is sent. Otherwise: loading state, then the server verifies the credentials (SD-UC-06 or SD-UC-12 by account type): accepted → establishes the session with the role and scope and opens the workspace (rows 5 to 9); rejected → error state "sign-in failed" | stays, or the workspace |
 | 5 | Sign-in accepted: Hospital Staff | automatic | Opens the blood request form, the first screen after sign-in (FR-04-01; `screen-transition.md` §1) | S-F01-01 |
 | 6 | Sign-in accepted: NBC Blood Storage and Distribution Department | automatic | Opens the request queue (`screen-list.md` "Home after sign in (NBC)"; open question 1) | S-F01-03 |
-| 7 | Sign-in accepted: NBC Forecasting Analyst | automatic | Opens the demand data review (`screen-list.md` "Home after sign in (analyst)") | S-F03-02 |
-| 8 | Sign-in accepted: NBC Operations | automatic | Opens the validated forecast (`screen-list.md` "Home after sign in (NBC Operations)") | S-F03-05 |
-| 9 | Sign-in accepted after an email link or an expired session | automatic | Returns to the screen the link asked for: verification email → S-F03-03; below-threshold alert → S-F02-02; draft forecast ready → S-F03-04 (`screen-transition.md`) | S-F03-03, S-F02-02 or S-F03-04 |
+| 7 | Sign-in accepted: NBC Forecasting Analyst | automatic | Opens the demand data review (`screen-list.md` "Home after sign in (analyst)") | S-F03-01 |
+| 8 | Sign-in accepted: NBC Operations | automatic | Opens the validated forecast (`screen-list.md` "Home after sign in (NBC Operations)") | S-F03-04 |
+| 9 | Sign-in accepted after an email link or an expired session | automatic | Returns to the screen the link asked for: verification email → S-F03-02; below-threshold alert → S-F02-02; draft forecast ready → S-F03-03 (`screen-transition.md`) | S-F03-02, S-F02-02 or S-F03-03 |
 
 Leaving the screen with typed values discards them; no confirmation dialog is shown (no modal for this screen in `screen-list.md`).
 
@@ -152,7 +152,7 @@ Differences between the five images and the conventions. Fix them in Figma befor
 
 | # | Question | Blocking? | Status |
 |---|---|---|---|
-| 1 | Which screen does each NBC role open after sign-in? `screen-list.md` also marks S-F01-02 and S-F02-02 as "Home after sign in", and the Department has two starting paths (S-F01-03 to fulfil requests, S-F02-02 to check stock). SD-UC-12 assumes no default landing screen. | No | Open. Default: Hospital Staff S-F01-01, Department S-F01-03, Analyst S-F03-02, NBC Operations S-F03-05. |
+| 1 | Which screen does each NBC role open after sign-in? `screen-list.md` also marks S-F01-02 and S-F02-02 as "Home after sign in", and the Department has two starting paths (S-F01-03 to fulfil requests, S-F02-02 to check stock). SD-UC-12 assumes no default landing screen. | No | Open. Default: Hospital Staff S-F01-01, Department S-F01-03, Analyst S-F03-01, NBC Operations S-F03-04. |
 | 2 | Is an account locked after repeated failures? The account states Active and Locked are listed in `activity-index.md`, but no FR or use case says when or how, or which message a locked account sees. | No | Open. Default: no locking on this screen; a locked account sees the same failure message. |
 | 3 | The UI conventions §4.2 message library has only the failed sign-in copy. Add the texts of elements 14 and the proposed "no connection" text of section 4. | No | Open. |
 
@@ -166,7 +166,7 @@ Differences between the five images and the conventions. Fix them in Figma befor
 - [ ] Every colour in the mockup is a design token from the UI conventions. *(the brand panel, page background, card, primary button, chosen card, error text and loading button are tokens; four colours are not, see correction 4)*
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in. *(plus the failed sign-in and no-connection variants; success has no view of its own)*
-- [x] Every navigation target is a Screen ID that exists in the Screen List. *(S-F01-01, S-F01-03, S-F03-02, S-F03-05, S-F03-03, S-F02-02, S-F03-04)*
+- [x] Every navigation target is a Screen ID that exists in the Screen List. *(S-F01-01, S-F01-03, S-F03-01, S-F03-04, S-F03-02, S-F02-02, S-F03-03)*
 - [x] Every element that displays data names the field it displays.
 - [x] Every linked FR exists in the Function List, and every step of SD-UC-06 and SD-UC-12 is covered by an interaction row. *(enter and submit → 4; valid credentials → 5 to 9; invalid or unauthorised → Error: sign-in failed. No AD exists for these use cases, see Activity diagrams above)*
 - [x] Contrast measured on the mockups (section 8). *(text passes 4.5:1; component borders fail 3:1, see correction 1)*
