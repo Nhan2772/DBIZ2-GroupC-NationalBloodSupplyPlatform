@@ -20,9 +20,9 @@
 ## 1. Diagram
 
 ```mermaid
-flowchart TB
+swimlane-beta TB
   subgraph ANA["NBC Forecasting Analyst"]
-    start((" "))
+    start@{ shape: sm-circ }
     a1("Select hospital, date range and blood group")
     a2("Review flagged record, reason and hospital response if any")
     d2{"Analyst decision?"}
@@ -34,17 +34,16 @@ flowchart TB
     s3("Store Accepted status with note and append audit record (FR-03-03, FR-04-04)")
     s4("Store Excluded status and append audit record (FR-03-03, FR-04-04)")
     s5("Store verification request, notify hospital, mark record Pending Verification and append audit record (FR-03-03, FR-04-04)")
-    w1>"Accept event: verification result received"]
-    t2>"Time event: forecast cut-off"]
+    w1>"Verification result received"]
+    t2@{ shape: hourglass }
     s7("Exclude unresolved records from forecasting, flag them and append audit record (FR-03-08, FR-04-04)")
     m5{" "}
     s8("Mark demand period Finalised (FR-03-08)")
-    stop(((" ")))
+    stop@{ shape: fr-circ }
   end
   subgraph HOS["Hospital Staff"]
     h1("Handle verification request (AD-UC-14)")
   end
-
   start --> a1 --> s1 --> m1 --> d1
   d1 -->|"[record awaiting decision]"| a2 --> d2
   d1 -->|"[only Pending Verification records left]"| w1
@@ -55,11 +54,8 @@ flowchart TB
   w1 --> m1
   s5 -.->|"signal: verification request"| h1
   h1 -.->|"signal: verification result"| w1
-  t2 --> s7 --> m5
+  t2 -->|"forecast cut-off"| s7 --> m5
   m5 --> s8 --> stop
-
-  classDef pseudo fill:#000,stroke:#000,color:#000
-  class start,stop pseudo
 ```
 
 &nbsp;
@@ -152,7 +148,7 @@ Reading notes:
 
 | Check | Result | By | Date |
 | :---- | :---- | :---- | :---- |
-| Renders on GitHub / mermaid.live | To be confirmed by the author (flowchart syntax used for GitHub rendering) |  |  |
+| Renders on GitHub / mermaid.live | To be confirmed by the author (swimlane-beta syntax, same as the other AD files) |  |  |
 | Every decision has guards on all outgoing flows, no overlap, no gap | Pass on reading (d1: three exclusive states; d2: three choices, the third guarded "not requested before") |  |  |
 | No action has two incoming flows (merge used instead) | Pass on reading (m1 and m5 are merges; w1 receives a signal, the dashed arrow is not a control flow) |  |  |
 | Every fork has a matching join | Pass (no fork; t2 is a time event with no incoming flow) |  |  |
@@ -164,4 +160,3 @@ Reading notes:
 | AI critic prompt run, findings resolved or logged as open questions | To be run by the author |  |  |
 
 ---
-md…]()
