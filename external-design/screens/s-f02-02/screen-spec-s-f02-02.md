@@ -12,8 +12,8 @@
 | Activity diagrams | AD-UC-09 not drawn yet ("later", usage-flow v2.3); related: AD-UC-11 (alert shown here), AD-UC-17 (snapshot and timestamp read here) |
 | Mockup images | 8 frames, each with a numbered version (section 2): 5 states for the Dept, Error (permission denied), Hospital Staff and NBC Operations variants |
 | Frame width | 1440px (desktop, exported at 1x). Height grows with content, minimum 1024px; Default is 1440 × 1296 |
-| Figma frame | [NBSP – S-F02-02 Tổng quan tồn kho (wireframe v1.2)](https://www.figma.com/design/N6HhnBVAxExLAYNgn8tQML). The file exists; the v1.2 frames still need to be imported into it (see Changes in v1.2). Tokens still proposed, UI Conventions OQ-08 |
-| Status | Reviewed draft (v1.2, 22/11/2026, wireframes redrawn; open questions in section 9) |
+| Figma frame | [NBSP – S-F02-02 Tổng quan tồn kho, wireframe v1.3](https://www.figma.com/design/N6HhnBVAxExLAYNgn8tQML): 8 frames and their numbered versions, redrawn 29/11/2026 from this spec. Each row of section 2 links its frame. Tokens still proposed, UI Conventions OQ-08 |
+| Status | Reviewed draft (v1.3, 29/11/2026, wireframes redrawn in Figma; PNGs in `img/` to be re-exported from Figma, see Changes in v1.3; open questions in section 9) |
 
 ## 1. Purpose
 
@@ -29,33 +29,22 @@ The dashboard reads the inventory snapshot stored by UC-17 (synchronisation with
 
 ## 2. Mockup
 
-![S-F02-02](img/s-f02-02-default.png)
+<a href="img/s-f02-02-default.png"><img src="img/s-f02-02-default.png" width="900" alt="S-F02-02 default"></a>
 
-The five state images show the **NBC Dept variant**. The permission-denied error is drawn for **Hospital Staff** (the role that can reach a forbidden scope by URL). Hospital Staff and NBC Operations each have their own Default image (section 4, role variants). All values in the images are synthetic.
+The five state frames show the **NBC Dept variant**. The permission-denied error is drawn for **Hospital Staff** (the role that can reach a forbidden scope by URL). Hospital Staff and NBC Operations each have their own Default frame (section 4, role variants). All values are synthetic.
 
-**Numbered:** each number is the # of the element inventory in section 3. The badge sits to the left of the element it marks (inside the top-right corner for the sidebar), so it never covers text. Elements that appear only in one state are numbered on that state's image.
+**Numbered:** each number is the # of the element inventory in section 3. The badge sits to the left of the element it marks (inside the top-right corner for the sidebar and the two cards), so it never covers text. Click an image to open it at full size; the **Figma** link opens the editable frame.
 
-| Frame | Role | Numbered image | Element numbers shown |
+| State | Original image | Numbered image | Element numbers shown |
 |---|---|---|---|
-| Default | Dept | ![S-F02-02 default numbered](img/s-f02-02-default-numbered.png) | 1–21, 29, 30 |
-| Empty | Dept | ![S-F02-02 empty numbered](img/s-f02-02-empty-numbered.png) | 1–13, 19–21, 25, 27, 31 |
-| Loading | Dept | ![S-F02-02 loading numbered](img/s-f02-02-loading-numbered.png) | 1–13, 19–23, 31 |
-| Error (read failed) | Dept | ![S-F02-02 error numbered](img/s-f02-02-error-numbered.png) | 1–13, 19–21, 24–26, 31 |
-| Error (permission denied) | Hospital Staff | ![S-F02-02 errornumbered](img/s-f02-02-error-numbered.png) | 1–13, 19, 24, 25, 31 |
-| Success | Dept | ![S-F02-02 success numbered](img/s-f02-02-success-numbered.png) | 1–21, 28–30 |
-| Default | Hospital Staff | ![S-F02-02 default numbered](img/s-f02-02-default-numbered.png) | 1–13, 15–17, 19, 29, 30 |
-| Default | NBC Operations | ![S-F02-02 default numbered](img/s-f02-02-default-numbered.png) | 1–19, 29, 30 |
-
-| Frame | Image |
-|---|---|
-| Default | `img/s-f02-02-default.png` |
-| Empty | `img/s-f02-02-empty.png` |
-| Loading | `img/s-f02-02-loading.png` |
-| Error (read failed) | `img/s-f02-02-error.png` |
-| Error (permission denied) | `img/s-f02-02-error.png` |
-| Success | `img/s-f02-02-success.png` |
-| Hospital Staff, Default | `img/s-f02-02-default.png` |
-| NBC Operations, Default | `img/s-f02-02-default.png` |
+| **Default**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/N6HhnBVAxExLAYNgn8tQML?node-id=7-4)</sub> | <a href="img/s-f02-02-default.png"><img src="img/s-f02-02-default.png" width="430" alt="s-f02-02 default"></a> | <a href="img/s-f02-02-default-numbered.png"><img src="img/s-f02-02-default-numbered.png" width="430" alt="s-f02-02 default numbered"></a> | <sub>1–21, 29, 30</sub> |
+| **Empty**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/N6HhnBVAxExLAYNgn8tQML?node-id=7-482)</sub> | <a href="img/s-f02-02-empty.png"><img src="img/s-f02-02-empty.png" width="430" alt="s-f02-02 empty"></a> | <a href="img/s-f02-02-empty-numbered.png"><img src="img/s-f02-02-empty-numbered.png" width="430" alt="s-f02-02 empty numbered"></a> | <sub>1–13, 19–21, 25, 27, 31</sub> |
+| **Loading**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/N6HhnBVAxExLAYNgn8tQML?node-id=7-668)</sub> | <a href="img/s-f02-02-loading.png"><img src="img/s-f02-02-loading.png" width="430" alt="s-f02-02 loading"></a> | <a href="img/s-f02-02-loading-numbered.png"><img src="img/s-f02-02-loading-numbered.png" width="430" alt="s-f02-02 loading numbered"></a> | <sub>1–13, 19–23, 31</sub> |
+| **Error (read failed)**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/N6HhnBVAxExLAYNgn8tQML?node-id=7-988)</sub> | <a href="img/s-f02-02-error.png"><img src="img/s-f02-02-error.png" width="430" alt="s-f02-02 error"></a> | <a href="img/s-f02-02-error-numbered.png"><img src="img/s-f02-02-error-numbered.png" width="430" alt="s-f02-02 error numbered"></a> | <sub>1–13, 19–21, 24–26, 31</sub> |
+| **Error (permission denied)**<br><sub>Hospital Staff</sub><br><sub>[Figma](https://www.figma.com/design/N6HhnBVAxExLAYNgn8tQML?node-id=7-1186)</sub> | <a href="img/s-f02-02-error-denied.png"><img src="img/s-f02-02-error-denied.png" width="430" alt="s-f02-02 error-denied"></a> | <a href="img/s-f02-02-error-denied-numbered.png"><img src="img/s-f02-02-error-denied-numbered.png" width="430" alt="s-f02-02 error-denied numbered"></a> | <sub>1–13, 19, 24, 25, 31</sub> |
+| **Success**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/N6HhnBVAxExLAYNgn8tQML?node-id=7-1378)</sub> | <a href="img/s-f02-02-success.png"><img src="img/s-f02-02-success.png" width="430" alt="s-f02-02 success"></a> | <a href="img/s-f02-02-success-numbered.png"><img src="img/s-f02-02-success-numbered.png" width="430" alt="s-f02-02 success numbered"></a> | <sub>1–21, 28–30</sub> |
+| **Default**<br><sub>Hospital Staff</sub><br><sub>[Figma](https://www.figma.com/design/N6HhnBVAxExLAYNgn8tQML?node-id=7-1868)</sub> | <a href="img/s-f02-02-hospital-default.png"><img src="img/s-f02-02-hospital-default.png" width="430" alt="s-f02-02 hospital-default"></a> | <a href="img/s-f02-02-hospital-default-numbered.png"><img src="img/s-f02-02-hospital-default-numbered.png" width="430" alt="s-f02-02 hospital-default numbered"></a> | <sub>1–13, 15–17, 19, 29, 30</sub> |
+| **Default**<br><sub>NBC Operations</sub><br><sub>[Figma](https://www.figma.com/design/N6HhnBVAxExLAYNgn8tQML?node-id=7-2236)</sub> | <a href="img/s-f02-02-ops-default.png"><img src="img/s-f02-02-ops-default.png" width="430" alt="s-f02-02 ops-default"></a> | <a href="img/s-f02-02-ops-default-numbered.png"><img src="img/s-f02-02-ops-default-numbered.png" width="430" alt="s-f02-02 ops-default numbered"></a> | <sub>1–19, 29, 30</sub> |
 
 All colours, fonts and corners come from the design tokens in
 [ui-conventions.md](../../ui-conventions.md#6-design-tokens-and-visual-conventions--proposed-for-figma).
@@ -166,7 +155,7 @@ All colours, fonts and corners come from the design tokens in
 
 ## 9. Open questions
 
-| # | Question | Blocking? | Status |
+| # | Question | Blocking? | Status | Reviewed draft (v1.3, 29/11/2026, wireframes redrawn in Figma; PNGs in `img/` to be re-exported from Figma, see Changes in v1.3; open questions in section 9) |
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: which backend fields separate NBC available stock from hospital stock, and what is the role-scoped aggregation schema?] | For coding | Open. Logical names used in section 3 until the API contract exists. |
 | 2 | [NEEDS CLARIFICATION: Screen List says Should, W1 FR-02-02 says Must. Which one sets release scope?] | Scope planning | Open. Kept as Should (Screen List). |
@@ -176,7 +165,15 @@ All colours, fonts and corners come from the design tokens in
 | 6 | usage-flow v2.3 still says the UC-11 channel is "to confirm" and lists only the Dept as recipient under "Use cases without a flow". | No | Open. UI Conventions OQ-03 (email to Dept and NBC Operations) is followed here; update usage-flow. |
 | 7 | usage-flow v2.3 says Hospital Staff "has no dashboard flow of its own yet". | No | Open. Entry for Hospital Staff taken from the Screen List (menu, S-F02-01 success). |
 | 8 | The second line of banners, the result panels and element 31 are new helper copy, and the banner drops "Xem tổng quan tồn kho." (an email link, pointless on this screen). | No | Open. Images v1.2 use the UI Conventions §4.2 primary messages; add the helper lines to the message library or shorten them. |
-| 9 | The Hospital Staff sidebar labels in `s-f02-02-hospital-default.png` ("Tạo yêu cầu máu", "Yêu cầu của bệnh viện", "Ghi nhận sử dụng máu", "Dữ liệu dự báo", "Kết quả dự báo") are working names. | No | Open. Check against the Screen List names of S-F01-01, S-F01-02, S-F02-01, S-F03-01, S-F03-03. |
+| 9 | The Hospital Staff sidebar labels in `s-f02-02-hospital-default.png` are working names. v1.3 uses one item per Screen List screen: "Tạo yêu cầu máu" (S-F01-01), "Yêu cầu & lô hàng" (S-F01-02), "Ghi nhận sử dụng máu" (S-F02-01), "Tổng quan tồn kho" (S-F02-02), "Nhu cầu máu dự kiến" (S-F03-01), "Phản hồi xác minh" (S-F03-03). | No | Open. Confirm the labels in UI Conventions (menu wording). |
+
+## Changes in v1.3 (29/11/2026)
+
+- All 8 frames and their 8 numbered versions redrawn as editable layers in the Figma file, directly on the canvas, directly from sections 3 and 4 of this spec. Each row of section 2 links its frame.
+- Section 2 is now one table with four columns (State, Original image, Numbered image, Element numbers shown); images are shown larger and open at full size on click. The duplicate "Frame | Image" table is removed.
+- The permission-denied frame has its own files (`s-f02-02-error-denied*.png`); before, it pointed to the read-failed image.
+- The "Element numbers shown" lists are the numbers actually placed on each Figma frame.
+- **To do:** export the 16 frames from Figma as PNG 1x into `img/` (frame name = file name; run `external-design/figma-scripts/s-f02-02-finish.scripter.js` once to set the names and export settings and remove the section background). Until then the old v1.2 images are shown, and the three new files (`error-denied`, `hospital-default`, `ops-default`) are missing.
 
 ## Changes in v1.2 (22/11/2026)
 
@@ -203,4 +200,5 @@ All colours, fonts and corners come from the design tokens in
 - [ ] Every element that displays data names the field it displays. *(Logical names only, open question 1.)*
 - [ ] Every linked FR exists in the Function List, and every action of this screen in AD-UC-09 is
       covered by an interaction row. *(AD-UC-09 is not drawn yet; recheck when it exists.)*
-- [ ] The Figma file holds the v1.2 frames. *(File linked; frames still to import.)*
+- [x] The Figma file holds the frames (v1.3, 29/11/2026).
+- [ ] The PNGs in `img/` are exported from the v1.3 Figma frames.
