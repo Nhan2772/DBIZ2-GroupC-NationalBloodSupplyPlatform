@@ -73,7 +73,7 @@ Data groups (W0 Table 4): **Forecast, review & version history** (ILF) and **NBC
 |---|---|---|---|---|---|
 | 13 | Card title | Header | "Dự báo · [Phạm vi] · [Nhóm máu] · [Kỳ dự báo]" for the selection that was **loaded** (not the selects as changed since); "Dự báo" alone while loading and on error | Yes | read-only |
 | 14 | Read-only tag | Chip | static: "Chỉ xem" | Yes | none |
-| 15 | Forecast value | Row "Nhu cầu dự báo" | `forecast.value` + " đơn vị" (1 đơn vị = 1 túi 350 ml, BR-01, D-27) | Yes (when a forecast exists) | read-only; a missing value is "—", never 0 |
+| 15 | Forecast value | Row "Nhu cầu dự báo" | `forecast.value` + " đơn vị" (1 đơn vị = 1 túi 350 ml, BR-01) | Yes (when a forecast exists) | read-only; a missing value is "—", never 0 |
 | 16 | Approval time | Row "Duyệt lúc" | `forecast.approved_at`, format dd/MM/yyyy HH:mm (see question 9) | Yes (when a forecast exists) | read-only |
 | 17 | Recent accuracy | Row "Độ chính xác gần đây" | `forecast.recent_accuracy`, format [TBD] (question 2) | Yes (when a forecast exists) | read-only; "—" when not yet measurable |
 | 18 | Empty message | Message block | static: "Chưa có dự báo được duyệt" + "Chưa có dự báo được duyệt cho kỳ đã chọn. Tồn kho NBC hiện tại vẫn được hiển thị bên cạnh." | No | shown only in the empty state |
@@ -117,7 +117,7 @@ Data groups (W0 Table 4): **Forecast, review & version history** (ILF) and **NBC
 | SR-001 | Only an approved, published forecast is shown. A draft, rejected or undecided forecast item never appears here. | BR-07, FR-03-06 |
 | SR-002 | The screen is read-only: no edit, approve, reject or export control. Allocation planning is done outside NBSP. | FR-03-07, W0 Table 3 |
 | SR-003 | The inventory is a periodic snapshot; it is always shown with its last sync time and never called "real-time". | FR-02-05, ui-conventions §3 |
-| SR-004 | The inventory shown is always the NBC stock of the selected blood group: FR-03-07 asks for the inventory with its last synchronisation time, which exists only for the NBC snapshot (FR-02-05); hospital stock is not synchronised and not used for alerts in release 1 (D-18). | FR-03-07, FR-02-05, W0 Table 3 |
+| SR-004 | The inventory shown is always the NBC stock of the selected blood group: FR-03-07 asks for the inventory with its last synchronisation time, which exists only for the NBC snapshot (FR-02-05); hospital stock is not synchronised and not used for alerts in release 1 (W0 Table 3). | FR-03-07, FR-02-05, W0 Table 3 |
 | SR-005 | When no approved forecast exists, the screen says so and still shows the inventory with its sync time. | FR-03-07 |
 | SR-006 | An unknown result (connection lost) is shown as an error, not as "no forecast" and not as zero stock. | ui-conventions §4.1 |
 | SR-007 | Every figure names its scope, blood group, period and unit (card title and row labels); a missing value is shown as "—", never as 0. | ui-conventions §2.2 |
@@ -147,12 +147,12 @@ Data groups (W0 Table 4): **Forecast, review & version history** (ILF) and **NBC
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: which forecast periods exist (length, for example one month, and how many are listed)? FR-03-07 says "time horizon", SD-UC-16 "selected period", S-F03-04 uses a period filter ("Tháng 10/2026"). This spec reads the time horizon as one forecast period, as on S-F03-04.] | No | Open. Default: monthly periods with a published version, newest first. |
 | 2 | [NEEDS CLARIFICATION: how is "recent forecast accuracy" measured and shown (percentage, error measure, which past periods)? Ask once together with the "previous accuracy" of S-F03-04, so both screens use one definition.] | Yes | Open |
-| 3 | RESOLVED: the inventory is always the NBC stock (SR-004): FR-03-07 shows it with the last synchronisation time, which only the NBC snapshot has (FR-02-05), and hospital stock is out of the alert scope in release 1 (D-18). | No | Closed |
+| 3 | RESOLVED: the inventory is always the NBC stock (SR-004): FR-03-07 shows it with the last synchronisation time, which only the NBC snapshot has (FR-02-05), and hospital stock is out of the alert scope in release 1 (W0 Table 3). | No | Closed |
 | 4 | [NEEDS CLARIFICATION: defaults on opening. Proposed: "Toàn NBC", the newest period, blood group A+ (first in BR-01), loaded at once.] | No | Open. Default applied as proposed. |
 | 5 | RESOLVED: Success is not applicable on this read-only screen (section 4); UI conventions §3.1 asks only for the states that carry a risk. | No | Closed |
 | 6 | [NEEDS CLARIFICATION: the Vietnamese text of the no-approved-forecast message is a proposal; FR-03-07 gives only the English meaning, and SD-UC-16 the sentence "No approved forecast is available for the selected period".] | No | Open |
 | 7 | RESOLVED: menu labels are the Vietnamese UI names of the screens in ui-conventions §3.2 ("Dự báo đã duyệt", "Tổng quan tồn kho"), as on the Dept screens. | No | Closed |
-| 8 | RESOLVED: the unit is "đơn vị", one bag of 350 ml, for every blood group (W0 BR-01, D-27); release 1 covers red blood cells only (D-12). | No | Closed |
+| 8 | RESOLVED: the unit is "đơn vị", one bag of 350 ml, for every blood group (W0 BR-01); release 1 covers red blood cells only (BR-01). | No | Closed |
 | 9 | [NEEDS CLARIFICATION: FR-03-06 approves items one by one and then publishes a version. Is "Duyệt lúc" the time the item was approved or the time the version was published?] | No | Open. Default: the publication time of the version. |
 
 ---
@@ -176,4 +176,4 @@ Data groups (W0 Table 4): **Forecast, review & version history** (ILF) and **NBC
 - Texts aligned with the mockup: error banner, error blocks (the old "Không có dữ liệu để hiển thị" read like the empty state), empty message and snapshot note now name the NBC stock.
 - One forecast = scope × blood group × one period (as on S-F03-04); the table of three placeholder periods is replaced by the value, approval time and accuracy. The card title shows the loaded selection (SR-007).
 - Loading disables the selects too; the loading text is announced (`role="status"`).
-- Questions 3, 5, 7, 8 closed from repo data (FR-02-05, D-18, ui-conventions §3.1 and §3.2, BR-01, D-27); question 9 colours removed (the mockup uses tokens only); question 1 made non-blocking; question 9 on the approval time added. SR-004 and SR-009 rewritten.
+- Questions 3, 5, 7, 8 closed from repo data (FR-02-05, W0 Table 3, ui-conventions §3.1 and §3.2, BR-01); question 9 colours removed (the mockup uses tokens only); question 1 made non-blocking; question 9 on the approval time added. SR-004 and SR-009 rewritten.

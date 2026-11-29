@@ -105,7 +105,7 @@ Vietnamese labels are written as they appear in the mockup.
 | 28 | Card title | Header | static: "Tồn kho hiện có" | Yes | none |
 | 29 | Scope and update line | Text | "`blood_type` · `blood_product` · Cập nhật lần cuối: `inventory.updated_at`" (UI conventions §2.2) | Yes | shown once a type and product are chosen |
 | 30 | Lot table | Table, read-only | header "Mã lô / Hạn dùng / SL"; one row per hospital lot of the chosen type and product: `hospital_lot.code`, `hospital_lot.expiry_date`, `hospital_lot.quantity`; earliest expiry first | Yes | only the signed-in hospital's lots (BR-06) |
-| 31 | Near-expiry tag | Text under the expiry date | "Còn N ngày" for a lot inside the near-expiry window | No | window from configuration (D-19); text, not colour alone |
+| 31 | Near-expiry tag | Text under the expiry date | "Còn N ngày" for a lot inside the near-expiry window | No | window from configuration (W0 Table 3); text, not colour alone |
 | 32 | Expected deduction | Text under the lot code | "Dự kiến trừ N", computed on screen from the quantity entered, earliest expiry first (BR-09) | No | a preview, not saved (SR-004, open question 5) |
 | 33 | Total | Label–value row | "Tổng hiện có" and the sum of the lots + " đơn vị" | Yes | read-only |
 | 34 | FEFO note | Helper text | static: "Hệ thống trừ lô có hạn dùng sớm nhất trước (BR-09). Số trừ chỉ là dự kiến cho đến khi lưu thành công." | No | default and loading states |
@@ -237,7 +237,7 @@ Leaving the screen with unsaved values discards them; no confirmation dialog is 
 | SR-001 | A usage record is saved only if blood type, product, quantity, usage date, status and reason are all valid and the quantity is not more than the hospital stock of that type and product; otherwise neither the inventory nor the usage history changes. | FR-02-01, FR-02-06, BR-01 |
 | SR-002 | A plan is saved only if the plan type and every required field of that type are valid; otherwise nothing is saved. A saved plan is only forecasting input; the screen never says that NBC has accepted it. | FR-03-01, SD-UC-05 |
 | SR-003 | The opening balance is entered once, for all 8 blood types at once or not at all: an empty quantity is invalid (0 must be typed) and a quantity above 0 needs its earliest expiry. Each blood type with a quantity above 0 becomes one lot with that expiry. After the save the tab is read-only for Hospital Staff; only the NBSP administrator changes it. | FR-02-07, `screen-list.md`, `usage-flow.md` v2.3 |
-| SR-004 | Usage deducts lots earliest expiry first, for Used and Discarded alike. "Dự kiến trừ" is only a preview; the summary shows the lots actually deducted. | BR-09, D-13 |
+| SR-004 | Usage deducts lots earliest expiry first, for Used and Discarded alike. "Dự kiến trừ" is only a preview; the summary shows the lots actually deducted. | BR-09 |
 | SR-005 | After a rejected save every value already entered stays in the form of that tab. | FR-02-06, FR-03-01, FR-02-07 |
 | SR-006 | "Success" is shown only after the server confirms; while it waits, the fields and buttons of that tab are disabled so the data cannot be saved twice. If the result is unknown, the screen does not say that it was saved or rejected. | UI conventions v2.0 §3, §4.1 |
 | SR-007 | Hospital Staff see and change only their own hospital's inventory, usage history and plans; the hospital comes from the session and is not a field. | BR-06, FR-04-03 |

@@ -49,6 +49,7 @@ Feature count: 4 (allowed 3 to 6): PASS. Coverage against the CVCA: every primar
 | Below-threshold alerts on hospital stock | Team decision | Release 1 alerts on NBC stock only; hospital thresholds follow once hospital inventory data is reliable. |
 | Blood bags other than 350 ml (250 ml, 450 ml) | Team decision | Release 1 counts one unit as one 350 ml bag. The bag volume is stored as a field (default 350) everywhere, so a later release adds other volumes without a data change. |
 | Regenerating a rejected forecast item | AD-UC-15 | A rejected item is not regenerated in release 1; its reason goes to the NBSP Data/ML Team outside NBSP, which owns the model (see model development above). |
+| Regenerating a rejected forecast item | AD-UC-15 | A rejected item is not regenerated in release 1; its reason goes to the NBSP Data/ML Team outside NBSP, which owns the model (see model development above). |
 | Import of surgical schedules from hospital information systems (HIS) | Lecturer feedback on UC-05 | Release 1: Hospital Staff enter the daily total in NBSP (BR-11), which needs no data about single surgeries. An HIS interface would add an external system per hospital, an integration requirement and a data mapping; it is left to a later release. |
 
 ## Table 4. Data functions

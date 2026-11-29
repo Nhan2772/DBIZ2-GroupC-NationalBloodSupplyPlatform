@@ -52,5 +52,5 @@ The UC-11 Sequence Diagram illustrates the automated process for detecting and n
 ## Source and review notes
 
 - Alignment with `usage-flow.md` v2.3 (20/11/2026): UC-17 is the upstream trigger; both the Department and NBC Operations receive the alert; thresholds are loaded at deployment; UC-11 has no screen of its own. These are documented group decisions, not new functional requirements. The older W1 wording and use-case actor list still require reconciliation as noted in that source.
-- Channel: in-app badge and banner on S-F02-02 plus email (D-20). One alert per episode (D-17). No acknowledgement or alert-centre screen.
+- Channel: in-app badge and banner on S-F02-02 plus email (ADR-006). One alert per episode (FR-02-04). No acknowledgement or alert-centre screen.
 - The UC-17 lifeline denotes a logical upstream process rather than a new external system or deployable service.

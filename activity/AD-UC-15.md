@@ -7,7 +7,7 @@
 | Feature | `F-03 Clinical Demand & Forecasting` (W0 Table 2) |
 | Primary actor | NBC Forecasting Analyst |
 | Lanes | NBSP · NBC Forecasting Analyst |
-| Inputs | Sequence: `SD-UC-15` · W1 rows FR-03-05, FR-03-06, FR-04-04 · Decision log D-21 |
+| Inputs | Sequence: `SD-UC-15` · W1 rows FR-03-05, FR-03-06, FR-04-04 · W0 Table 3 |
 | Trigger | The demand data of a period is Finalised (FR-03-08); NBSP generates the draft (FR-03-05) and notifies the Analyst. |
 | Preconditions | The Analyst is signed in (UC-12). An active deployed forecast model exists. |
 | Success end state | Approved items are published as a new version; rejected items are not published and keep their reason; undecided items stay Draft. |
@@ -23,7 +23,7 @@ swimlane-beta TB
   subgraph SYS["NBSP"]
     start@{ shape: sm-circ }
     s0("Run the active model on accepted demand data and NBC allocation history; create Draft items NBC-wide and per hospital; list skipped hospitals (FR-03-05)")
-    s1("Notify the Analyst that the draft batch is ready (FR-03-05, D-20)")
+    s1("Notify the Analyst that the draft batch is ready (FR-03-05, ADR-006)")
     s2("Show Normal and Needs Review groups, flag reasons and previous accuracy (FR-03-06)")
     m1{" "}
     s3("Store approval, adjusted value or rejection with reason, reviewer and time (FR-03-06, FR-04-04)")
@@ -55,7 +55,7 @@ swimlane-beta TB
 Reading notes:
 
 - FR-03-05 runs without an actor; it is drawn here because it is the trigger of UC-15.
-- A rejected item is not regenerated in release 1; its reason goes to the Data/ML team outside NBSP (D-21).
+- A rejected item is not regenerated in release 1; its reason goes to the Data/ML team outside NBSP (W0 Table 3).
 - Approving the Normal group is a separate bulk action after the Needs Review loop.
 
 ## 2. Node trace
@@ -63,7 +63,7 @@ Reading notes:
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
 | s0 | Action | Run the active model, create Draft items | FR-03-05 |
-| s1 | Action | Notify the Analyst | FR-03-05, D-20 |
+| s1 | Action | Notify the Analyst | FR-03-05, ADR-006 |
 | s2 | Action | Show groups, flag reasons, previous accuracy | FR-03-06 |
 | d1 | Decision | Decision on item? | FR-03-06 |
 | s3 | Action | Store decision with reviewer and time | FR-03-06, FR-04-04 |
@@ -83,8 +83,8 @@ Reading notes:
 
 | Object | States in this diagram | Full state list |
 |---|---|---|
-| Forecast item | Draft, Approved, Rejected | Draft, Approved, Rejected (D-23) |
-| Forecast version | Published | Published (D-23) |
+| Forecast item | Draft, Approved, Rejected | Draft, Approved, Rejected (activity-index) |
+| Forecast version | Published | Published (activity-index) |
 
 ## 5. Screens touched
 

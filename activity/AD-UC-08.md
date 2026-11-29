@@ -13,7 +13,7 @@
 | Success end state | The request is `Dispatched` and the shipment details (units, expiry dates, ETA) exist for the hospital. |
 | Failure end state | The Blood Management Software reports fewer available units than requested: the request is `Not approved` with reason "No eligible stock". |
 | FRs covered | FR-01-03, FR-01-08, FR-01-09 |
-| Business rules applied | BR-02, BR-04, BR-09. No partial dispatch (D-05); Not approved with a reason (D-04) |
+| Business rules applied | BR-02 (Not approved with a reason), BR-04 (no partial dispatch), BR-09 |
 | Version / status | v0.7 · Draft (29/11/2026: short flow; Hospital Staff lane added; the stock is checked through the Blood Management Software before one single approval) |
 | Author | (team member) |
 
@@ -61,8 +61,8 @@ Reading notes:
 - **One approval only.** Approve, unit selection, ETA and dispatch are one action (a2), as in
   FR-01-03. There is no separate "Approved" state: the request goes from `Pending` to `Dispatched`.
 - If the blood is not enough, the Dept staff confirms Not approved with reason "No eligible stock"
-  (a3, D-04). The hospital sees the reason on S-F01-02.
-- No partial dispatch (D-05): the selected units must equal the requested quantity.
+  (a3, BR-02). The hospital sees the reason on S-F01-02.
+- No partial dispatch (BR-04): the selected units must equal the requested quantity.
 - This is the short flow. The error cases of FR-01-03 (stock service unavailable, unit taken
   before saving, shipment not saved) are not drawn; see open question 1.
 
@@ -76,10 +76,10 @@ cites the rule or requirement that decides it.
 | h1 | Action (Hospital lane) | Submit the blood request list | Hospital request use case (see open question 4) |
 | s1 | Action | Ask the Blood Management Software for the available units | FR-01-03 (L3 FR-01-03-INT) |
 | b1 | Action (external lane) | Return the available units | FR-01-03 |
-| d1 | Decision | Enough blood for the requested quantity? | FR-01-08, D-05 |
+| d1 | Decision | Enough blood for the requested quantity? | FR-01-08, BR-04 |
 | s2 | Action | Save the shipment details and set the request to Dispatched | FR-01-03 (L3 FR-01-03-BE) |
 | o1 | Object node | Blood request [Dispatched] | FR-01-03 (state value) |
-| s3 | Action | Set the request to Not approved and store the reason | FR-01-08, FR-01-09, D-04 |
+| s3 | Action | Set the request to Not approved and store the reason | FR-01-08, FR-01-09, BR-02 |
 | o2 | Object node | Blood request [Not approved] | FR-01-09 (state value) |
 
 ## 3. Branches and acceptance tests
@@ -95,7 +95,7 @@ One row per outgoing branch of every decision. Values are examples.
 
 | Object | States that appear in this diagram | Full state list (all diagrams) |
 |---|---|---|
-| Blood request | Pending, Dispatched, Not approved | Pending, Dispatched, Received, Not approved (decision log D-23) |
+| Blood request | Pending, Dispatched, Not approved | Pending, Dispatched, Received, Not approved (activity-index) |
 
 There is no `Approved` state: approval and dispatch are one action. These state names become the
 allowed values of the blood request status in the data model. Keep the spelling identical
@@ -114,8 +114,8 @@ everywhere.
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: W1 FR-01-03 has IF clauses for the stock service unavailable, a unit taken before saving, and the shipment not saved (with cancellation of the reservation, D-09). Is the short flow accepted, with these cases left to SD-UC-08?] To: team | Yes | Not drawn |
-| 2 | [NEEDS CLARIFICATION: D-04 also allows Not approved for other reasons (Request data incorrect, Cancelled by hospital, Other). Can the Dept not approve a request when the blood is enough?] To: team | No | Not drawn; Not approved only after a shortage |
+| 1 | [NEEDS CLARIFICATION: W1 FR-01-03 has IF clauses for the stock service unavailable, a unit taken before saving, and the shipment not saved (with cancellation of the reservation, ADR-003). Is the short flow accepted, with these cases left to SD-UC-08?] To: team | Yes | Not drawn |
+| 2 | [NEEDS CLARIFICATION: BR-02 also allows Not approved for other reasons (Request data incorrect, Cancelled by hospital, Other). Can the Dept not approve a request when the blood is enough?] To: team | No | Not drawn; Not approved only after a shortage |
 | 3 | [NEEDS CLARIFICATION: ETA rules (not in the past?)] To: client | No | ETA must be in the future |
 | 4 | [NEEDS CLARIFICATION: which use case and FR cover the hospital's submission of the blood request list (h1), and which screen ID?] To: team | No | Drawn as the starting point only; detailed in the hospital's use case |
 
