@@ -26,7 +26,9 @@ Notation follows the DBIZ2 activity profile. Rendered with `swimlane-beta`, whic
 swimlane-beta TB
   subgraph HOS["Hospital Staff"]
     start@{ shape: sm-circ }
-    h1("Submit the blood request list")
+    h1("Submit the blood request list (AD-UC-01)")
+    h2("Confirm the blood was received (AD-UC-03)")
+    stop1@{ shape: fr-circ }
   end
   subgraph DEP["NBC Blood Storage and Distribution Department"]
     a1("Open a pending blood request and ask to view available blood")
@@ -40,14 +42,13 @@ swimlane-beta TB
     o1["Blood request [Dispatched]"]
     s3("Set the request to Not approved and store the reason (FR-01-08, FR-01-09)")
     o2["Blood request [Not approved]"]
-    stop1@{ shape: fr-circ }
     stop2@{ shape: fr-circ }
   end
   subgraph BMS["Blood Management Software"]
     b1("Return the available units (FR-01-03)")
   end
   start --> h1 --> a1 --> s1 --> b1 --> d1
-  d1 -->|"[enough]"| a2 --> s2 --> o1 --> stop1
+  d1 -->|"[enough]"| a2 --> s2 --> o1 --> h2 --> stop1
   d1 -->|"[not enough]"| a3 --> s3 --> o2 --> stop2
 ```
 
