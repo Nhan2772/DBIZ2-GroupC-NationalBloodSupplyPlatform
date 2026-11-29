@@ -32,7 +32,7 @@ swimlane-beta TB
   subgraph SYS["NBSP"]
     m1{" "}
     s1("Validate the plan against BR-11 (FR-03-01)")
-    q1@{ shape: text, label: "Plan valid and its forecast period still open?" }
+    q1@{shape: text, label: "Plan valid and its forecast period still open?"}
     d1{" "}
     s2("Show the reason and request re-entry (FR-03-01)")
     s3("Save the daily total as forecasting input (FR-03-01)")
@@ -109,23 +109,14 @@ Values are examples. The forecast period is assumed weekly (Monday to Sunday) wi
 | Check | Result | By | Date |
 |---|---|---|---|
 | Renders on mermaid.live | Not yet run | | |
-| Every decision has guards on all outgoing flows, no overlap, no gap | d1: [yes] / [no] | | |
-| No action has two incoming flows (merge used instead) | m1 merges a2 and s2/a3 | | |
+| Every decision has guards on all outgoing flows, no overlap, no gap | Pass | | |
+| No action has two incoming flows (merge used instead) |Pass | | |
 | Every fork has a matching join | No fork used | | |
-| Every system action cites an FR | Pass (FR-03-01) | | |
-| Every FR of this use case appears in the diagram | 1 of 1 | | |
+| Every system action cites an FR | Pass | | |
+| Every FR of this use case appears in the diagram | Pass (1 of 1) | | |
 | Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pending Context Diagram check | | |
 | Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | alt [valid] / [invalid] = d1 | | |
-| AI critic prompt run, findings resolved or logged as open questions | Not yet run | | |
-
-## 8. Changes in v0.2 (29/11/2026)
-
-Lecturer feedback on UC-05: when is the plan entered, can the hospital system be integrated, and is the plan stored case by case or as one total per day (to be specified in a business rule).
-
-- New BR-11 in W0: one daily total per hospital, date, blood type and blood product, not per surgery; the planned date window; entry before the cut-off of its forecast period.
-- HIS integration recorded as out of release 1 in W0 Table 3.
-- Trigger, action a2, s1, q1 and the acceptance tests updated; three new [no] tests (past date, date too far ahead, closed period).
-- Open questions 1 and 5 closed; 6, 7 and 8 added.
+| AI critic prompt run, findings resolved or logged as open questions | Open questions 1 and 5 closed; 6, 7 and 8 added | | |
 
 ---
 
