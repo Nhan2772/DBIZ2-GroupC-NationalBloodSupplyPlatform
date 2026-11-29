@@ -10,8 +10,8 @@
 | Activity diagrams | AD-UC-10 not drawn yet ("later", usage-flow v2.3, Dept Flow 2 step 3); behaviour taken from SD-UC-10 |
 | Mockup images | 6 frames, each with a numbered version (section 2): 5 states + Error (permission denied) |
 | Frame width | 1440px (desktop frame 1440 × 1024, exported at 1x) |
-| Figma frame | [NBSP – S-F02-03 Đơn vị máu gần hết hạn (wireframe v1.2)](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv). New file for v1.2; it replaces the earlier draft frames (open question 7 closed). The v1.2 frames still need to be placed in it (see Changes in v1.2). |
-| Status | Reviewed draft (v1.2, 22/11/2026, wireframes redrawn; open questions in section 9) |
+| Figma frame | [NBSP – S-F02-03 Đơn vị máu gần hết hạn (wireframe v1.3)](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv). The 6 frames and their numbered versions are created in this file by running `external-design/figma-scripts/s-f02-03-wireframes.scripter.js` (Figma MCP monthly limit reached on 29/11/2026). Frame name = PNG file name. |
+| Status | Reviewed draft (v1.3, 29/11/2026, wireframe script for Figma added; PNGs in `img/` to be re-exported, see section 10; open questions in section 11) |
 ## 1. Purpose
 
 **Shown when:** an authorised NBC Blood Storage and Distribution Department user opens the near-expiry unit list from `S-F02-02` or the Dept navigation menu (UC-10). The backend selects **available units in NBC scope**, filters units approaching expiry using a **configured warning threshold**, calculates days remaining and sorts by **earliest expiry first** (FR-02-03; SD-UC-10). This is **read-only**; the decision to allocate units takes place elsewhere in the order/dispatch workflow, not here.
@@ -22,19 +22,20 @@
 
 ## 2. Mockup
 
-![S-F02-03 default](img/s-f02-03-default.png)
+<a href="img/s-f02-03-default.png"><img src="img/s-f02-03-default.png" width="900" alt="S-F02-03 default"></a>
 
-**Layout:** same NBSP outer shell as S-F01-01: left role-scoped sidebar, NBSP identity, account + sign-out top bar, breadcrumb, Vietnamese heading and subtitle, two white task/support cards. Business contents are intentionally screen-specific. **No HuyếtMạch rebrand, analytics KPI strip, invented global search, avatar card or extra Screen ID.** The numbers on the blue circles map directly to the Element Inventory below. The frame contains synthetic display values only.
+**Layout:** same NBSP outer shell as S-F01-01: left role-scoped sidebar, NBSP identity, account + sign-out top bar, breadcrumb, Vietnamese heading and subtitle, two white task/support cards. Business contents are intentionally screen-specific. **No HuyếtMạch rebrand, analytics KPI strip, invented global search, avatar card or extra Screen ID.** The numbers on the blue circles map directly to the Element Inventory below; each badge sits to the left of its element (inside the top-right corner for the sidebar and the two cards). The frames contain synthetic display values only. Click an image to open it at full size; the **Figma** link opens the file (frame name = file name).
 
 | State | Original image | Numbered image | Element numbers shown |
 |---|---|---|---|
-| **Default** | ![default](img/s-f02-03-default.png) | ![default numbered](img/s-f02-03-default-numbered.png) | 2,1,3,4,5,6,7,8,10,11,12,13,14,15,16,9,17,18,19 |
-| **Empty** | ![empty](img/s-f02-03-empty.png) | ![empty numbered](img/s-f02-03-empty-numbered.png) | 2,1,3,4,5,6,7,8,10,11,24,19,9,17,18 |
-| **Loading** | ![loading](img/s-f02-03-loading.png) | ![loading numbered](img/s-f02-03-loading-numbered.png) | 2,1,3,4,5,6,7,8,10,22,11,26,9,17,18,19 |
-| **Error** | ![error](img/s-f02-03-error.png) | ![error numbered](img/s-f02-03-error-numbered.png) | 2,1,3,4,5,6,7,8,10,23,11,24,25,9,18,19 |
-| **Success** | ![success](img/s-f02-03-success.png) | ![success numbered](img/s-f02-03-success-numbered.png) | 2,1,3,4,5,6,7,8,10,11,27,12,13,14,15,16,9,17,18,19 |
+| **Default**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/s-f02-03-default.png"><img src="img/s-f02-03-default.png" width="430" alt="s-f02-03 default"></a> | <a href="img/s-f02-03-default-numbered.png"><img src="img/s-f02-03-default-numbered.png" width="430" alt="s-f02-03 default numbered"></a> | <sub>1–19</sub> |
+| **Empty**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/s-f02-03-empty.png"><img src="img/s-f02-03-empty.png" width="430" alt="s-f02-03 empty"></a> | <a href="img/s-f02-03-empty-numbered.png"><img src="img/s-f02-03-empty-numbered.png" width="430" alt="s-f02-03 empty numbered"></a> | <sub>1–11, 17–19, 24</sub> |
+| **Loading**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/s-f02-03-loading.png"><img src="img/s-f02-03-loading.png" width="430" alt="s-f02-03 loading"></a> | <a href="img/s-f02-03-loading-numbered.png"><img src="img/s-f02-03-loading-numbered.png" width="430" alt="s-f02-03 loading numbered"></a> | <sub>1–11, 17–19, 22, 26</sub> |
+| **Error (query failed)**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/s-f02-03-error.png"><img src="img/s-f02-03-error.png" width="430" alt="s-f02-03 error"></a> | <a href="img/s-f02-03-error-numbered.png"><img src="img/s-f02-03-error-numbered.png" width="430" alt="s-f02-03 error numbered"></a> | <sub>1–11, 18, 19, 23–25</sub> |
+| **Error (permission denied)**<br><sub>Hospital Staff</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/s-f02-03-error-denied.png"><img src="img/s-f02-03-error-denied.png" width="430" alt="s-f02-03 error-denied"></a> | <a href="img/s-f02-03-error-denied-numbered.png"><img src="img/s-f02-03-error-denied-numbered.png" width="430" alt="s-f02-03 error-denied numbered"></a> | <sub>1–10, 18, 19, 23, 24</sub> |
+| **Success**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/s-f02-03-success.png"><img src="img/s-f02-03-success.png" width="430" alt="s-f02-03 success"></a> | <a href="img/s-f02-03-success-numbered.png"><img src="img/s-f02-03-success-numbered.png" width="430" alt="s-f02-03 success numbered"></a> | <sub>1–19, 27</sub> |
 
-**State intent:** **Default** — available NBC blood units within the configured near-expiry window, earliest expiry first · **Empty** — successful query with no eligible units in the configured range · **Loading** — query/filter/days calculation pending; skeleton list · **Error** — no reliable list because the query failed; do not show zero · **Success** — successful re-query of the list, with days recalculated and no unit status changed.
+**State intent:** **Default** — available NBC blood units within the configured near-expiry window, earliest expiry first · **Empty** — successful query with no eligible units in the configured range · **Loading** — query/filter/days calculation pending; skeleton list · **Error** — no reliable list because the query failed; do not show zero · **Success** — successful re-query of the list, with days recalculated and no unit status changed · **Error (permission denied)** — a Hospital Staff or NBC Operations user reaches the screen by URL; no unit data, return to S-F02-02.
 
 ## 3. Element inventory
 
@@ -82,6 +83,7 @@
 | Loading | Query pending | “Đang tải...” and skeleton rows; result count not shown as numeric | None. |
 | Error | Server/network query failure | Alert, no unit data and no false 0, “Thử lại” | None; not equivalent to Empty. |
 | Success | Manual re-query or successful retry returns records | Updated calculation time, result list and successful reload banner | None; no unit/lot allocation or DB status change. |
+| Error (permission denied) | A role other than the NBC Dept opens the route directly | Alert "Tài khoản không có quyền truy cập nội dung này.", no unit data, no retry; "Quay lại tổng quan tồn kho" | None (SR-10-01, FR-04-03). |
 
 **The five states are UI presentation states, not five unit lifecycle states.** The sample dates and days are illustrative only; no configured near-expiry threshold is derived from them.
 
@@ -136,9 +138,15 @@
 | Old spec said canonical S-F01-01 unavailable | Reopened S-F01-01 and matched NBSP shell directly; no Hospital-specific business functions copied. |
 | Previous design used a “review tag” in production UI | Replaced by unobtrusive “Dữ liệu minh họa” note; no non-production state tag in layout. |
 
-## 10. Open questions
+## 10. Changes in v1.3 (29/11/2026)
 
-| ID | Question | Blocking? | Status |
+- Wireframes rewritten as a Figma script (`external-design/figma-scripts/s-f02-03-wireframes.scripter.js`) that draws the 6 frames and their numbered versions as editable layers, straight from sections 3 and 4. The 6th frame, Error (permission denied), now has its own image files and a row in section 4.
+- Section 2 is one table with four columns (State, Original image, Numbered image, Element numbers shown); images are larger and open at full size on click; element numbers are listed in ascending order and match the badges placed by the script.
+- **To do:** run the script in the Figma file, export the 12 frames as PNG 1x into `img/` (frame name = file name). Until then the old v1.2 images are shown and `s-f02-03-error-denied*.png` is missing.
+
+## 11. Open questions
+
+| ID | Question | Blocking? | Status | Reviewed draft (v1.3, 29/11/2026, wireframe script for Figma added; PNGs in `img/` to be re-exported, see section 10; open questions in section 11) |
 |---|---|---|---|
 | OQ-10-01 | Exact near-expiry warning window per blood product and configuration payload? | Backend | **Open**, never hardcode from sample rows. |
 | OQ-10-02 | Definition of available unit when UC-08 reservations are in progress (exclude reserved and already dispatched?) | Backend | **Open**, source says only “available”; needs data-model rule. |
@@ -146,7 +154,7 @@
 | OQ-10-04 | Paging and tie-break for units with equal expiry, unit ID source/schema? | No | Pending backend/display decision. |
 | OQ-10-05 | Screen List `Could` vs W1 FR-02-03 `Should`: which controls deliverable scope? | Scope planning | **Open**; not silently changed. |
 | OQ-10-06 | Whether the source sync time should be shown on this list (not required by FR-02-03)? | No | Display as **proposed freshness context** only. |
-| OQ-10-07 | Must the old Figma frames be replaced with these corrected wireframes? | No | Existing Figma URL belongs to earlier draft and does not automatically reflect this PNG package. |
+| OQ-10-07 | Must the old Figma frames be replaced with these corrected wireframes? | No | **Closed (v1.3):** the Figma file is rebuilt from this spec by the wireframe script; PNGs are exported from it. |
 
 ### Implementation invariants (all states)
 
@@ -163,3 +171,4 @@
 - [x] Empty vs Error distinguished; no false zero, no added unit-management function.
 - [x] Canonical filenames and image links corrected from older plural-file draft.
 - [ ] Resolve available-unit definition and threshold calculation; replace old plural spec on GitHub.
+- [ ] Run the v1.3 Figma script and export the 12 PNGs into `img/`.
