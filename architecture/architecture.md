@@ -33,8 +33,6 @@ Derived from the value flows of the CVCA and the data flows of the Context Diagr
 | StR-09 | Personal and health-related data in NBSP must be protected as the law requires, and every decision that changes forecast input or output must be traceable to a person. | NBC, Hospitals, MoH | Law on Personal Data Protection No. 91/2025/QH15 and Decree 356/2025/ND-CP (in force from 2026-01-01; Decree 356 replaces Decree 13/2023/ND-CP); W1 FR-04-04 |
 | StR-10 | A hospital must still get blood for an **Emergency** request when NBSP or the BMS is not available. | 180+ Hospitals, NBC | W0 BR-01 urgency "Emergency"; ADR-003 (dispatch is blocked when the BMS is down) |
 
-StR-08 (performance and utilisation reports to MoH and NIHBT) was withdrawn on 2026-11-29: no
-release 1 use case produces it (section 6, point 1). The ID is not reused.
 
 ## 2. System requirements
 
