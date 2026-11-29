@@ -80,7 +80,7 @@ Values in these rows are examples.
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: What happens when the shipment is not in Dispatched status, for example a second confirmation of an already Received request? Reject with a reason, or show the current status without an error? FR-01-05 must be revised to add this IF clause.] | No | Option A: reject with a reason, change nothing (drawn in section 1), pending confirmation. |
-| 2 | [NEEDS CLARIFICATION: Can Hospital Staff confirm only some of the assigned units, for example when some units arrive damaged or missing?] | No | RESOLVED 18/11 (D-10): whole shipment only; damaged or missing units are recorded through UC-04 as Discarded with reason "Damaged on arrival" or "Missing on arrival". |
+| 2 | [NEEDS CLARIFICATION: Can Hospital Staff confirm only some of the assigned units, for example when some units arrive damaged or missing?] | No | RESOLVED 18/11 (BR-03): whole shipment only; damaged or missing units are recorded through UC-04 as Discarded with reason "Damaged on arrival" or "Missing on arrival". |
 
 ## 7. Verification log
 
