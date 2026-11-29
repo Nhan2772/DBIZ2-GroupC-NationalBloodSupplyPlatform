@@ -127,8 +127,12 @@ Reading notes:
 ## 5\. Screens touched
 
 | Actor action | Screen ID |
-| :---- | :---- |
-|  |  |
+|---|---|
+| Select hospital, date range and blood group | S-F03-02 Demand data review |
+| Review flagged record and reason; Analyst decision (accept, exclude, request verification) | S-F03-02 |
+| Handle verification request (Hospital Staff, call step) | S-F03-03 Verification response (opened from the verification email; detailed in AD-UC-14) |
+| Review overdue record; Decision on overdue record | S-F03-02 (record shown as Overdue; to be added to the S-F03-02 spec) |
+| Forecast cut-off (t2, s7) | No screen: "Close validation period (FR-03-08)" in the screen list |
 
 ## 6\. Open questions
 
