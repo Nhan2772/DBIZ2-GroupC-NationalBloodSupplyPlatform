@@ -66,8 +66,3 @@ blocks dispatch when the BMS fails. Three cases are left open:
   state of S-F01-04.
 - The dispatch history shows which dispatches were manual, so reports can separate them.
 
-## Revision history
-
-| Rev | Date | Change |
-|---|---|---|
-| r1 | 2026-11-29 | **Proposed** in architecture v3. |
