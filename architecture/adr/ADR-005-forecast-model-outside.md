@@ -1,23 +1,66 @@
 # ADR-005: Build and retrain the forecast model outside NBSP
 
-> DBIZ 2 – Group C. NBSP architecture decision.
+> DBIZ 2 – Group C. NBSP architecture decision. Back to [Architecture](../architecture.md).
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; r2 amendment **Proposed** |
 | Date | 2026-11-19 (architecture v1) |
+| Last revision | r2, 2026-11-29 |
+| Related | [ADR-004](ADR-004-scheduler.md), [ADR-007](ADR-007-modular-monolith.md); SyR-08 |
 
-**Context.** NBC needs a demand forecast that its analysts check before it is used (StR-04).
-Building and retraining a model is data-science work done by the NBSP Data/ML Team, not by NBSP
-users, and it needs its own tools and release cycle (Use Case Diagram note).
+## Context
 
-**Decision.** The forecast model is built and retrained outside NBSP. NBSP only runs the current
-versioned model package to produce draft forecasts, and keeps the analysts' rejection reasons for
-the Data/ML Team to review.
+NBC needs a demand forecast that its analysts check before it is used (StR-04). Building and
+retraining a model is data-science work done by the NBSP Data/ML Team, not by NBSP users, and it
+needs its own tools and release cycle (Use Case Diagram note). Data-science models are usually
+written in a different language and library stack from a web backend, so how the package runs
+affects the "one deployable" rule of [ADR-007](ADR-007-modular-monolith.md).
 
-**Consequences.** No use case for training or retraining. The Forecast service invokes the active
-model package and records its output and version with each draft (FR-03-05, FR-03-05-INT). The
-analyst approves or rejects each item with a reason, and only approved items are published as a new
-immutable version (FR-03-06, UC-15). Rejection reasons and decisions are kept in the NBSP database
-with an audit record (FR-04-04). Handing over a new model package is a process agreed with the
-Data/ML Team, outside the app.
+## Decision
+
+The forecast model is built and retrained outside NBSP. NBSP only runs the current versioned model
+package to produce draft forecasts, and keeps the analysts' rejection reasons for the Data/ML Team
+to review.
+
+**r2 amendment (Proposed): how the package runs.**
+
+1. The model package is delivered as a versioned container image with a fixed input and output
+   contract (input: accepted demand data and NBC allocation history for the period; output: one
+   forecast value per hospital, date, blood type and product, with a "Normal" or "Needs Review"
+   flag).
+2. The Forecast service starts it as a **batch job** in its own runtime, outside the business-layer
+   deployable, and reads the result when it ends. No network call to the model during a user
+   request.
+3. The active package version is a configuration value. A new version is activated only after it
+   has produced a forecast on test data in the staging environment.
+
+## Alternatives considered
+
+| Option | Why not chosen |
+|---|---|
+| Train and retrain inside NBSP, with an analyst screen | Adds use cases, compute cost and data-science tooling to NBSP; the Data/ML Team already owns the model (W0 Table 3). |
+| Run the model inside the backend process (same language library) | Ties the model's language and libraries to the backend; a model update would need a full NBSP release. |
+| Model as an always-on prediction web service | Forecasts run once per period; an always-on service costs more and adds a runtime dependency during working hours. |
+| Rule-based forecast (moving average) with no model | Simpler, but cannot use planned demand and seasonality; the analysts' review step would carry more manual adjustment. Could be the fallback if no package is ready for go-live. |
+
+## Consequences
+
+- No use case for training or retraining.
+- The Forecast service invokes the active model package and records its output and version with
+  each draft (FR-03-05, FR-03-05-INT).
+- The analyst approves or rejects each item with a reason, and only approved items are published as
+  a new immutable version (FR-03-06, UC-15). A rejected item is not regenerated in release 1 (W0
+  Table 3).
+- Rejection reasons and decisions are kept in the NBSP database with an audit record (FR-04-04).
+- [ADR-007](ADR-007-modular-monolith.md) "one deployable" covers the business layer only; the model
+  runtime is a second, external artefact with its own release cycle. Hosting must provide a place
+  to run batch containers ([ADR-008](ADR-008-hosting-data-protection.md)).
+- Handing over a new model package is a process agreed with the Data/ML Team, outside the app.
+
+## Revision history
+
+| Rev | Date | Change |
+|---|---|---|
+| r1 | 2026-11-19 | Decision accepted. |
+| r2 | 2026-11-29 | **Proposed:** package runs as a versioned batch container with a fixed contract, outside the deployable; activation rule. Alternatives added. |
