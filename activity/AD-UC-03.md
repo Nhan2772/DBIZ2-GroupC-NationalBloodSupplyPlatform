@@ -15,7 +15,7 @@
 | FRs covered | `FR-01-05` · `FR-01-07` |
 | Business rules applied | BR-03 (confirm only a Dispatched shipment, only once) |
 | Version / status | v0.1 · Draft |
-| Author | <owner of F-01, W0 Table 2> |
+| Author | Vu Thanh Nhan |
 
 ## 1. Diagram
 
