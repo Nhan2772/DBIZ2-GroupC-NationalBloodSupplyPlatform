@@ -53,18 +53,17 @@ swimlane-beta TB
     b1("Reserve the units or return an error (FR-01-03)")
     b2("Release the reserved units (FR-01-03)")
   end
-  start --> a1 --> s1 --> d0
-  d0 -->|"[not approve]"| a4 --> s8 --> o2 --> stop1
-  d0 -->|"[dispatch]"| d1
-  d1 -->|"[not enough units]"| s2 --> stop2
-  d1 -->|"[enough units]"| m1 --> a2 --> s3 --> d2
-  d2 -->|"[no longer valid]"| s4 --> m1
-  d2 -->|"[valid]"| s5 --> b1 --> d3
-  d3 -->|"[units refused: no longer available]"| s4
-  d3 -->|"[service unavailable or error]"| s6 --> stop2
-  d3 -->|"[reserved]"| s7 --> d4
-  d4 -->|"[saved]"| o1 --> a3 --> stop1
-  d4 -->|"[save failed]"| s9 --> b2 --> s10 --> stop2
+  start → a1 → s1 → d1
+d1 [enough]      → d0
+d1 [not enough]  → s2 → d0' (chỉ cho Not approved / Thoát)
+d0 [not approve] → a4 → s8 → o2 → stop1
+d0 [dispatch]    → m1 → a2 → s3 → d2
+d2 [request not Pending] → s4a "Báo request đã được xử lý" → stop2
+d2 [unit unavailable]    → m2 → s4b → s1 (làm mới, kiểm tra lại d1)
+d2 [valid] → s5 → b1 → d3
+d3 [units refused] → m2
+d3 [timeout/error] → s6 (+ release theo key / đối soát) → stop2
+d3 [reserved] → s7 (kiểm tra status vẫn Pending) → d4 …
 ```
  
 Reading notes:
