@@ -3,8 +3,9 @@
 | Field | Value |
 |---|---|
 | Use case | UC-05 Log surgical schedules with blood demand |
-| Version | v1 |
+| Version | v3 (29/11/2026: daily total and date window of BR-11) |
 | FRs | FR-03-01 |
+| Rules | BR-11 |
 
 ```mermaid
 sequenceDiagram
@@ -14,16 +15,21 @@ sequenceDiagram
   participant B as NBSP Backend
   participant D as NBSP Database
   S->>P: select plan type (scheduled surgery or periodic transfusion)
-  S->>P: enter details (date, blood type, product, units; for periodic: number of patients, cycle)
+  S->>P: enter planned date, blood type, product and total units for that day (periodic: also number of patients, cycle)
   P->>B: submit plan
-  B->>B: validate input data
+  B->>B: validate fields, date window and forecast period still open (BR-11)
   alt valid data (FR-03-01)
-    B->>D: save plan as forecasting input
+    B->>D: save daily total as forecasting input
     D-->>B: saved
     B-->>P: success
     P-->>S: show confirmation
-  else invalid data (FR-03-01, IF clause)
+  else invalid data, date outside the window or period closed (FR-03-01, IF clause)
     B-->>P: reason, nothing saved
     P-->>S: show the reason and request re-entry
   end
 ```
+
+Notes:
+
+- One line per hospital, day, blood type and product, not per surgery (BR-11). No patient or single-surgery data is sent or stored.
+- The forecast period and its cut-off come from configuration (W0 Table 3).
