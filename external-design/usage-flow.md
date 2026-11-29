@@ -61,8 +61,8 @@ flowchart LR
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 | UC-06 Sign in with Hospital account | not needed (as in Hospital Staff Flow 1) | S-F04-01 |
-| 2a (if usage) | UC-04 Record Blood Usage | `AD-UC-04.md` | S-F02-01 |
-| 2b (if planned demand) | UC-05 Log Surgical Schedules with Blood Demand | `AD-UC-05.md` | S-F03-01 |
+| 2a (if usage) | UC-04 Record Blood Usage | `AD-UC-04.md` | S-F02-01, tab "Sử dụng máu" |
+| 2b (if planned demand) | UC-05 Log Surgical Schedules with Blood Demand | `AD-UC-05.md` | S-F02-01, tab "Nhu cầu theo kế hoạch" |
 
 Hospital Staff may record usage only, the plan only, or both in one session, in either order.
 

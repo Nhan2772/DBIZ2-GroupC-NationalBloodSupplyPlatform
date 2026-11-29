@@ -2,11 +2,11 @@
 
 ## 0. Scope, references and general principles
 
-These conventions apply to the **13 screens** in `screen-list.md`, to the flows of the **4 actors** in `usage-flow.md`, and to the UI states that appear in the related use cases. Do not create a new screen just because a message, a status, a confirmation dialog or a background task appears.
+These conventions apply to the **12 screens** in `screen-list.md`, to the flows of the **4 actors** in `usage-flow.md`, and to the UI states that appear in the related use cases. Do not create a new screen just because a message, a status, a confirmation dialog or a background task appears.
 
 | Actor | What the actor does (Usage Flow) | Main screens |
 |---|---|---|
-| **Hospital Staff** (*Nhân viên bệnh viện*) | Sign in; request blood; view the list of requests and shipments, confirm receipt; record blood usage and the opening balance; log planned demand; respond to data verification; view inventory within their scope | `S-F04-01`, `S-F01-01`, `S-F01-02`, `S-F02-01`, `S-F02-02`, `S-F03-01`, `S-F03-03` |
+| **Hospital Staff** (*Nhân viên bệnh viện*) | Sign in; request blood; view the list of requests and shipments, confirm receipt; record blood usage and the opening balance; log planned demand; respond to data verification; view inventory within their scope | `S-F04-01`, `S-F01-01`, `S-F01-02`, `S-F02-01`, `S-F02-02`, `S-F03-03` |
 | **NBC Blood Storage and Distribution Department** (*Bộ phận Lưu trữ & Phân phối máu NBC*, "the Dept") | View the request queue; check stock; approve and dispatch, or not approve with a reason; monitor near-expiry units; receive below-threshold alerts | `S-F01-03`, `S-F01-04`, `S-F02-02`, `S-F02-03` |
 | **NBC Forecasting Analyst** (*Chuyên viên phân tích dự báo NBC*) | Review demand data and anomalies; record validation decisions; review draft forecast items and publish a version | `S-F03-02`, `S-F03-04` |
 | **NBC Operations** (*Bộ phận Vận hành NBC*) | View the published forecast; check the stock position (read-only, same data scope as the Dept); receive below-threshold alerts | `S-F03-05`, `S-F02-02` |
@@ -148,10 +148,9 @@ For **every screen where the risk applies**, check the states below. They are **
 | `S-F01-02` — **Chi tiết lô hàng & xác nhận nhận máu** | Hospital Staff | List of the hospital's requests with their status (with the reason when Không được phê duyệt); shipment details (units, expiry dates, ETA) once `Dispatched`; confirm only after physical check; block early or repeated confirmation | UC-02, UC-03 · FR-01-04, FR-01-05, FR-01-07 |
 | `S-F01-03` — **Hàng đợi yêu cầu** | Dept | Pending requests in scope, ordered by urgency then submission time (BR-05); link to open a request | UC-07 · FR-01-02 |
 | `S-F01-04` — **Xem xét & điều phối đơn máu** | Dept | Request details, available stock, FEFO pre-selected units and ETA per spec; stock-shortage branch; **"Không phê duyệt yêu cầu"** modal with a reason from the list (FR-01-09) | UC-08 · FR-01-03, FR-01-08, FR-01-09 |
-| `S-F02-01` — **Ghi nhận sử dụng máu** | Hospital Staff | Tab "Ghi nhận sử dụng": quantity used or discarded and reason; no inventory change if the data is invalid or exceeds stock. Tab "Số dư đầu kỳ": entered once, per blood type the quantity and the earliest expiry date at a cut-off date, stored as one lot; later changes by the NBSP administrator | UC-04 · FR-02-01, FR-02-06, FR-02-07 |
+| `S-F02-01` — **Ghi nhận sử dụng và nhu cầu máu** | Hospital Staff | Tab "Ghi nhận sử dụng": quantity used or discarded and reason; no inventory change if the data is invalid or exceeds stock. Tab "Số dư đầu kỳ": entered once, per blood type the quantity and the earliest expiry date at a cut-off date, stored as one lot; later changes by the NBSP administrator Tab "Nhu cầu theo kế hoạch" (UC-05, replaces S-F03-01): plan type (scheduled surgery or periodic transfusion), date, blood type, product and the total units of that day (BR-11); nothing saved if the plan is invalid or its forecast period is closed. | UC-04, UC-05 · FR-02-01, FR-02-06, FR-02-07, FR-03-01 |
 | `S-F02-02` — **Tổng quan tồn kho** | Hospital Staff, Dept, NBC Operations (read-only, same scope as the Dept) | Only data within the permitted scope; list and totals; latest sync time when available; for NBC roles, a banner and a "Dưới ngưỡng" badge on the affected blood-type tiles (UC-11) | UC-09 · FR-02-02 (FR-02-04 display) |
 | `S-F02-03` — **Đơn vị máu gần hết hạn** | Dept | Expiry date, days remaining, list by the configured criterion, earliest expiry first | UC-10 · FR-02-03 |
-| `S-F03-01` — **Ghi nhận nhu cầu máu theo kế hoạch** | Hospital Staff | Demand tied to scheduled surgery or periodic transfusion; period label and quantity | UC-05 · FR-03-01 |
 | `S-F03-02` — **Rà soát dữ liệu nhu cầu** | Forecasting Analyst | Filters for hospital, date range and blood type; anomaly flag + reason; Chấp nhận / Loại / Yêu cầu xác minh | UC-13 · FR-03-02, FR-03-03 |
 | `S-F03-03` — **Phản hồi yêu cầu xác minh** | Hospital Staff | Flagged record and analyst note; confirm, correct or supplement (UC-14); change history kept | UC-14 · FR-03-04 |
 | `S-F03-04` — **Xem xét & duyệt dự báo** | Forecasting Analyst | Two groups Cần xem xét / Bình thường; a decision **per item** (approve as is, adjust and approve with a reason, reject with a reason); approve the Normal group; publish a version containing only approved items | UC-15 · FR-03-06 |
@@ -254,14 +253,14 @@ The values below use a **green/white/grey palette** close to the "HuyếtMạch"
 | `radius/control` | `8–12 px` | Buttons, inputs, selects |
 | `height/button-primary` | `44–48 px` | Primary action |
 
-**Token rules:** use them consistently on all 13 screens; status colours only support a text label; do not flatten a mockup into a single image layer if it still needs editing in Figma; a colour that is not a token is either added here or replaced by an existing token.
+**Token rules:** use them consistently on all 12 screens; status colours only support a text label; do not flatten a mockup into a single image layer if it still needs editing in Figma; a colour that is not a token is either added here or replaced by an existing token.
 
 ---
 
 ## 7. Links between screens, actors and use cases
 
 - **Hospital — Flow 1:** `S-F04-01` → `S-F01-01` → *(NBC dispatches or does not approve: a step of another actor)* → `S-F01-02` (request list; UC-02 and UC-03 on the same screen). There is no separate sign-in screen per actor.
-- **Hospital — Flows 2 and 3:** from the shared sign-in to `S-F02-01` / `S-F03-01` (Flow 2) or `S-F03-03` (Flow 3, also from the link in the verification email); `S-F02-02` is available by permission (UC-09).
+- **Hospital — Flows 2 and 3:** from the shared sign-in to `S-F02-01` (Flow 2: tab "Sử dụng máu" or "Nhu cầu theo kế hoạch") or `S-F03-03` (Flow 3, also from the link in the verification email); `S-F02-02` is available by permission (UC-09).
 - **Dept — Flow 1:** `S-F04-01` → `S-F01-03` → optionally the inventory on `S-F02-02` → `S-F01-04` (approve and dispatch, or not approve with a reason). A stock shortage does not create a new page; it is explained on the dispatch screen.
 - **Dept — Flow 2:** `S-F04-01` → `S-F02-02` → optionally `S-F02-03`. The UC-11 alert arrives by email and is shown on `S-F02-02`; it is not a screen.
 - **Analyst — Flow 1:** `S-F04-01` → `S-F03-02`; a verification request goes to the hospital by email and is answered on `S-F03-03` (UC-14). Do not assume that UC-13 creates a forecast immediately.
@@ -289,7 +288,7 @@ The values below use a **green/white/grey palette** close to the "HuyếtMạch"
 
 ## 9. Checklist before design handover / pushing to GitHub
 
-- [ ] All UI copy on the 13 screens is in Vietnamese (except codes, proper names or technical labels that must stay).
+- [ ] All UI copy on the 12 screens is in Vietnamese (except codes, proper names or technical labels that must stay).
 - [ ] Main frames are **1440 px wide × 1024 px high**; the sign-in screen uses the same desktop ratio.
 - [ ] Screen ID, business name and actor match `screen-list.md`; any mismatch is logged as an open question.
 - [ ] No separate screen for success, error, modal, UC-11 or UC-17 unless approved.
@@ -302,7 +301,7 @@ The values below use a **green/white/grey palette** close to the "HuyếtMạch"
 
 ### Sources
 
-1. `screen-list.md` — Screen List, 13 screens, draft.
+1. `screen-list.md` — Screen List, 12 screens, draft.
 2. `usage-flow-total (1).md` — merged usage flow of the 4 actors, v2.2 of 07/11/2026 (current version: `usage-flow.md` v2.3, 20/11/2026).
 3. `NBSP_UI_Conventions_Hospital_Flow1(2).md` — earlier UI conventions, Hospital Staff Flow 1 only.
 4. HuyếtMạch illustrations and wireframes from the workshop — used only to **propose** colours and layout; they do not replace W0 or W1.

@@ -8,13 +8,13 @@
 | Priority | Must (highest of its FRs). Effective priorities in W4: FR-02-01 Must, FR-02-06 Should (R2), FR-02-07 Should (R2), FR-03-01 Could (R3) |
 | Feature | F-02 Inventory Monitoring & Usage (owner of the Screen ID); also serves F-03 Clinical Demand & Forecasting (FR-03-01) |
 | Use cases / FRs | UC-04, UC-05 · FR-02-01, FR-02-06, FR-02-07 (opening balance tab: entered once, per blood type quantity and earliest expiry date, stored as one lot; later changes by the NBSP administrator), FR-03-01 |
-| Activity diagrams | AD-UC-04 (v0.2), AD-UC-05 (v0.1) |
-| Sequence diagrams | SD-UC-04, SD-UC-05 |
+| Activity diagrams | AD-UC-04 (v0.2), AD-UC-05 (v0.2) |
+| Sequence diagrams | SD-UC-04, SD-UC-05 (v3) |
 | Usage flow | Hospital Staff Flow 2 "Record blood usage and planned blood demand" (`usage-flow.md` v2.3): S-F04-01 → **S-F02-01**. The decision "What to record?" is the choice of tab; the loop "More to record?" stays on this screen |
 | Mockup images | `img/s-f02-01-default.png`, `img/s-f02-01-empty.png`, `img/s-f02-01-loading.png`, `img/s-f02-01-error.png`, `img/s-f02-01-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
 | Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), exported at 2x (2880 px). Height grows with the content: 1035 px (default), 1298 px (empty), 1368 px (loading), 1127 px (error), 1024 px (success); the page scrolls vertically |
 | Figma frame | Not yet in Figma. Draft frames on the design canvas https://claude.ai/artifact/BF77VmyRjL3vdqqTiHCMYU (frames "S-F02-01 · Sử dụng & nhu cầu máu · 1 to 5") |
-| Version | v2.0, 21/11/2026 (replaces S-F02-01 v1.2 and S-F03-01 v1.2; changes at the end of this file) |
+| Version | v2.1, 29/11/2026 (v2.0 replaced S-F02-01 v1.2 and S-F03-01 v1.2; changes at the end of this file) |
 | Status | Draft |
 
 ## 1. Purpose
@@ -22,7 +22,7 @@
 **Shown when:** Hospital Staff have something to record for the hospital (Hospital Staff Flow 2). The screen has three tabs:
 
 - **"Sử dụng máu" (UC-04):** blood units used for a patient or discarded. The user chooses the blood type and product and enters the quantity, the date, the status Used or Discarded and a reason. NBSP deducts the units from the hospital lots, earliest expiry first (BR-09), and appends the transaction to the usage history (FR-02-01). An incomplete record, or a quantity above the stock, changes nothing and shows the reason (FR-02-06).
-- **"Nhu cầu theo kế hoạch" (UC-05):** a scheduled surgery or a periodic transfusion plan that will need blood. NBSP stores the plan as input for the NBC forecast; an invalid plan is not saved and the reason is shown (FR-03-01, IF clause).
+- **"Nhu cầu theo kế hoạch" (UC-05):** the blood that a coming day will need for scheduled surgeries, entered as one total per day, blood type and product and not per surgery, or a periodic transfusion plan (BR-11). NBSP stores it as input for the NBC forecast; an invalid plan, a date outside the allowed window or a closed forecast period is not saved and the reason is shown (FR-03-01, IF clause).
 - **"Số dư đầu kỳ" (FR-02-07):** the hospital's opening inventory, entered once before the first usage record. Per blood type, the user enters the quantity and the earliest expiry date at a cut-off date; NBSP stores each blood type as one lot with that expiry date, so FEFO applies from the start. After the save the tab is read-only; a later change is made by the NBSP administrator.
 
 **The user leaves this screen when:** the work is saved and the user presses "Xem tổng quan tồn kho" (to S-F02-02), opens another menu item, or signs out. "Ghi nhận thêm" and "Ghi nhận nhu cầu theo kế hoạch" stay on this screen.
@@ -141,13 +141,13 @@ Vietnamese labels are written as they appear in the mockup.
 |---|---|---|---|---|---|
 | 50 | Section title | Header | static: "Loại kế hoạch" | Yes | none |
 | 51 | Plan type | Label and single-choice cards (2) | label "Loại kế hoạch *"; `plan.type`: "Phẫu thuật theo lịch" (Một ngày phẫu thuật cần máu), "Truyền máu định kỳ" (Nhóm bệnh nhân truyền máu theo chu kỳ) | Yes | exactly one value |
-| 52 | Details title | Header | "Chi tiết ca phẫu thuật" or "Chi tiết truyền máu định kỳ", after a divider; with no type chosen, the fields 53 to 64 are replaced by "Chọn loại kế hoạch để nhập ngày, nhóm máu, chế phẩm và số đơn vị." | Yes | none |
-| 53 | Date | Label and date input with calendar icon | surgery: "Ngày phẫu thuật *"; periodic: "Ngày bắt đầu *"; `plan.date` | Yes | valid date dd/MM/yyyy; today or later (open question 7) |
-| 54 | Date hint | Helper text | static: "Định dạng dd/MM/yyyy, từ hôm nay trở đi." | Yes | replaced by the error message when invalid |
+| 52 | Details title | Header | "Nhu cầu máu trong ngày" (scheduled surgery: one total for the day, BR-11) or "Chi tiết truyền máu định kỳ", after a divider; with no type chosen, the fields 53 to 64 are replaced by "Chọn loại kế hoạch để nhập ngày, nhóm máu, chế phẩm và số đơn vị." | Yes | none |
+| 53 | Date | Label and date input with calendar icon | surgery: "Ngày phẫu thuật *"; periodic: "Ngày bắt đầu *"; `plan.date` | Yes | valid date dd/MM/yyyy; after today, inside the forecast period that is open or the next one, and that period not past its cut-off (BR-11) |
+| 54 | Date hint | Helper text | static: "Định dạng dd/MM/yyyy, từ ngày mai, trong kỳ dự báo đang mở hoặc kỳ kế tiếp." | Yes | replaced by the error message when invalid |
 | 55 | Cycle | Label and select (periodic only) | "Chu kỳ *"; `plan.cycle`, list of allowed cycles [TBD, open question 4]; placeholder "Chọn chu kỳ" | Yes for periodic | one value of the list |
 | 56 | Number of patients | Label and number input with unit (periodic only) | "Số bệnh nhân *"; `plan.patient_count`; unit "bệnh nhân" | Yes for periodic | whole number of 1 or more |
 | 57 | Patients hint | Helper text (periodic only) | static: "Số nguyên từ 1 trở lên." | Yes for periodic | replaced by the error message when invalid |
-| 58 | Units | Label and number input with unit | surgery: "Số đơn vị dự kiến *"; periodic: "Số đơn vị mỗi kỳ *" (open question 3); `plan.units`; unit "đơn vị" | Yes | whole number of 1 or more |
+| 58 | Units | Label and number input with unit | surgery: "Tổng số đơn vị cần trong ngày *" (all scheduled surgeries of that day, BR-11); periodic: "Số đơn vị mỗi kỳ *" (open question 3); `plan.units`; unit "đơn vị" | Yes | whole number of 1 or more |
 | 59 | Units hint | Helper text | static: "Số nguyên từ 1 trở lên." | Yes | replaced by the error message when invalid |
 | 60 | Blood type | Label and single-choice chips (8) | "Nhóm máu *"; `plan.blood_type` | Yes | exactly one of the 8 valid types (BR-01) |
 | 61 | Blood type hint | Helper text | static: "Chọn một nhóm máu theo ký hiệu ABO + Rh." | Yes | replaced by the error message when invalid |
@@ -284,12 +284,12 @@ Leaving the screen with unsaved values discards them; no confirmation dialog is 
 | 4 | [NEEDS CLARIFICATION: which cycle values are allowed? Does a periodic plan need an end date or a number of cycles?] | Yes | Open. |
 | 5 | [NEEDS CLARIFICATION: keep the expected deduction "Dự kiến trừ" (no FR asks for it)?] | No | Open. Default: keep, labelled as a preview. |
 | 6 | [NEEDS CLARIFICATION: how many rows do "Ghi nhận sử dụng gần đây" and "Kế hoạch sắp tới" show? Is a full history screen planned? None is in `screen-list.md`.] | No | Open. Default: 3 rows, no "Xem tất cả" link. |
-| 7 | [NEEDS CLARIFICATION: may a plan date be in the past? Is there a maximum number of units? (AD-UC-05 Q5)] | No | Open. Default: today or later; no maximum. |
+| 7 | RESOLVED 29/11/2026 (BR-11): the date is after today, in the open or the next forecast period, before its cut-off; units are a whole number of 1 or more, no maximum. | No | Closed |
 | 8 | [NEEDS CLARIFICATION: the plan Note is not in FR-03-01 or SD-UC-05. Keep it?] | No | Open. Default: keep, optional. |
 | 9 | [NEEDS CLARIFICATION: must the earliest expiry of the opening balance be after the cut-off date? Is the lot code generated by NBSP?] | No | Open. |
 | 10 | Colours in the mockup that are proposed and not yet in the UI conventions v2.0 §6: border-strong `#AFC0B5`, warning-bg `#FDEDE4`, error-bg `#FBEAED`, disabled/loading grey `#EEF1EF`, text-secondary `#5A6D63` (darker than `#62756B` for 4.5:1). | No | Open. |
 | 11 | [NEEDS CLARIFICATION: before the opening balance is saved, should "Lưu dữ liệu sử dụng" be disabled, or allowed and rejected because the stock is 0?] | No | Open. Default: allowed and rejected (FR-02-06). |
-| 12 | The merge of UC-04 and UC-05 into one screen must be reflected in the other documents: `screen-list.md` (remove the S-F03-01 row, add UC-05 and FR-03-01 to S-F02-01), `screen-transition.md` (remove S-F03-01 and the arrows between S-F02-01 and S-F03-01), `usage-flow.md` (step 2b screen = S-F02-01), UI conventions §3.2 and §7 (S-F03-01 row; FR-02-07 and FR-03-01 on S-F02-01), and the screen count (12 instead of 13). | Yes (traceability) | Open. |
+| 12 | RESOLVED 29/11/2026: the merge is reflected in `screen-list.md` (S-F03-01 row removed, UC-05 and FR-03-01 on S-F02-01, 12 screens), `screen-transition.md`, `usage-flow.md` (step 2b), UI conventions §3.2 and §7, README and AD-UC-05 section 5. | No | Closed |
 | 13 | The UI conventions §4.2 have no copy for the demand and opening balance banners. Add the texts used in elements 9, 10, 11 and 74. | No | Open. |
 
 ---
@@ -305,6 +305,12 @@ Leaving the screen with unsaved values discards them; no confirmation dialog is 
 - [x] Every navigation target is a Screen ID that exists in the Screen List.
 - [x] Every element that displays data names the field it displays.
 - [x] Every linked FR exists in the Function List, and every action of AD-UC-04 and AD-UC-05 is covered by an interaction row. *(AD-UC-04: record → 4; reject and show reason → Error; deduct and append → Success. AD-UC-05: select type → 9; enter details → 10; validate and save → 11 and Success; error and re-entry → Error)*
+
+## Changes in v2.1 (29/11/2026)
+
+- Demand tab aligned with BR-11 and AD-UC-05 v0.2: a scheduled surgery plan is one total per day, blood type and product (element 52 title, element 58 label), the date window and the cut-off (elements 53 and 54). Open question 7 closed.
+- Open question 12 closed: the merge with S-F03-01 is now reflected in the other documents.
+- Mockup to export again: the demand-tab labels changed (loading image).
 
 ## Changes in v2.0 (21/11/2026)
 

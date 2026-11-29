@@ -1,6 +1,6 @@
 # Screen Transition Diagram: NBSP (National Blood Supply Chain Platform)
 
-> DBIZ2 Group C. Draft. Screen IDs follow `screen-list.md` (13 screens; Sign in is `S-F04-01`) and the merged `usage-flow.md` (v2.3: Hospital Staff Flow 2 "Record usage" and Flow 3 "Log surgical schedules" merged into Flow 2 "Record blood usage and planned blood demand"; the verification flow is now Hospital Staff Flow 3).
+> DBIZ2 Group C. Draft. Screen IDs follow `screen-list.md` (12 screens; Sign in is `S-F04-01`) and the merged `usage-flow.md` (v2.3: Hospital Staff Flow 2 "Record usage" and Flow 3 "Log surgical schedules" merged into Flow 2 "Record blood usage and planned blood demand"; the verification flow is now Hospital Staff Flow 3).
 
 NBSP has no home screen in the screen list, so each diagram has a "Main menu" node. It stands for the navigation bar that is available on every screen of that actor, and each arrow from it is a menu item. This is an assumption to confirm with the team.
 
@@ -14,9 +14,8 @@ flowchart LR
   S04_01["S-F04-01<br>Sign in"]
   S01_01["S-F01-01<br>Blood request form"]
   S01_02["S-F01-02<br>Shipment details"]
-  S02_01["S-F02-01<br>Blood usage record"]
+  S02_01["S-F02-01<br>Blood usage and demand record"]
   S02_02["S-F02-02<br>Inventory dashboard"]
-  S03_01["S-F03-01<br>Blood demand log"]
   S03_03["S-F03-03<br>Verification response"]
   entry --> S04_01
   S04_01 -->|"signed in (first screen)"| S01_01
@@ -24,13 +23,10 @@ flowchart LR
   S01_02 -->|"Request blood"| S01_01
   nav -->|"Request blood"| S01_01
   nav -->|"Shipments"| S01_02
-  nav -->|"Record usage"| S02_01
+  nav -->|"Usage & demand"| S02_01
   nav -->|"Inventory"| S02_02
-  nav -->|"Blood demand"| S03_01
   nav -->|"Verification requests"| S03_03
   S02_01 -->|"[usage saved] View inventory"| S02_02
-  S02_01 -->|"[usage saved] Log blood demand"| S03_01
-  S03_01 -->|"[plan saved] Record usage"| S02_01
   notif -->|"[signed in]"| S03_03
   notif -->|"[session expired]"| S04_01
   S04_01 -->|"[came from a verification email] signed in"| S03_03
@@ -38,7 +34,7 @@ flowchart LR
 
 Main task "order blood" (Flow 1): S-F01-01 → S-F01-02. One step from the start screen; confirming that the blood arrived is an action on S-F01-02. S-F01-02 lists the hospital's requests with their status, so a Not approved request and its reason are seen there through the menu "Shipments"; no message is sent to the hospital.
 
-Task "record blood usage and planned blood demand" (Flow 2): the staff member opens S-F02-01 or S-F03-01 from the menu, depending on what there is to record. After saving, a link goes straight to the other screen ("Log blood demand" / "Record usage"), so the "More to record?" loop of Flow 2 needs no trip back through the menu. The two screens stay separate: UC-04 and UC-05 belong to different functions (F02, F03) and save different data.
+Task "record blood usage and planned blood demand" (Flow 2): the staff member opens S-F02-01 from the menu "Usage & demand" and chooses the tab for what there is to record ("Sử dụng máu" for UC-04, "Nhu cầu theo kế hoạch" for UC-05). The decision "What to record?" is the choice of tab and the "More to record?" loop stays on the same screen, so it needs no extra screen. S-F03-01 no longer exists: it was merged into S-F02-01 (S-F02-01 v2.0).
 
 ## 2. NBC Blood Storage and Distribution Department
 
@@ -133,10 +129,10 @@ NBC Operations shares S-F02-02 with the Dept (decided 2026-11-06); the screen is
 | Hospital Staff | Flow 1 | UC-06 to UC-01 | S-F04-01 Sign in → S-F01-01 Blood request form ("signed in") |
 | Hospital Staff | Flow 1 | UC-01 to UC-02 | S-F01-01 → S-F01-02 Shipment details ("[request submitted] View shipment") |
 | Hospital Staff | Flow 1 | UC-02 to UC-03 | Same screen: S-F01-02 Shipment details (confirm blood received) |
-| Hospital Staff | Flow 2 | UC-06 to UC-04 ("usage") | S-F04-01 → S-F01-01, then menu "Record usage" → S-F02-01 Blood usage record |
-| Hospital Staff | Flow 2 | UC-06 to UC-05 ("planned demand") | S-F04-01 → S-F01-01, then menu "Blood demand" → S-F03-01 Blood demand log |
-| Hospital Staff | Flow 2 | UC-04 to UC-05 ("More to record?" yes) | S-F02-01 → S-F03-01 ("[usage saved] Log blood demand") |
-| Hospital Staff | Flow 2 | UC-05 to UC-04 ("More to record?" yes) | S-F03-01 → S-F02-01 ("[plan saved] Record usage") |
+| Hospital Staff | Flow 2 | UC-06 to UC-04 ("usage") | S-F04-01 → S-F01-01, then menu "Usage & demand" → S-F02-01, tab "Sử dụng máu" |
+| Hospital Staff | Flow 2 | UC-06 to UC-05 ("planned demand") | S-F04-01 → S-F01-01, then menu "Usage & demand" → S-F02-01, tab "Nhu cầu theo kế hoạch" |
+| Hospital Staff | Flow 2 | UC-04 to UC-05 ("More to record?" yes) | Same screen S-F02-01: tab "Nhu cầu theo kế hoạch", or the button "Ghi nhận nhu cầu theo kế hoạch" after a usage save |
+| Hospital Staff | Flow 2 | UC-05 to UC-04 ("More to record?" yes) | Same screen S-F02-01: tab "Sử dụng máu" |
 | Hospital Staff | Flow 3 | UC-06 to UC-14 | Entry point "Verification request email from NBC" → S-F03-03 Verification response (after S-F04-01 when signed out) |
 | NBC Dept | Flow 1 | UC-12 to UC-07 | S-F04-01 Sign in → S-F01-03 Request queue ("signed in, to fulfil requests") |
 | NBC Dept | Flow 1 | UC-07 to UC-08 | S-F01-03 → S-F01-04 Order review and dispatch ("opens a request") |

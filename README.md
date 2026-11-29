@@ -174,8 +174,8 @@ This section is an **audit snapshot of `main` on 22 November 2026**, not an appr
 | Architecture | `architecture/architecture.md`, `architecture/adr/ADR-001` to `ADR-010` | Present. ADR-008, ADR-009, ADR-010 and some amendments are still Proposed (Architecture §6, open point 15). |
 | Function List | W0, W1, W2, W4, W5, W6 | All six current filenames exist as mapped in section 2. **W4 effective priorities** govern scope. |
 | Activity diagrams | `activity-index.md` and **10 `AD-UC-xx.md` files** | Present. The Activity Index contains stale feature-number references and historical “open” findings; reconcile against current W0/W1 before treating its rows as authoritative. |
-| External design | `usage-flow.md`, `screen-list.md`, `screen-transition.md`, `ui-conventions.md` | Present; Screen List declares **13 screens**. |
-| Screen Specs | **12 screen folders** with Screen Specs and `img/` | Planned `S-F03-01` folder/spec is **absent**. Existing screens may be drafts and require final review. |
+| External design | `usage-flow.md`, `screen-list.md`, `screen-transition.md`, `ui-conventions.md` | Present; Screen List declares **12 screens** (S-F03-01 merged into S-F02-01). |
+| Screen Specs | **12 screen folders** with Screen Specs and `img/` | `S-F03-01` was merged into `S-F02-01` (tab "Nhu cầu theo kế hoạch"), so it has no folder. Existing screens may be drafts and require final review. |
 | Screen Spec filenames | `s-f02-02/screen-specs-s-f02-02.md`, `s-f03-03/screen-spec-s-f03-03-2.md` | These two names **differ from** the canonical `screen-spec-s-fxx-nn.md` pattern; resolve references before renaming. |
 | Development | No app source code / automated test suite at repository root | This is a **design handover**, not a working deployable application. |
 
@@ -193,7 +193,6 @@ This section is an **audit snapshot of `main` on 22 November 2026**, not an appr
 | `S-F02-01` | [Blood usage record](external-design/screens/s-f02-01/screen-spec-s-f02-01.md) | Hospital Staff |
 | `S-F02-02` | [Inventory dashboard](external-design/screens/s-f02-02/screen-specs-s-f02-02.md) | Nonstandard filename; three roles |
 | `S-F02-03` | [Near-expiry units](external-design/screens/s-f02-03/screen-spec-s-f02-03.md) | NBC Dept |
-| `S-F03-01` | **Not yet present** | Planned in Screen List; do not create an assumed spec |
 | `S-F03-02` | [Demand data review](external-design/screens/s-f03-02/screen-spec-s-f03-02.md) | NBC Forecasting Analyst |
 | `S-F03-03` | [Verification response](external-design/screens/s-f03-03/screen-spec-s-f03-03-2.md) | Nonstandard filename |
 | `S-F03-04` | [Forecast review and approval](external-design/screens/s-f03-04/screen-spec-s-f03-04.md) | NBC Forecasting Analyst |
