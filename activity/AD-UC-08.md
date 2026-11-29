@@ -1,0 +1,124 @@
+# Activity Diagram: AD-UC-08 Approve & Dispatch Blood Order
+
+| Field | Value |
+|---|---|
+| AD ID | AD-UC-08 |
+| Use case | UC-08 Approve & Dispatch Blood Order |
+| Feature | F-01 Blood Ordering & Fulfillment (W0 Table 2) |
+| Primary actor | NBC Blood Storage and Distribution Department |
+| Lanes | NBC Blood Storage and Distribution Department · NBSP · Blood Management Software (external system, Context Diagram) |
+| Inputs (L3-L5) | Context Diagram (Fig. 2, API sync with the Blood Management Software) · Use Case Diagram (Fig. 3) · Sequence: SD-UC-08 (v3, to be updated) · Architecture/ADR: not used · Assumption "BMS API" · W1 row FR-01-03 |
+| Trigger | The Dept staff opens a pending blood request from the request queue (UC-07) and asks to view the available blood. |
+| Preconditions | The Dept staff is signed in (UC-12). The request has status Pending. |
+| Success end state | The request is `Dispatched` and the shipment details (units, expiry dates, ETA) exist for the hospital. |
+| Failure end state | The Blood Management Software reports fewer available units than requested: the request is `Not approved` with reason "No eligible stock". |
+| FRs covered | FR-01-03, FR-01-08, FR-01-09 |
+| Business rules applied | BR-02, BR-04, BR-09. No partial dispatch (D-05); Not approved with a reason (D-04) |
+| Version / status | v0.7 · Draft (29/11/2026: short flow; the stock is checked through the Blood Management Software before one single approval) |
+| Author | (team member) |
+
+## 1. Diagram
+
+Notation follows the DBIZ2 activity profile. Rendered with `swimlane-beta`, which needs Mermaid
+11.16 or later.
+
+```mermaid
+swimlane-beta TB
+  subgraph DEP["NBC Blood Storage and Distribution Department"]
+    start@{ shape: sm-circ }
+    a1("Open a pending blood request and ask to view available blood")
+    a2("Approve & dispatch: select the units and enter the ETA")
+    a3("Not approve: confirm with reason No eligible stock")
+  end
+  subgraph SYS["NBSP"]
+    s1("Ask the Blood Management Software for the available units (FR-01-03)")
+    d1{"Enough blood for the requested quantity?"}
+    s2("Save the shipment details and set the request to Dispatched (FR-01-03)")
+    o1["Blood request [Dispatched]"]
+    s3("Set the request to Not approved and store the reason (FR-01-08, FR-01-09)")
+    o2["Blood request [Not approved]"]
+    stop1@{ shape: fr-circ }
+    stop2@{ shape: fr-circ }
+  end
+  subgraph BMS["Blood Management Software"]
+    b1("Return the available units (FR-01-03)")
+  end
+  start --> a1 --> s1 --> b1 --> d1
+  d1 -->|"[enough]"| a2 --> s2 --> o1 --> stop1
+  d1 -->|"[not enough]"| a3 --> s3 --> o2 --> stop2
+```
+
+Reading notes:
+
+- The stock is checked first: NBSP asks the Blood Management Software directly (s1, b1). The Dept
+  staff decides only after the result is known.
+- **One approval only.** Approve, unit selection, ETA and dispatch are one action (a2), as in
+  FR-01-03. There is no separate "Approved" state: the request goes from `Pending` to `Dispatched`.
+- If the blood is not enough, the Dept staff confirms Not approved with reason "No eligible stock"
+  (a3, D-04). The hospital sees the reason on S-F01-02.
+- No partial dispatch (D-05): the selected units must equal the requested quantity.
+- This is the short flow. The error cases of FR-01-03 (stock service unavailable, unit taken
+  before saving, shipment not saved) are not drawn; see open question 1.
+
+## 2. Node trace
+
+Every action in the NBSP and Blood Management Software lanes cites a requirement. Every decision
+cites the rule or requirement that decides it.
+
+| Node | Kind | Text | Traces to |
+|---|---|---|---|
+| s1 | Action | Ask the Blood Management Software for the available units | FR-01-03 (L3 FR-01-03-INT) |
+| b1 | Action (external lane) | Return the available units | FR-01-03 |
+| d1 | Decision | Enough blood for the requested quantity? | FR-01-08, D-05 |
+| s2 | Action | Save the shipment details and set the request to Dispatched | FR-01-03 (L3 FR-01-03-BE) |
+| o1 | Object node | Blood request [Dispatched] | FR-01-03 (state value) |
+| s3 | Action | Set the request to Not approved and store the reason | FR-01-08, FR-01-09, D-04 |
+| o2 | Object node | Blood request [Not approved] | FR-01-09 (state value) |
+
+## 3. Branches and acceptance tests
+
+One row per outgoing branch of every decision. Values are examples.
+
+| Branch | Given | When | Then |
+|---|---|---|---|
+| d1 [enough] | Request O- x 4, Pending; the Blood Management Software has 10 available O- units | the Dept staff selects 4 units, enters ETA 08/12/2026 15:00 and approves & dispatches | shipment details (4 units, expiry dates, ETA) exist and the request is Dispatched |
+| d1 [not enough] | Request O- x 4, Pending; the Blood Management Software has 3 available O- units | the Dept staff confirms Not approved | the request is Not approved with reason "No eligible stock", shown to the hospital on S-F01-02 |
+
+## 4. Object states used
+
+| Object | States that appear in this diagram | Full state list (all diagrams) |
+|---|---|---|
+| Blood request | Pending (precondition), Dispatched, Not approved | Pending, Dispatched, Received, Not approved (decision log D-23) |
+
+There is no `Approved` state: approval and dispatch are one action. These state names become the
+allowed values of the blood request status in the data model. Keep the spelling identical
+everywhere.
+
+## 5. Screens touched
+
+| Dept action | Screen ID |
+|---|---|
+| Open a pending blood request and ask to view available blood | S-F01-03 → S-F01-04 |
+| Approve & dispatch: select the units and enter the ETA | S-F01-04 (confirmation dialog "Confirm approve & dispatch", then the success state) |
+| Not approve: confirm with reason No eligible stock | S-F01-04 (modal "Not approve request", reason preselected), then the success state "Not approved" |
+
+## 6. Open questions
+
+| # | Question | Blocking? | Default applied |
+|---|---|---|---|
+| 1 | [NEEDS CLARIFICATION: W1 FR-01-03 has IF clauses for the stock service unavailable, a unit taken before saving, and the shipment not saved (with cancellation of the reservation, D-09). Is the short flow accepted, with these cases left to SD-UC-08?] To: team | Yes | Not drawn |
+| 2 | [NEEDS CLARIFICATION: D-04 also allows Not approved for other reasons (Request data incorrect, Cancelled by hospital, Other). Can the Dept not approve a request when the blood is enough?] To: team | No | Not drawn; Not approved only after a shortage |
+| 3 | [NEEDS CLARIFICATION: ETA rules (not in the past?)] To: client | No | ETA must be in the future |
+
+## 7. Verification log
+
+| Check | Result | By | Date |
+|---|---|---|---|
+| Renders on GitHub (`swimlane-beta`) | Rendered with Mermaid CLI 11.16 without errors; to be confirmed on GitHub by the author | | 29/11/2026 |
+| Every decision has guards on all outgoing flows | Pass (d1: [enough], [not enough]) | | 29/11/2026 |
+| Every fork has a matching join | n/a (no forks) | | |
+| Every system action cites an FR | Pass | | 29/11/2026 |
+| Every FR of UC-08 appears in the diagram | Pass (3 of 3: FR-01-03, FR-01-08, FR-01-09); the IF clauses of FR-01-03 are not drawn (open question 1) | | 29/11/2026 |
+| Lane names match the Context Diagram | Pass (Dept, NBSP, Blood Management Software) | | 29/11/2026 |
+| Related sequence diagram uses the same names and FR IDs | To be redone: SD-UC-08 v3 has no stock check through the Blood Management Software before the approval | | |
+| AI critic prompt run, findings resolved or logged | Findings logged as open questions 1 to 3 | | 29/11/2026 |
