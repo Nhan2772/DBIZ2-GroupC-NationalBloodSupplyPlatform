@@ -111,43 +111,36 @@ Each function allocated to an element of the system.
 
 ```mermaid
 flowchart TB
-  subgraph P["1 Presentation layer"]
-    WEB["NBSP web app (ADR-001)<br>Hospital workspace and NBC workspace"]
-  end
-  subgraph B["2 Business layer: one deployable (ADR-007)"]
-    ACC["Access and Audit module<br>(ADR-002, ADR-010)"]
-    ORD["Order service"]
-    CLN["Clinical data service"]
-    FC["Forecast service"]
-    INV["Inventory service<br>NBC snapshot and hospital inventory<br>(ADR-010)"]
-    SCH["Scheduler (ADR-004)"]
-    BMSA["BMS adapter<br>(ADR-003, ADR-009)"]
-    NOT["Notification adapter<br>(ADR-006)"]
-  end
-  subgraph D["3 Data access layer"]
-    DB[("NBSP database<br>(ADR-007, ADR-010)")]
-  end
-  BMS["Blood Management Software<br>(external, NBC)"]
-  MAIL["Email service<br>(external, ADR-006)"]
-  MODEL["Forecast model runtime<br>(package from NBSP Data/ML Team,<br>ADR-005)"]
-
-  WEB -->|"every request"| ACC
-  ACC --> ORD & CLN & FC & INV
-  ORD -->|"add received units"| INV
-  CLN -->|"deduct used units"| INV
-  FC -->|"read demand data"| CLN
-  FC -.->|"write audit record"| ACC
-  SCH -->|"sync"| BMSA
-  SCH -->|"threshold check"| INV
-  SCH -->|"draft forecast,<br>Overdue, cut-off"| FC
-  ORD -->|"reserve, release"| BMSA
-  FC --> NOT
-  INV --> NOT
-  B --> D
-  BMSA ==> BMS
-  NOT ==> MAIL
-  FC ==>|"run batch job"| MODEL
+ subgraph P["1 Presentation layer"]
+   WEB["NBSP web app (ADR-001)<br>Hospital workspace and NBC workspace"]
+ end
+ subgraph B["2 Business layer (one deployable, ADR-007)"]
+   direction LR
+   ORD["Order service"]
+   CLN["Clinical data service"]
+   FC["Forecast service"]
+   INV["Inventory service"]
+   SCH["Scheduler (ADR-004)"]
+   BMSA["BMS adapter (ADR-003)"]
+   NOT["Notification adapter (ADR-006)"]
+ end
+ subgraph D["3 Data access layer"]
+   DB[("NBSP database")]
+ end
+ BMS["Blood Management Software<br>(external, NBC)"]
+ MAIL["Email service<br>(external)"]
+ MODEL["Forecast model package<br>(from NBSP Data/ML Team, ADR-005)"]
+ P --> B
+ B --> D
+ BMSA -.-> BMS
+ NOT -.-> MAIL
+ MODEL -.-> FC
+ SCH --> BMSA
+ SCH --> FC
+ SCH --> INV
+ ORD --> BMSA
 ```
+
 
 Solid arrows are calls inside NBSP, the dotted arrow is the audit write, and thick arrows go to
 external systems. Every request from the web app passes the Access and Audit module before it
