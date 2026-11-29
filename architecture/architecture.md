@@ -25,9 +25,6 @@ Derived from the value flows of the CVCA and the data flows of the Context Diagr
 | StR-05 | NBC staff need a network-wide view of inventory and alerts when stock is low or near expiry. | NBC board and staff | Context: dashboards, alerts, network-wide inventory |
 | StR-06 | NBC needs the platform to work with its existing Blood Management Software, without entering stock twice. | NBC | CVCA: API sync with Blood Center Management; Context: real-time inventory sync |
 | StR-07 | Only authorised staff of a hospital or NBC may see or change data, and only within their role. | NBC, Hospitals, MoH | Health data handled by a public service under MoH/NIHBT direction |
-| StR-08 | MoH and NIHBT need performance and utilisation reports from the platform. | MoH, NIHBT | CVCA: performance results NBC → NIHBT; Context: performance and utilisation reports |
-
-StR-08 has no use case in the current Use Case Diagram (see section 6).
 
 ## 2. System requirements
 
