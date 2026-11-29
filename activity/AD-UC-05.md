@@ -14,7 +14,7 @@
 | Failure end state(s) | None in the current flow: invalid data loops back to re-entry until the data is valid (see Open question 2) |
 | FRs covered | `FR-03-01` |
 | Business rules applied | `BR-11` (daily total per hospital, date, blood type and blood product, not per surgery; date window; entry before the cut-off) |
-| Version / status | v0.2 · Draft (29/11/2026: lecturer feedback on UC-05, see section 8) |
+| Version / status | v0.2 · Draft |
 | Author | Owner of F-03 in W0 |
 
 ## 1. Diagram
