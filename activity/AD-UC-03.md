@@ -90,7 +90,7 @@ Values in these rows are examples.
 | Every decision has guards on all outgoing flows, no overlap, no gap | Pass | | |
 | No action has two incoming flows (merge used instead) | Pass | | |
 | Every fork has a matching join | n/a (no forks) | | |
-| Every system action cites an FR | Pass (s3 cites the proposed clause of FR-01-05) | | |
+| Every system action cites an FR | Pass | | |
 | Every FR of this use case appears in the diagram | 1 of 1 | | |
 | Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | | | |
 | Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | | | |
