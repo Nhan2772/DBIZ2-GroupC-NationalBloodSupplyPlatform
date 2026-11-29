@@ -18,55 +18,66 @@
  
 ## 1. Diagram
  
+flowchart TB
+    subgraph DEP["NBC Blood Storage and Distribution Department"]
+        start((Start))
+        a1["Open a pending blood request and request a stock check"]
+        a2["Review available units, select units and enter the ETA"]
+        a3["See dispatch confirmed"]
+    end
 
-swimlane-beta TB
-  subgraph DEP["NBC Blood Storage and Distribution Department"]
-    start@{ shape: sm-circ }
-    a1("Open a pending blood request and request a stock check")
-    a2("Review available units, select units and enter the ETA")
-    a3("See dispatch confirmed")
-  end
+    subgraph SYS["NBSP"]
+        s1["Show the request details"]
+        s2["Send a stock availability check to BMS"]
+        d1{"Enough available units for the requested quantity?"}
+        s3["Display available units and allow approve and dispatch"]
+        s4["Set request to Not approved and store reason: No eligible stock (FR-01-09)"]
+        o2["Blood request [Not approved]"]
+        s5["Revalidate request status and unit availability (FR-01-03)"]
+        d2{"Request still Pending and units still available?"}
+        s6["Reject submission and show the reason"]
+        s7["Ask BMS to reserve the selected units (FR-01-03)"]
+        d3{"Reservation succeeded?"}
+        s8["Block approve and dispatch and show stock service error"]
+        s9["Save shipment details (units, expiry dates, ETA) and set the request to Dispatched (FR-01-03)"]
+        d4{"Shipment saved?"}
+        o1["Blood request [Dispatched]"]
+        s10["Ask BMS to release the reservation"]
+        s11["Keep request Pending and report shipment save failure"]
+        stop1((End))
+        stop2((End))
+    end
 
-  subgraph SYS["NBSP"]
-    s1("Show the request details")
-    s2("Send a stock availability check to BMS")
-    d1{"Enough available units for the requested quantity?"}
-    s3("Display available units and allow approve and dispatch")
-    s4("Set request to Not approved and store reason: No eligible stock (FR-01-09)")
-    o2["Blood request [Not approved]"]
-    s5("Revalidate request status and unit availability (FR-01-03)")
-    d2{"Request still Pending and units still available?"}
-    s6("Reject submission and show the reason")
-    s7("Ask BMS to reserve the selected units (FR-01-03)")
-    d3{"Reservation succeeded?"}
-    s8("Block approve and dispatch and show stock service error")
-    s9("Save shipment details (units, expiry dates, ETA) and set request to Dispatched (FR-01-03)")
-    d4{"Shipment saved?"}
-    o1["Blood request [Dispatched]"]
-    s10("Ask BMS to release the reservation")
-    s11("Keep request Pending and report shipment save failure")
-    stop1@{ shape: fr-circ }
-    stop2@{ shape: fr-circ }
-  end
+    subgraph BMS["Blood Management Software"]
+        b1["Check stock availability and return available units"]
+        b2["Reserve the selected units or return an error"]
+        b3["Release the reserved units"]
+    end
 
-  subgraph BMS["Blood Management Software"]
-    b1("Check stock availability and return available units")
-    b2("Reserve the selected units or return an error")
-    b3("Release the reserved units")
-  end
+    start --> a1 --> s1 --> s2 --> b1 --> d1
 
-  start --> a1 --> s1 --> s2 --> b1 --> d1
-  d1 -->|"[not enough units]"| s4 --> o2 --> stop1
-  d1 -->|"[enough units]"| s3 --> a2 --> s5 --> d2
-  d2 -->|"[request not Pending]"| s6 --> stop2
-  d2 -->|"[units unavailable]"| s6
-  d2 -->|"[valid]"| s7 --> b2 --> d3
-  d3 -->|"[units refused]"| s6
-  d3 -->|"[service unavailable or error]"| s8 --> stop2
-  d3 -->|"[reserved]"| s9 --> d4
-  d4 -->|"[saved]"| o1 --> a3 --> stop1
-  d4 -->|"[save failed]"| s10 --> b3 --> s11 --> stop2
+    d1 -->|Not enough units| s4
+    s4 --> o2 --> stop1
 
+    d1 -->|Enough units| s3
+    s3 --> a2 --> s5 --> d2
+
+    d2 -->|Request not Pending| s6
+    s6 --> stop2
+
+    d2 -->|Units unavailable| s6
+    d2 -->|Valid| s7
+
+    s7 --> b2 --> d3
+
+    d3 -->|Units refused| s6
+    d3 -->|Service unavailable or error| s8
+    s8 --> stop2
+
+    d3 -->|Reserved| s9 --> d4
+
+    d4 -->|Saved| o1 --> a3 --> stop1
+    d4 -->|Save failed| s10 --> b3 --> s11 --> stop2
  
 Reading notes:
  
