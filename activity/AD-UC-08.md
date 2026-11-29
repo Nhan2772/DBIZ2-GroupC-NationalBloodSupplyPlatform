@@ -19,9 +19,6 @@
 
 ## 1. Diagram
 
-Notation follows the DBIZ2 activity profile. Rendered with `swimlane-beta`, which needs Mermaid
-11.16 or later.
-
 ```mermaid
 swimlane-beta TB
   subgraph HOS["Hospital Staff"]
