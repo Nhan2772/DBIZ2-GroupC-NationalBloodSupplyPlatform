@@ -76,3 +76,4 @@ Carry each question back into its owning feature specification.
 | 6 | What stock threshold applies to each blood type for the below-threshold alert? | No | F-02 | Load NBC's current reorder levels at deployment (thresholds are not edited in NBSP, decided 06/11/2026). |
 | 7 | Who supplies each hospital's opening balance, and in what format? | No | F-02 | The project team imports it with the onboarding script; FR-02-07 covers later entries. |
 | 8 | May the Dept override the FEFO unit proposal when dispatching? | No | F-01 | NBSP proposes units in FEFO order and lets the Dept change the selection; the chosen units are recorded. |
+| 9 | How far ahead do hospitals fix their elective surgery lists, and how many days does NBC need to act on a forecast? (sets the cut-off of question 3 and the date window of BR-11) | No | F-03 | Configurable cut-off; plans accepted for the open and the next forecast period (BR-11). |

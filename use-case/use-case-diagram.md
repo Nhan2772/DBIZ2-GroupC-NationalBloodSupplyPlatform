@@ -95,7 +95,7 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 | UC-02 View Shipment Details | [SD-UC-02](SD-UC-02.md) | Done |
 | UC-03 Confirm Blood Received | [SD-UC-03](SD-UC-03.md) | Done |
 | UC-04 Record Blood Usage | [SD-UC-04](SD-UC-04.md) | Done (v2 18/11: lifelines aligned) |
-| UC-05 Log Surgical Schedules with Blood Demand | [SD-UC-05](SD-UC-05.md) | Done (v2 18/11: lifelines aligned) |
+| UC-05 Log Surgical Schedules with Blood Demand | [SD-UC-05](SD-UC-05.md) | Done (v3 29/11: daily total and date window, BR-11) |
 | UC-06 Sign in with Hospital account | [SD-UC-06](SD-UC-06.md) | Done |
 | UC-07 View Request Queue | [SD-UC-07](SD-UC-07.md) | Done (v2 18/11: actor renamed, backend lifeline added) |
 | UC-08 Approve & Dispatch Blood Order | [SD-UC-08](SD-UC-08.md) | Done (decline branch kept: Not approved, FR-01-09; actor renamed) |

@@ -27,7 +27,7 @@ covers two use cases.
 | UC-02 | View Shipment Details | F-01 | Must | not needed |  | Read-only display; no decision, one lane |
 | UC-03 | Confirm Blood Received | F-01 | Must | AD-UC-03.md | v0.1 Draft |  |
 | UC-04 | Record Blood Usage | F-02 | Must | AD-UC-04.md | v0.2 Draft |  |
-| UC-05 | Log Surgical Schedules with Blood Demand | F-03 | Must | AD-UC-05.md | v0.1 Draft |  |
+| UC-05 | Log Surgical Schedules with Blood Demand | F-03 | Must | AD-UC-05.md | v0.2 Draft |  |
 | UC-06 | Sign in with Hospital account | F-04 | Must | not needed |  | Same sign-in for every flow, no business decision |
 | UC-07 | View Request Queue | F-01 | Must | not needed |  | Single display step |
 | UC-08 | Approve & Dispatch Blood Order | F-01 | Must | AD-UC-08.md | v0.6 Draft |  |
