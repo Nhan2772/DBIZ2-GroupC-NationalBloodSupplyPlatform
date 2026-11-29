@@ -21,7 +21,6 @@
 ```mermaid
 flowchart TB
   start(("Start"))
-
   a1("Open a pending blood request and ask to view available blood")
   s1("Ask the Blood Management Software for the available units (FR-01-03)")
   b1("Return the available units")
@@ -38,6 +37,7 @@ flowchart TB
   start --> a1 --> s1 --> b1 --> d1
   d1 -->|"[enough]"| a2 --> s2 --> o1 --> e1
   d1 -->|"[not enough]"| a3 --> s3 --> o2 --> e2
+```
  
 Reading notes:
  
