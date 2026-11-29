@@ -168,7 +168,7 @@ This section is an **audit snapshot of `main` on 22 November 2026**, not an appr
 
 | Area | Files found | State / attention required |
 |---|---|---|
-| Project | `project/project-brief.md` | Present. It refers to `project/decision-log.md`, which is **not present** in the current tree; do not invent its content. |
+| Project | `project/project-brief.md` | Present. There is no separate decision log: decisions live in the W0 business rules, W1 acceptance criteria, the ADRs and the resolved open questions of each document. |
 | Context | `context/cvca.md`, `context/context-diagram.md` | Present. |
 | Use cases | `use-case/use-case-diagram.md`, `SD-UC-01.md` through `SD-UC-17.md` | Present; diagram content still needs normal review and trace checks. |
 | Architecture | `architecture/architecture.md` | Present. It refers to an `architecture/adr/` directory that does **not** exist on `main`; decisions appear in Architecture §5. |

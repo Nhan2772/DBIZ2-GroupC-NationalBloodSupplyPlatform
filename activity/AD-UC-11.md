@@ -5,16 +5,16 @@
 | AD ID | `AD-UC-11` |
 | Use case | `UC-11 Receive Below-Threshold Alert` |
 | Feature | `F-02 Inventory Monitoring & Usage` |
-| Primary actor | NBC Blood Storage and Distribution Department and NBC Operations (receive the alert, D-16). The flow is called at the end of AD-UC-17, after each synchronisation |
+| Primary actor | NBC Blood Storage and Distribution Department and NBC Operations (receive the alert, FR-02-04). The flow is called at the end of AD-UC-17, after each synchronisation |
 | Lanes | NBSP · NBC Blood Storage and Distribution Department · NBC Operations |
 | Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3, UC-11 follows UC-17) · Sequence: `SD-UC-11` · W1 row FR-02-04 (EARS v2, approved 2026-11-01) · Decisions of 2026-11-06 |
 | Trigger | A synchronisation has just updated the NBC inventory snapshot (end of AD-UC-17) |
 | Preconditions | The snapshot is updated. A threshold exists for each blood type: the values are loaded when the system is deployed and are not changed in release 1 (decided 2026-11-06) |
-| Success end state | For every blood type that has just fallen below its threshold, an Open alert exists and the Dept and NBC Operations are notified (in-app badge and email, D-20); alerts whose stock is back at or above the threshold are Resolved |
+| Success end state | For every blood type that has just fallen below its threshold, an Open alert exists and the Dept and NBC Operations are notified (in-app badge and email, FR-02-04); alerts whose stock is back at or above the threshold are Resolved |
 | Failure end state(s) | No blood type is below its threshold: no alert is created |
 | FRs covered | `FR-02-04` |
 | Business rules applied | None with a BR ID. Assumptions: thresholds are fixed values loaded at deployment (no screen and no use case to configure them); alerts are informational only, allocation is manual via UC-07 and UC-08 |
-| Version / status | v1.0 · Draft (18/11/2026: NBC Operations is a recipient again, one alert per episode; decision log D-16, D-17) |
+| Version / status | v1.0 · Draft (18/11/2026: NBC Operations is a recipient again, one alert per episode; FR-02-04) |
 | Author | Lê Thanh Nga (UC-11 owner in W0) |
 
 ## 1\. Diagram
@@ -50,8 +50,8 @@ swimlane-beta TB
 Reading notes:
 
 - The activity has no actor trigger. It is called by AD-UC-17 (step "Check thresholds and create alerts") after a valid synchronisation.
-- The Dept and NBC Operations both receive the alert (D-16): Operations plans donor mobilisation when stock is low. The fork ends in two activity finals, one per recipient.
-- One alert per episode (D-17): no new alert while one is Open for the blood type; the alert is Resolved at the first sync where stock is back at or above the threshold.
+- The Dept and NBC Operations both receive the alert (FR-02-04): Operations plans donor mobilisation when stock is low. The fork ends in two activity finals, one per recipient.
+- One alert per episode (FR-02-04): no new alert while one is Open for the blood type; the alert is Resolved at the first sync where stock is back at or above the threshold.
 - Thresholds are not changed by anyone in release 1; they are values loaded at deployment (decision 2026-11-06).
 - Alerts are informational only; allocation is done manually in UC-07 and UC-08.
 
@@ -78,7 +78,7 @@ Reading notes:
 
 | Object | States in this diagram | Full state list (all diagrams) |
 | :---- | :---- | :---- |
-| Alert | Open | Open, Resolved (decision log D-23) |
+| Alert | Open | Open, Resolved (activity-index) |
 
 ## 5\. Screens touched
 
@@ -90,9 +90,9 @@ Reading notes:
 
 | \# | Question | Blocking? | Default applied |
 | :---- | :---- | :---- | :---- |
-| 1 | \[NEEDS CLARIFICATION: is a new alert created at every sync while a blood type stays below threshold?\] To: client | No | RESOLVED 18/11 (D-17): one alert per episode |
-| 2 | SUPERSEDED 18/11 (D-16): the Dept and NBC Operations both receive the alert | No | Both, as drawn |
-| 3 | RESOLVED 18/11 (D-23): states Open, Resolved | No | Open, Resolved |
+| 1 | \[NEEDS CLARIFICATION: is a new alert created at every sync while a blood type stays below threshold?\] To: client | No | RESOLVED 18/11 (FR-02-04): one alert per episode |
+| 2 | SUPERSEDED 18/11 (FR-02-04): the Dept and NBC Operations both receive the alert | No | Both, as drawn |
+| 3 | RESOLVED 18/11 (activity-index): states Open, Resolved | No | Open, Resolved |
 | 4 | RESOLVED 2026-11-01: UC-17 approved; the synchronisation steps live in AD-UC-17 | No | AD-UC-17 |
 | 5 | RESOLVED 2026-11-01: EARS of FR-02-04 approved (per blood type, after a synchronisation) | No | FR-02-04 EARS v2 |
 | 6 | SUPERSEDED 2026-11-06: "NBC Staff" is split into the NBC Blood Storage and Distribution Department and the Operations (Forecast) side | No | NBC Blood Storage and Distribution Department, NBC Operations |

@@ -23,12 +23,12 @@ AB-) have no early warning. With no demand forecast, blood is over-ordered and e
 Hospitals request and receive blood in the system instead of by phone, and confirm and record
 what they receive and use. The Center sees hospital stock and near-expiry units and is warned
 when its own stock of a blood group falls below threshold; warnings on hospital stock follow once
-hospital inventory data is reliable (decision log D-18). Hospitals' demand data feeds a validated blood forecast that the
+hospital inventory data is reliable (W0 Table 3). Hospitals' demand data feeds a validated blood forecast that the
 Center uses to plan its supply, so less blood expires unused. Measures agreed with the client are
 in [the CVCA](../context/cvca.md) (stakeholder requirements) and, in money terms, in
 [W6 cash flow](../function-list/w6-cashflow.md).
 
-Business decisions are recorded in [the decision log](decision-log.md).
+Business decisions are recorded where they apply: business rules in W0, acceptance criteria in W1, technical decisions in the ADRs, and resolved questions in each document's open questions.
 
 ## Team and roles
 

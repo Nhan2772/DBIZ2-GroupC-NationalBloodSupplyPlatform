@@ -5,7 +5,7 @@
 | Use case | UC-08 Review and process blood request |
 | Version | v3 (21/11/2026: separate branch for a Blood Management Software that does not answer or errors; refusal and save failure kept) |
 | FRs | FR-01-03, FR-01-08, FR-01-09 |
-| Decisions | D-04, D-07, D-09, D-24 |
+| Rules | BR-02, BR-04, BR-09; ADR-003 |
 | Screen | S-F01-04 |
  
 ```mermaid
@@ -58,7 +58,7 @@ sequenceDiagram
       BE-->>W: Reject dispatch and report stock shortage
       W-->>D: Display shortage reason
     else Request valid and stock sufficient
-      BE->>BMS: Reserve selected units (one attempt, timeout 10 s, D-09)
+      BE->>BMS: Reserve selected units (one attempt, timeout 10 s, ADR-003)
       alt BMS does not answer in time or returns an error (FR-01-03)
         Note over BE,BMS: No reply within the time limit counts as an error
         BE-->>W: Block dispatch, stock service unavailable, nothing reserved

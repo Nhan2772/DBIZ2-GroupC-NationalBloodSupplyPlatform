@@ -75,7 +75,7 @@ Reading notes:
 
 - Solid line = the actor takes part in the use case. Dashed line = relationship between use cases.
 - **UC-17** is started by time (a scheduler), not by a person. The Blood Management Software (BMS) answers the request. NBSP only reads inventory (FR-02-05). **UC-08** is the only use case that writes to BMS (reserve selected units, FR-01-03). This matches the Context Diagram v4.
-- **UC-11** has no actor trigger: it is called at the end of UC-17 after each valid synchronisation. The recipients are the Dept and NBC Operations (decision log D-16).
+- **UC-11** has no actor trigger: it is called at the end of UC-17 after each valid synchronisation. The recipients are the Dept and NBC Operations (FR-02-04).
 - **UC-14** extends UC-13: it only happens when the Analyst requests verification of a flagged record.
 - **UC-15** is preceded by an automatic background step (FR-03-05, generate draft forecast), which is not a use case and has no actor. The Analyst only reviews and approves the result.
 - Sign in: UC-06 (Hospital Staff) and UC-12 (NBC actors) are needed before every other use case. «include» lines are not drawn to keep the diagram readable, as on the Context Diagram.
@@ -94,11 +94,11 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 | UC-01 Request Blood Provision | [SD-UC-01](SD-UC-01.md) | Done |
 | UC-02 View Shipment Details | [SD-UC-02](SD-UC-02.md) | Done |
 | UC-03 Confirm Blood Received | [SD-UC-03](SD-UC-03.md) | Done |
-| UC-04 Record Blood Usage | [SD-UC-04](SD-UC-04.md) | Done (v2 18/11: lifelines aligned, D-24) |
-| UC-05 Log Surgical Schedules with Blood Demand | [SD-UC-05](SD-UC-05.md) | Done (v2 18/11: lifelines aligned, D-24) |
+| UC-04 Record Blood Usage | [SD-UC-04](SD-UC-04.md) | Done (v2 18/11: lifelines aligned) |
+| UC-05 Log Surgical Schedules with Blood Demand | [SD-UC-05](SD-UC-05.md) | Done (v2 18/11: lifelines aligned) |
 | UC-06 Sign in with Hospital account | [SD-UC-06](SD-UC-06.md) | Done |
 | UC-07 View Request Queue | [SD-UC-07](SD-UC-07.md) | Done (v2 18/11: actor renamed, backend lifeline added) |
-| UC-08 Approve & Dispatch Blood Order | [SD-UC-08](SD-UC-08.md) | Done (decline branch kept: Not approved, D-04; actor renamed) |
+| UC-08 Approve & Dispatch Blood Order | [SD-UC-08](SD-UC-08.md) | Done (decline branch kept: Not approved, FR-01-09; actor renamed) |
 | UC-09 View Inventory Dashboard | [SD-UC-09](SD-UC-09.md) | Done (header fixed; actor renamed) |
 | UC-10 View Near-Expiry Blood Units | [SD-UC-10](SD-UC-10.md) | Done (header and FR fixed; actor renamed) |
 | UC-11 Receive Below-Threshold Alert | [SD-UC-11](SD-UC-11.md) | Recovered, review (recipients and episode rule aligned with AD-UC-11 v1.0) |

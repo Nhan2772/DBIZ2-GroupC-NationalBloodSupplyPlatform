@@ -7,13 +7,13 @@
 | Feature | `F-03 Clinical Demand & Forecasting` (W0 Table 2) |
 | Primary actor | Hospital Staff |
 | Lanes | Hospital Staff · NBSP · NBC Forecasting Analyst |
-| Inputs | Use Case Diagram · Sequence: `SD-UC-14` · W1 rows FR-03-04, FR-04-04 · Decision log D-20, D-22, D-23 |
-| Trigger | (a) Hospital Staff opens a verification request from the link in the verification email, or from the menu (D-20). (b) Time: the configured response deadline passes. |
+| Inputs | Use Case Diagram · Sequence: `SD-UC-14` · W1 rows FR-03-04, FR-04-04 · ADR-006 |
+| Trigger | (a) Hospital Staff opens a verification request from the link in the verification email, or from the menu (ADR-006). (b) Time: the configured response deadline passes. |
 | Preconditions | Hospital Staff is signed in (UC-06). The Analyst has requested verification (UC-13, FR-03-03). The request belongs to that hospital (FR-04-03). The request is Open. |
 | Success end state | The response and change history are saved, the request is Responded and the Analyst is notified. |
 | Failure end state(s) | (a) A correction or supplement has no value or note: nothing is saved, the request stays Open. (b) The deadline passes without a response: the request is Overdue and the Analyst is notified. |
 | FRs covered | `FR-03-04` · `FR-04-04` |
-| Business rules applied | none with a BR ID (deadline is configuration, D-19) |
+| Business rules applied | none with a BR ID (deadline is configuration, W0 Table 3) |
 | Version / status | v1.0 · Draft (18/11/2026: redrawn from W1 FR-03-04 and SD-UC-14; replaces v0.2 drawn from a cut-off screenshot) |
 
 ## 1. Diagram
@@ -37,7 +37,7 @@ swimlane-beta TB
     s1("Show what is missing; request stays Open (FR-03-04)")
     s2("Save the response and change history; set the request Responded (FR-03-04, FR-04-04)")
     o1["Verification request [Responded]"]
-    s3("Notify the Analyst (FR-03-04, D-20)")
+    s3("Notify the Analyst (FR-03-04, ADR-006)")
     t1@{ shape: hourglass }
     s4("Set the request Overdue and notify the Analyst (FR-03-04)")
     o2["Verification request [Overdue]"]
@@ -73,7 +73,7 @@ Reading notes:
 | d2 | Decision | Response complete? | FR-03-04 |
 | s1 | Action | Show what is missing; request stays Open | FR-03-04 |
 | s2 | Action | Save the response and change history; set Responded | FR-03-04, FR-04-04 |
-| s3 | Action | Notify the Analyst | FR-03-04, D-20 |
+| s3 | Action | Notify the Analyst | FR-03-04, ADR-006 |
 | t1 | Time event | Deadline passed | FR-03-04 (IF clause) |
 | s4 | Action | Set the request Overdue and notify the Analyst | FR-03-04 |
 
@@ -91,7 +91,7 @@ Reading notes:
 
 | Object | States in this diagram | Full state list |
 |---|---|---|
-| Verification request | Open, Responded, Overdue | Open, Responded, Overdue (decision log D-23) |
+| Verification request | Open, Responded, Overdue | Open, Responded, Overdue (activity-index) |
 
 ## 5. Screens touched
 
@@ -103,5 +103,5 @@ Reading notes:
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | What response deadline does the hospital receive? | No (W5 Q2) | Configurable (D-19) |
+| 1 | What response deadline does the hospital receive? | No (W5 Q2) | Configurable (W0 Table 3) |
 | 2 | Can the hospital still respond after the request is Overdue? | No | No: the Analyst decides in UC-13 |

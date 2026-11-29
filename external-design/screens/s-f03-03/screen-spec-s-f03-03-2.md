@@ -78,7 +78,7 @@ Vietnamese labels are written as they appear in the mockup.
 |---|---|---|---|---|---|
 | 11 | Request label and code | Text | "Yêu cầu xác minh" and `verification.id` ("[Mã yêu cầu xác minh]") | Yes | read-only |
 | 12 | Request status chip | Chip | `verification.status`: Open "Chờ phản hồi" (clock), Responded "Đã phản hồi" (tick), Overdue "Quá hạn" (alert) | Yes | read-only |
-| 13 | Deadline line | Text with clock icon | Open: "Hạn phản hồi: `verification.deadline` · còn N ngày"; Responded: "Phản hồi lúc `verification.responded_at` · hạn `verification.deadline`"; Overdue: "Đã quá hạn lúc `verification.deadline`" | Yes | deadline from configuration (D-19) |
+| 13 | Deadline line | Text with clock icon | Open: "Hạn phản hồi: `verification.deadline` · còn N ngày"; Responded: "Phản hồi lúc `verification.responded_at` · hạn `verification.deadline`"; Overdue: "Đã quá hạn lúc `verification.deadline`" | Yes | deadline from configuration (W0 Table 3) |
 | 14 | Flagged record title | Header | static: "Bản ghi bị gắn cờ" | Yes | none |
 | 15 | Flagged record rows | Label–value rows | "Loại dữ liệu" `record.kind` (Sử dụng máu · Đã sử dụng/Đã loại bỏ, or Nhu cầu theo kế hoạch · Phẫu thuật theo lịch/Truyền máu định kỳ); "Mã bản ghi" `record.id`; the record date ("Ngày sử dụng", "Ngày phẫu thuật" or "Ngày bắt đầu"); "Nhóm máu · chế phẩm"; row 16; "Gửi lúc" `record.created_at` | Yes | read-only |
 | 16 | Sent value row | Label–value row | "Giá trị đã gửi" `record.flagged_value` + unit | Yes | read-only |
@@ -171,7 +171,7 @@ Leaving the screen with unsent values discards them; no confirmation dialog is s
 |---|---|---|
 | SR-001 | A response is saved only if a type is chosen and, for "Sửa dữ liệu", the new value and the reason are filled, or, for "Bổ sung thông tin", the information is filled; otherwise nothing is saved and the request stays Open. | FR-03-04, AD-UC-14 d2 |
 | SR-002 | After an incomplete response every value already entered stays in the form. | AD-UC-14 s1, UI conventions §4.1 |
-| SR-003 | Only an Open request can be answered, and only once. A Responded or Overdue request is shown read-only. | AD-UC-14 (states Open, Responded, Overdue, D-23), open question 2 |
+| SR-003 | Only an Open request can be answered, and only once. A Responded or Overdue request is shown read-only. | AD-UC-14 (states Open, Responded, Overdue, activity-index), open question 2 |
 | SR-004 | Each response appends the actor, time, prior value, final value and note to the change history; earlier entries are never overwritten. | FR-03-04, FR-04-04 |
 | SR-005 | The response does not decide the record: after a correction the analyst still accepts or excludes it in UC-13. The screen never shows the record as Accepted or verified. | AD-UC-14 reading note, FR-03-03 |
 | SR-006 | "Success" is shown only after the server confirms; while it waits, the fields and buttons are disabled so the response cannot be sent twice. If the result is unknown, the screen does not say that it was sent or failed. | UI conventions v2.0 §3, §4.1 |
@@ -206,13 +206,13 @@ Leaving the screen with unsent values discards them; no confirmation dialog is s
 |---|---|---|---|
 | 1 | All | The frames exist only on the design canvas, not in the team's Figma file | Rebuild them in Figma as frames "S-F03-03 · Phản hồi xác minh · 1 to 5", then export again |
 | 2 | — | No image for the Overdue and Responded views, nor for the response types "Xác nhận dữ liệu đúng" and "Bổ sung thông tin" | Add frames if the team wants them; section 4 describes them |
-| 3 | Default, loading, error | The flag reason is a placeholder with a sample sentence | Replace with the real rule text once the anomaly rules are configured (W0 Table 3, D-19) |
+| 3 | Default, loading, error | The flag reason is a placeholder with a sample sentence | Replace with the real rule text once the anomaly rules are configured (W0 Table 3) |
 
 ## 10. Open questions
 
 | # | Question | Blocking? | Status |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: what response deadline does the hospital get? (AD-UC-14 Q1, W5 Q2)] | No | Open. Configurable (D-19); the mockup shows 24/11/2026 17:00. |
+| 1 | [NEEDS CLARIFICATION: what response deadline does the hospital get? (AD-UC-14 Q1, W5 Q2)] | No | Open. Configurable (W0 Table 3); the mockup shows 24/11/2026 17:00. |
 | 2 | [NEEDS CLARIFICATION: can the hospital still respond after the request is Overdue? (AD-UC-14 Q2)] | No | Open. Default: no; read-only, the analyst decides in UC-13. |
 | 3 | [NEEDS CLARIFICATION: when the flagged record is a usage record, does a correction change the hospital inventory and lots, or only the demand data for the forecast?] | Yes | Open. The mockup uses a planned demand, so no stock is involved. |
 | 4 | [NEEDS CLARIFICATION: which fields of a record can be corrected (quantity only, or also date, blood type, product, number of patients)? May the corrected value be 0?] | Yes | Open. Default: only the flagged numeric value, 1 or more. |

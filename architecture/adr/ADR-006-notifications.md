@@ -18,7 +18,6 @@ sent by email through an external email service.
 **Consequences.** The email service is an external entity on the Context Diagram. Below-threshold
 alerts go by email to the Dept and NBC Operations; inside NBSP they appear only as a banner and a
 "Dưới ngưỡng" badge on S-F02-02, with no menu badge ([ui-conventions](../../external-design/ui-conventions.md) OQ-03).
-Hospitals are not notified when a request is dispatched (D-11) and get no low-stock alerts (D-18);
-they are notified of verification requests. FR-02-04 still says "in-system notification" only and
-is to be updated. Email work items are INT rows in W1, and the email subscription is a running cost
+Hospitals are not notified when a request is dispatched and get no low-stock alerts (W0 Table 3);
+they are notified of verification requests. FR-02-04 names both channels (in-app badge and email). Email work items are INT rows in W1, and the email subscription is a running cost
 in W6.

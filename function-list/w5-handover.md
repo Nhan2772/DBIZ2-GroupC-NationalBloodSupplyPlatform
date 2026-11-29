@@ -10,7 +10,7 @@ Lesson 5 (block W5). The baseline every later lesson and DBIZ3 refer to.
 | Base: Must + Should | 217.6 | 60.080.000 | The client figure; base cash flow (Session 8 / NPV baseline) |
 | Optimistic: full scope | 275.8 | 76.240.000 | If the Could pool is never consumed as contingency |
 
-The MoSCoW tiers are the three scenarios. No invented ±20% scenario is added. Figures are the W2 v2 roll-up (decision log D-25); the v1 figures were 156.8 h / 43.740.000, 210.2 h / 58.160.000 and 270.4 h / 74.820.000 VND.
+The MoSCoW tiers are the three scenarios. No invented ±20% scenario is added. Figures are the W2 v2 roll-up; the v1 figures were 156.8 h / 43.740.000, 210.2 h / 58.160.000 and 270.4 h / 74.820.000 VND.
 
 ## 2. Assumptions
 
@@ -74,5 +74,5 @@ Carry each question back into its owning feature specification.
 | 4 | Which anomaly rules and thresholds are approved for clinical-demand validation? | Yes | F-03 | Implement the rule engine as configurable; business thresholds remain pending analyst/NBC confirmation. |
 | 5 | Which blood products can a hospital request (for example whole blood, red cells, platelets, plasma)? | No | F-01 | Keep the product list as reference data loaded at deployment; FR-01-01 validates against it. |
 | 6 | What stock threshold applies to each blood type for the below-threshold alert? | No | F-02 | Load NBC's current reorder levels at deployment (thresholds are not edited in NBSP, decided 06/11/2026). |
-| 7 | Who supplies each hospital's opening balance, and in what format? | No | F-02 | The project team imports it with the onboarding script (D-14); FR-02-07 covers later entries. |
+| 7 | Who supplies each hospital's opening balance, and in what format? | No | F-02 | The project team imports it with the onboarding script; FR-02-07 covers later entries. |
 | 8 | May the Dept override the FEFO unit proposal when dispatching? | No | F-01 | NBSP proposes units in FEFO order and lets the Dept change the selection; the chosen units are recorded. |

@@ -84,7 +84,7 @@ Values in these rows are examples. Replace them when Q2 is answered.
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: Confirm the handling chosen by the team: when the recorded quantity exceeds the hospital inventory or a required field is missing, the system rejects with a reason and Hospital Staff can correct and resubmit. FR-02-01 must be revised to add this IF clause.] | No | Option B, chosen by the team (drawn in section 1); pending confirmation by the lecturer. |
 | 2 | [NEEDS CLARIFICATION: Which values make a record valid? Allowed values of blood type, quantity (whole number, minimum 1?), status (Used, Discarded only?), and is the reason mandatory, free text or from a list?] | Yes | None. Test values in section 3 are examples only. |
-| 3 | [NEEDS CLARIFICATION: Confirm that units with the earliest expiry date are deducted first, and that this also applies to records with status Discarded.] | No | RESOLVED 18/11 (D-07, D-13): BR-09, earliest expiry first for Used and Discarded; inventory is kept per lot. |
+| 3 | [NEEDS CLARIFICATION: Confirm that units with the earliest expiry date are deducted first, and that this also applies to records with status Discarded.] | No | RESOLVED 18/11: BR-09, earliest expiry first for Used and Discarded; inventory is kept per lot. |
 
 ## 7. Verification log
 

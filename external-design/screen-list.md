@@ -27,7 +27,7 @@ Note on S-F01-02: the request list is not a separate FR. It is counted inside FR
 | Modal | Opened from screen | Purpose |
 |---|---|---|
 | Confirm approve & dispatch | S-F01-04 | Shows the request ID, the number and blood type of the selected units and the ETA, and asks the Dept to confirm; on confirm NBSP reserves the units in the Blood Management Software and sets the request to Dispatched (FR-01-03, AD-UC-08 section 5) |
-| Not approve request | S-F01-04 | Choose the reason (No eligible stock, Request data incorrect, Cancelled by hospital, Other + note) and confirm Not approved (FR-01-09, D-04) |
+| Not approve request | S-F01-04 | Choose the reason (No eligible stock, Request data incorrect, Cancelled by hospital, Other + note) and confirm Not approved (FR-01-09, BR-02) |
  
 ## What is deliberately not a screen
  
@@ -39,7 +39,7 @@ Note on S-F01-02: the request list is not a separate FR. It is counted inside FR
 | "Insufficient stock" | Error state of S-F01-04 (FR-01-08): dispatch is blocked |
 | "Usage record rejected" | Error state of S-F02-01 (FR-02-06) |
 | "Invalid demand plan" | Error state of S-F03-01: nothing is saved and the reason is shown (FR-03-01, IF clause) |
-| Receive below-threshold alert (UC-11) | An email to the Dept and NBC Operations (the channel that reaches them). Inside NBSP only S-F02-02 shows it: a banner above the data and a "Dưới ngưỡng" badge on each affected blood-type tile; no badge on the menu and no alert centre (D-16, D-20; W1 FR-02-04-FE) |
+| Receive below-threshold alert (UC-11) | An email to the Dept and NBC Operations (the channel that reaches them). Inside NBSP only S-F02-02 shows it: a banner above the data and a "Dưới ngưỡng" badge on each affected blood-type tile; no badge on the menu and no alert centre (FR-02-04, ADR-006; W1 FR-02-04-FE) |
 | Synchronise NBC inventory (UC-17) | Periodic job with the Blood Management Software, no user interface |
 | Generate draft forecast (FR-03-05) | Triggered by the system; the user only sees the result in S-F03-04 |
 | Close validation period (FR-03-08) | Triggered at the forecast cut-off, no user interface |

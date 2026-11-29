@@ -21,5 +21,5 @@ direct call to the BMS (UC-08).
 the previous snapshot is kept and the failure is logged (FR-02-05). Screens show "Đồng bộ gần nhất"
 with the snapshot time and never call the data real-time (FR-02-02). If the BMS is unavailable when
 an order is approved, approval is blocked (FR-01-03). W1 carries INT work items for the scheduled
-connector (FR-02-05-INT) and the reservation call with timeout handling (FR-01-03-INT). The Context
+connector (FR-02-05-INT) and the reservation call with timeout handling (FR-01-03-INT). The reservation call is tried once, with a timeout of 10 s (configurable, W0 Table 3); a reply later than the timeout counts as an error. The request ID is the idempotency key, so a repeated submission returns the first result. If NBSP cannot save the shipment after the units were reserved, it releases the reservation (FR-01-03). The Context
 Diagram wording "real-time" is to be corrected. Open point 5 is closed.
