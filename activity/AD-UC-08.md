@@ -18,8 +18,10 @@
  
 ## 1. Diagram
  
+```mermaid
 flowchart TB
   start(("Start"))
+
   a1("Open a pending blood request and ask to view available blood")
   s1("Ask the Blood Management Software for the available units (FR-01-03)")
   b1("Return the available units")
