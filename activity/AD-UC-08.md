@@ -106,7 +106,7 @@ everywhere.
 
 | Actor action | Screen ID |
 |---|---|
-| Submit the blood request list (Hospital Staff) | Hospital request screen (ID to be confirmed) |
+| Submit the blood request list (Hospital Staff) | S-F01-01 (Hospital request screen) |
 | Open a pending blood request and ask to view available blood | S-F01-03 → S-F01-04 |
 | Approve & dispatch: select the units and enter the ETA | S-F01-04 (confirmation dialog "Confirm approve & dispatch", then the success state) |
 | Not approve: confirm with reason No eligible stock | S-F01-04 (modal "Not approve request", reason preselected), then the success state "Not approved" |
