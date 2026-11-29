@@ -14,20 +14,20 @@ Lesson 5 (block W4). Cut by lowering priority, never by lowering estimates. Ever
 | F-01 | FR-01-01 | Request blood provision | Must | Must |  | 10.8 | 2.840.000 |
 | F-01 | FR-01-02 | View request queue | Must | Must |  | 8.8 | 2.440.000 |
 | F-01 | FR-01-03 | Approve and dispatch blood order | Must | Must |  | 26.8 | 7.640.000 |
-| F-01 | FR-01-04 | View shipment details | Must | Must | v2 (D-11): no message is sent on dispatch, so this screen is the only place the hospital sees ETA and expiry and the list it confirms receipt from (FR-01-05). | 5.4 | 1.420.000 |
+| F-01 | FR-01-04 | View shipment details | Must | Must | v2: no message is sent on dispatch, so this screen is the only place the hospital sees ETA and expiry and the list it confirms receipt from (FR-01-05). | 5.4 | 1.420.000 |
 | F-01 | FR-01-05 | Confirm blood received | Must | Must |  | 8.8 | 2.440.000 |
 | F-01 | FR-01-06 | Reject invalid blood request with reasons | Must | Must |  | 5.4 | 1.420.000 |
 | F-01 | FR-01-07 | Reject confirmation of a shipment that is not Dispatched | Must | Must |  | 3.4 | 1.020.000 |
 | F-01 | FR-01-08 | Block dispatch when eligible stock is insufficient | Must | Must |  | 7.4 | 1.920.000 |
-| F-01 | FR-01-09 | Record blood order non-approval with reason | Must | Should | R2 (v2, D-04): a phone call is the workaround, but requests left Pending forever block the queue and distort demand data. | 7.4 | 1.920.000 |
+| F-01 | FR-01-09 | Record blood order non-approval with reason | Must | Should | R2 (v2): a phone call is the workaround, but requests left Pending forever block the queue and distort demand data. | 7.4 | 1.920.000 |
 | F-02 | FR-02-01 | Record blood usage | Must | Must |  | 10.8 | 2.840.000 |
 | F-02 | FR-02-02 | View role-scoped inventory dashboard | Must | Should | R2: stock figures can still be asked by phone as today; painful, not fatal. | 10.8 | 2.840.000 |
 | F-02 | FR-02-03 | View near-expiry blood units | Should | Could | R3: the Dept already sees expiry dates in the Blood Management Software, so nobody would notice its absence in the first month. | 11.8 | 3.240.000 |
 | F-02 | FR-02-04 | Receive below-threshold alert | Must | Could | R3: the Dept already sees NBC stock in the Blood Management Software; the alert only saves checking time. | 8.8 | 2.440.000 |
 | F-02 | FR-02-05 | Synchronise NBC inventory from Blood Management Software | Must | Must |  | 12.6 | 3.780.000 |
-| F-02 | FR-02-07 | Record hospital opening inventory balance | Should | Should | R2 (new in v2, D-14): workaround is an onboarding import script run by the project team. | 5.4 | 1.420.000 |
+| F-02 | FR-02-07 | Record hospital opening inventory balance | Should | Should | R2 (new in v2): workaround is an onboarding import script run by the project team. | 5.4 | 1.420.000 |
 | F-02 | FR-02-06 | Reject invalid or excessive blood usage record with reasons | Must | Should | R2: hospital staff check quantities before saving; the database also refuses a negative lot quantity, so inventory cannot go below zero. | 5.4 | 1.420.000 |
-| F-03 | FR-03-01 | Log scheduled or periodic blood demand | Must | Could | R3 (v2, D-25): the first forecast runs on usage records and dispatch history; scheduled demand improves it later. | 10.8 | 2.840.000 |
+| F-03 | FR-03-01 | Log scheduled or periodic blood demand | Must | Could | R3 (v2): the first forecast runs on usage records and dispatch history; scheduled demand improves it later. | 10.8 | 2.840.000 |
 | F-03 | FR-03-02 | Review clinical demand data and anomaly flags | Must | Should | R2: the analyst can review demand data in a spreadsheet outside the system in the first release. | 17.6 | 4.880.000 |
 | F-03 | FR-03-03 | Record demand-data validation decision | Must | Should | R2: the analyst keeps the validation decisions in their own notes meanwhile. | 8.8 | 2.440.000 |
 | F-03 | FR-03-04 | Respond to data verification request | Must | Could | R3: the analyst can phone the hospital and correct the record directly. | 10.8 | 2.840.000 |
