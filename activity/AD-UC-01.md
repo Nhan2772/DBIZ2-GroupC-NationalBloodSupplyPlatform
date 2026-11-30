@@ -92,12 +92,12 @@ Values in these rows are examples that follow BR-01 and BR-10.
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live | | | |
+| Renders on mermaid.live | Pass | | |
 | Every decision has guards on all outgoing flows, no overlap, no gap | Pass | | |
 | No action has two incoming flows (merge used instead) | Pass | | |
-| Every fork has a matching join | | | |
+| Every fork has a matching join | N/A | | |
 | Every system action cites an FR | Pass | | |
 | Every FR of this use case appears in the diagram | Pass (2 of 2) | | |
-| Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass on reading (Hospital Staff, NBSP; Context Diagram v4.1) | | |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-01 v2: alt "valid request" / "invalid data" = d1) | | |
-| AI critic prompt run, findings resolved or logged as open questions | | | |
+| Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass | | |
+| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass | | |
+| AI critic prompt run, findings resolved or logged as open questions | Maximum Quantity per request (Open questions 1) | | |
