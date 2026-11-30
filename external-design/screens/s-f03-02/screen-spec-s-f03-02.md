@@ -8,7 +8,7 @@
 | Priority | Could (`screen-list.md`; W4 effective priority of FR-03-04: Could, release R3) |
 | Feature | F-03 Clinical Demand & Forecasting |
 | Use cases / FRs | UC-14 · FR-03-04 (as in `screen-list.md`); supporting: FR-04-04 (change history) |
-| Activity diagrams | AD-UC-14 (v1.0) |
+| Activity diagrams | AD-UC-14 (v1.1) |
 | Sequence diagrams | SD-UC-14 |
 | Usage flow | Hospital Staff Flow 3 "Respond to a data verification request" (`usage-flow.md` v2.3): verification email from NBC → S-F04-01 (if signed out) → **S-F03-02** |
 | Mockup images | `img/s-f03-02-default.png`, `img/s-f03-02-empty.png`, `img/s-f03-02-loading.png`, `img/s-f03-02-error.png`, `img/s-f03-02-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
