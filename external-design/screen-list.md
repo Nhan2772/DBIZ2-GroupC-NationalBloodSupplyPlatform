@@ -3,8 +3,6 @@
  
 Screen ID pattern: `S-<feature>-<nn>`. Screen spec path pattern: `screens/s-fxx-nn/screen-spec-s-fxx-nn.md`, images in `screens/s-fxx-nn/img/`; a path in the table whose file does not exist yet is the planned location. The ID takes the feature that owns the use case, even when
 two actors share the screen. `S-F00-<nn>` is kept for a screen that belongs to no feature (none yet).
-
-**Renumbering of 29/11/2026.** The former S-F03-01 "Blood demand log" was merged into S-F02-01 (tab "Nhu cầu theo kế hoạch"), and the F-03 screens moved up one number: old S-F03-02 → **S-F03-01** Demand data review, old S-F03-03 → **S-F03-02** Verification response, old S-F03-04 → **S-F03-03** Forecast review and approval, old S-F03-05 → **S-F03-04** Validated forecast. Older commits, Figma frames and `project/ai-log.md` still use the old numbers.
  
 | Screen ID | Screen name | Actor | Feature | Shown when (purpose) | Entry points | Use cases / FRs served | Priority | Screen spec |
 |---|---|---|---|---|---|---|---|---|
