@@ -15,7 +15,7 @@
 | FRs covered | FR-01-03, FR-01-08, FR-01-09 |
 | Business rules applied | BR-02 (Not approved with a reason), BR-04 (no partial dispatch), BR-09 |
 | Version / status | v0.7 · Draft (29/11/2026: short flow; Hospital Staff lane added; the stock is checked through the Blood Management Software before one single approval) |
-| Author | (team member) |
+| Author | Dao Bich Hang |
 
 ## 1. Diagram
 
