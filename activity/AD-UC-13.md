@@ -120,7 +120,7 @@ Reading notes:
 | Actor action | Screen ID |
 | :---- | :---- |
 | Select hospital, date range and blood group | S-F03-02 Demand data review |
-| Review flagged record, reason and hospital response; Analyst decision (accept, exclude, request verification) | S-F03-02 (add to the spec: hospital response and prior value shown on the record; "request verification" hidden once used; "waiting for hospital" label) |
+| Review flagged record, reason and hospital response; Analyst decision (accept, exclude, request verification) | S-F03-02 v3.2 (element 31 hospital response and prior value; element 32 "waiting for hospital" label; element 24 hidden once used; SR-13-10, SR-13-11) |
 | Handle verification request (Hospital Staff, call by signal) | S-F03-03 Verification response (opened from the verification email; detailed in AD-UC-14) |
 | Forecast cut-off (t2, s7, s8) | No screen: "Close validation period (FR-03-08)" in the screen list |
 

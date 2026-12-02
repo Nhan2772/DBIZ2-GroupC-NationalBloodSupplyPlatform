@@ -107,7 +107,7 @@ Reading notes:
 |---|---|
 | Open, review and respond | S-F03-03 |
 | Missing value or note (s1) | S-F03-03 (error state, entered data kept) |
-| Open a request after it is Overdue | S-F03-03 (read-only Overdue state; to be added to the S-F03-03 spec) |
+| Open a request after it is Overdue | S-F03-03 (read-only Overdue state, described in S-F03-03 v2.0 section 4 and SR-003) |
 
 ## 6. Open questions
 
