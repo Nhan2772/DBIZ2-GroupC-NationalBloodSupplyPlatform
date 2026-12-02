@@ -31,5 +31,5 @@ sequenceDiagram
     end
     deactivate NBSP
 
-    Note over DB: Dashboards (UC-09, UC-16) show the snapshot with its sync timestamp
+    Note over DB: Dashboards (UC-09, UC-16) show the snapshot with its sync timestamp, and a "Dữ liệu chưa cập nhật" label when the last valid sync is older than the stale limit
 ```

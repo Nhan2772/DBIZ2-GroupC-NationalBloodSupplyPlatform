@@ -5,7 +5,7 @@
 | AD ID | `AD-UC-17` |
 | Use case | `UC-17 Synchronise NBC Inventory` |
 | Feature | `F-02 Inventory Monitoring & Usage` |
-| Primary actor | Blood Management Software (external system). The flow is started by time: the scheduled inventory synchronisation |
+| Primary actor | Time (the scheduled inventory synchronisation starts the flow). Secondary actor: Blood Management Software (external system), which answers the request |
 | Lanes | NBSP · Blood Management Software |
 | Inputs (L3-L5) | Context Diagram (Fig. 2, API synchronisation with the Blood Management Software) · Use Case Diagram (Fig. 3, UC-17 approved 2026-11-01) · Sequence: `SD-UC-17` · Assumption "NBC inventory is synchronised periodically" · W1 row FR-02-05 (EARS v2 with IF clause, approved 2026-11-01) |
 | Trigger | The scheduled inventory synchronisation runs |
@@ -85,7 +85,7 @@ Reading notes:
 | 1 | \[NEEDS CLARIFICATION: what is the synchronisation interval, 15 minutes or 1 hour?\] To: client | No | Interval is configurable; not fixed in code |
 | 2 | \[NEEDS CLARIFICATION: what makes inventory data invalid (negative or non-integer units, unknown blood type)?\] To: client | No | Negative or non-integer units and unknown blood types are invalid |
 | 3 | \[NEEDS CLARIFICATION: how long does NBSP wait for BMS, and is a failed synchronisation retried before the next interval?\] To: client | No | One attempt per interval; the next interval retries |
-| 4 | \[NEEDS CLARIFICATION: is anyone notified after repeated failures? The dashboards show the synchronisation timestamp, so stale data is visible\] To: client | No | No notification in release 1 |
+| 4 | \[NEEDS CLARIFICATION: is anyone notified after repeated failures? Risk: while syncs fail, the threshold check does not run, so no below-threshold alert can be raised and the Dept may read "no alert" as "stock is fine"\] To: client | No | No email in release 1. S-F02-02 and S-F03-05 label the inventory "Dữ liệu chưa cập nhật" when the last valid sync is older than the stale limit (default 2 sync intervals, configurable, W0 Table 3) |
 | 5 | \[NEEDS CLARIFICATION: the Context Diagram shows two-way API synchronisation, FR-02-05 says NBSP only reads. Confirm that UC-17 stays read-only and that reservations (UC-08) are the only write\] To: team | No | UC-17 is read-only |
 | 6 | RESOLVED 2026-11-01: UC-17 approved as a new use case; AD-UC-11 starts from the call made by this diagram | No | UC-17 |
 | 7 | RESOLVED 2026-11-01: the IF clause for an error or invalid data is added to the EARS of FR-02-05 | No | FR-02-05 EARS v2 |
