@@ -39,10 +39,10 @@ sequenceDiagram
     H->>W: Confirm the blood was received (UC-03)
   else Not enough blood
     BE-->>W: Blood not enough
-    W-->>D: Show that the blood is not enough
+    W-->>D: Show that the blood is not enough (FR - 01 - 08)
     D->>W: Not approve: confirm with reason No eligible stock (BR-02)
     W->>BE: Submit Not approved with reason No eligible stock
-    BE->>DB: Set the request to Not approved and store the reason (FR-01-08, FR-01-09)
+    BE->>DB: Set the request to Not approved and store the reason (FR-01-09)
     DB-->>BE: Saved
     BE-->>W: Request Not approved
     W-->>H: Request Not approved with reason No eligible stock (S-F01-02)
