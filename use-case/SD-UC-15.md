@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Use case | UC-15 Review and Approve Blood Forecast |
-| Version | v2.1 (02/12/2026: explicit Publish step, each decision saved when made, multi-select, model-error branch, review deadline; two decision branches as in AD-UC-15 v1.4) |
+| Version | v2.2 (02/12/2026: trigger follows FR-03-08, Finalised early or at the cut-off; v2.1: explicit Publish step, each decision saved when made, multi-select, model-error branch, review deadline; two decision branches as in AD-UC-15 v1.4) |
 | FRs | FR-03-05, FR-03-06; supporting: FR-04-04 (audit of review decisions); trigger comes from FR-03-08 (period Finalised) |
 
 ```mermaid
@@ -13,7 +13,7 @@ sequenceDiagram
     participant NBSP as NBSP Backend
     participant AM as Forecast Model
 
-    Note over FA,AM: Trigger - the cut-off job (FR-03-08, Scheduler) marks the demand data of the period Finalised
+    Note over FA,AM: Trigger - the demand data of the period is marked Finalised (FR-03-08), when no flagged record is left unresolved or when the cut-off job (Scheduler) runs, whichever comes first
 
     NBSP->>+AM: Run active model with accepted demand data and NBC allocation history
     AM-->>-NBSP: Draft forecast items (NBC-wide and per hospital, by blood group and time horizon), or an error

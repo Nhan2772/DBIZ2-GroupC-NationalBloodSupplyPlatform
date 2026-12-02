@@ -7,14 +7,14 @@
 | Feature | `F-02 Inventory Monitoring & Usage` |
 | Primary actor | NBC Blood Storage and Distribution Department and NBC Operations (receive the alert, FR-02-04). The flow is called at the end of AD-UC-17, after each synchronisation |
 | Lanes | NBSP · NBC Blood Storage and Distribution Department · NBC Operations |
-| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3, UC-11 follows UC-17) · Sequence: `SD-UC-11` v2.1 · W1 row FR-02-04 (EARS v2, approved 2026-11-01) · Decisions of 2026-11-06 |
+| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3, UC-11 follows UC-17) · Sequence: `SD-UC-11` v2.2 · W1 row FR-02-04 (EARS v2, approved 2026-11-01) · Decisions of 2026-11-06 |
 | Trigger | A synchronisation has just updated the NBC inventory snapshot (end of AD-UC-17) |
 | Preconditions | The snapshot is updated. A threshold exists for each blood type: the values are loaded when the system is deployed and are not changed in release 1 (decided 2026-11-06) |
 | Success end state | For every blood type that has just fallen below its threshold, an Open alert exists and the Dept and NBC Operations are notified (in-app badge and email, FR-02-04); alerts whose stock is back at or above the threshold are Resolved |
 | Failure end state(s) | No blood type is newly below its threshold (none below, or an alert is already Open): no new alert is created |
 | FRs covered | `FR-02-04` |
 | Business rules applied | None with a BR ID. Assumptions: thresholds are fixed values loaded at deployment (no screen and no use case to configure them); alerts are informational only, allocation is manual via UC-07 and UC-08 |
-| Version / status | v1.1 · Draft (02/12/2026: compare before resolve; fork closed by a join; one end node; node trace, states, tests and verification log aligned with SD-UC-11 v2.1) |
+| Version / status | v1.1 · Draft (02/12/2026: compare before resolve; fork closed by a join; one end node; node trace, states, tests and verification log aligned with SD-UC-11 v2.2) |
 | Author | Phung Duc Minh (UC-11 owner in W0) |
 
 ## 1\. Diagram

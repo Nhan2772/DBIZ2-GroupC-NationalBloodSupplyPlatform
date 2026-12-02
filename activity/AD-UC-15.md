@@ -7,8 +7,8 @@
 | Feature | `F-03 Clinical Demand & Forecasting` |
 | Primary actor | NBC Forecasting Analyst |
 | Lanes | NBC Forecasting Analyst · NBSP |
-| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3) · Sequence: `SD-UC-15` v2 · `AD-UC-13` v0.9 (Finalised period) · ADR-004, ADR-005, ADR-006 · W1 rows FR-03-05, FR-03-06, FR-04-04 · W0 Table 3 |
-| Trigger | The demand data of a period is marked Finalised by the cut-off job (FR-03-08). NBSP then runs the active model (FR-03-05) |
+| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3) · Sequence: `SD-UC-15` v2.2 · `AD-UC-13` v0.9 (Finalised period) · ADR-004, ADR-005, ADR-006 · W1 rows FR-03-05, FR-03-06, FR-04-04 · W0 Table 3 |
+| Trigger | The demand data of a period is marked Finalised (FR-03-08, AD-UC-13 s8): when no flagged record is left unresolved, or when the cut-off job runs, whichever comes first. NBSP then runs the active model (FR-03-05) |
 | Preconditions | An active deployed forecast model exists (ADR-005). To review, the analyst signs in (UC-12) with analyst permissions (FR-04-03) |
 | Success end state | Every item of the batch is Approved or Rejected; the Approved items are published as a new `Forecast version` in state `Published`; earlier versions are kept; the decisions of the batch are locked |
 | Failure end state(s) | (a) The model fails or no model is active: no draft is created, the failure is logged and the analyst is notified. (b) Every item is Rejected: Publish stays disabled and nothing is published. Both are not drawn (reading notes; SD-UC-15; S-F03-04 Publish rule) |
@@ -72,7 +72,7 @@ Reading notes:
   - *Model error* (failure end state (a)): if the model fails or no model is active, no draft is created, the failure is logged and the analyst is notified (SD-UC-15, alt "Model error"). It belongs to the background job of FR-03-05.
   - *Every item Rejected* (failure end state (b)): Publish is enabled only when at least one item is Approved (S-F03-04 Publish rule), so nothing is published.
   - *Review deadline*: a Scheduler job (ADR-004) reminds the analyst before the configured deadline and notifies the analyst and NBC Operations if the batch is still not published. NBSP never publishes on its own (BR-07). Until a version exists, UC-16 shows the last approved value of an earlier period with a "previous period" label.
-- The trigger (s1) has no actor: FR-03-05 runs after the cut-off job (FR-03-08). The analyst may open the batch from the draft-ready email (S-F04-01 opens S-F03-04).
+- The trigger (s1) has no actor: FR-03-05 runs once the period is Finalised (FR-03-08), either when the analyst has resolved every flagged record or at the cut-off job, whichever comes first (AD-UC-13 s8). The analyst may open the batch from the draft-ready email (S-F04-01 opens S-F03-04).
 - A rejected item is not regenerated in release 1; its reason goes to the NBSP Data/ML Team outside NBSP (W0 Table 3).
 
 ## 2. Node trace
