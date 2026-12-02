@@ -7,7 +7,7 @@
 | Feature | `F-03 Clinical Demand & Forecasting` (W0 Table 2) |
 | Primary actor | Hospital Staff |
 | Lanes | Hospital Staff · NBSP |
-| Inputs | Use Case Diagram · Sequence: `SD-UC-14` · `AD-UC-13` v0.9 · W1 rows FR-03-04, FR-04-04 · ADR-006 |
+| Inputs | Use Case Diagram · Sequence: `SD-UC-14` v2 · `AD-UC-13` v0.9 · W1 rows FR-03-04, FR-04-04 · ADR-006 |
 | Trigger | UC-13 creates a verification request (AD-UC-13 s5). The response deadline starts at the same moment. Hospital Staff opens the request from the link in the verification email, or from the menu (ADR-006). |
 | Preconditions | The Analyst has requested verification (UC-13, FR-03-03) and the request is Open. To respond, Hospital Staff is signed in (UC-06) and the request belongs to that hospital (FR-04-03). |
 | Success end state | The response and change history are saved, the request is Responded and the Analyst is notified of the result. |
@@ -15,6 +15,7 @@
 | FRs covered | `FR-03-04` · `FR-04-04` |
 | Business rules applied | none with a BR ID (deadline is configuration, W0 Table 3) |
 | Version / status | v1.1 · Draft (29/11/2026: one end node; Analyst lane removed (the Analyst's decision is drawn in AD-UC-13); Responded and Overdue paths merged into one notification; trigger moved to the creation of the request) |
+| Author | Đào Bích Hằng (Project Brief) |
 
 ## 1. Diagram
 
@@ -131,7 +132,7 @@ Reading notes:
 | Every system action cites an FR | Pass on reading | | |
 | Every FR of this use case appears in the diagram | 2 of 2 (FR-03-04, FR-04-04) | | |
 | Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass (Hospital Staff, NBSP; the Analyst only receives the notification of s3) | | |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-14 alt "responds before deadline" / "deadline missed" = s2 path / t1 path; inner alt = d1). To update: one notification message for both outcomes | | |
+| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-14 v2: alt "responds before the deadline" / "deadline passes" = s2 path / t1 path; inner alt "missing value or note" / "complete" = d2; one result notification = s3) | | |
 | AI critic prompt run, findings resolved or logged as open questions | To be run by the author | | |
 
 ---

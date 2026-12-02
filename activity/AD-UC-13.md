@@ -7,7 +7,7 @@
 | Feature | `F-03 Clinical Demand & Forecasting` |
 | Primary actor | NBC Forecasting Analyst |
 | Lanes | NBC Forecasting Analyst · NBSP · Hospital Staff |
-| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3) · Sequence: `SD-UC-13` (Fig. 16) · `AD-UC-14` v1.1 · Initial anomaly detection rules (UC list assumption) · W1 rows FR-03-02, FR-03-03, FR-03-08, FR-04-04 (cross-reference: FR-03-04, FR-04-03) |
+| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3) · Sequence: `SD-UC-13` v2 · `AD-UC-14` v1.1 · Initial anomaly detection rules (UC list assumption) · W1 rows FR-03-02, FR-03-03, FR-03-08, FR-04-04 (cross-reference: FR-03-04, FR-04-03) |
 | Trigger | The analyst selects a hospital, a date range and a blood group. A second, time-based trigger is the forecast cut-off |
 | Preconditions | The analyst is signed in (UC-12) with analyst permissions (FR-04-03). Demand data (usage, transfusion-patient counts, scheduled demand) exists for the selected range, already aggregated by hospital, day and blood group |
 | Success end state | Every flagged record has a final status (Accepted or Excluded) and the demand period is Finalised, so only reviewed data goes on to forecasting. Model-specific preprocessing is not part of this use case (it belongs to the forecast generation, FR-03-05) |
@@ -15,7 +15,7 @@
 | FRs covered | `FR-03-02` · `FR-03-03` · `FR-03-08` · `FR-04-04` · cross-reference `FR-03-04` (UC-14) · `FR-04-03` not drawn (precondition, non-countable) |
 | Business rules applied | Initial anomaly detection rules from the UC list: Missing Data, Invalid Value, Spike, Inconsistency, Duplicate, Late Entry (no BR IDs yet; final rules are open question 2). One verification request per record (proposed, open question 12) |
 | Version / status | v0.9 · Draft (29/11/2026: changes after lecturer review: one end node, loop check merged into d1, Overdue branch removed, analyst no longer waits for the hospital. FR-03-03 wording to be re-approved, open question 13) |
-| Author | Owner of F-03 in W0 (name to confirm) |
+| Author | Lê Thanh Nga (Project Brief) |
 
 ## 1. Diagram
 
@@ -156,7 +156,7 @@ Reading notes:
 | Every system action cites an FR | Pass on reading (h1 is a call to AD-UC-14; w1 cites FR-03-04 as a cross-reference) |  |  |
 | Every FR of this use case appears in the diagram | 4 of 4 (FR-03-02, FR-03-03, FR-03-08, FR-04-04); FR-03-04 is a cross-reference; FR-04-03 is not drawn (precondition) |  |  |
 | Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass (UC list names approved) |  |  |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | To update: SD-UC-13 must drop the Overdue alt and show the analyst continuing after the request (loop over records, cut-off) |  |  |
+| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-13 v2: loop over records = m1/d1; alt accept/exclude/request verification = d2; alt no unresolved record / cut-off = d1 [no unresolved record] / t2; no Overdue alt) |  |  |
 | AI critic prompt run, findings resolved or logged as open questions | To be run by the author |  |  |
 
 ---
