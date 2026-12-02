@@ -37,7 +37,7 @@ covers two use cases.
 | UC-12 | Sign in with NBC account | F-04 | Must | not needed |  | Same sign-in for every flow, no business decision |
 | UC-13 | Validate Clinical Demand Data | F-03 | Must | AD-UC-13.md | v0.9 Draft |  |
 | UC-14 | Respond to Data Verification Request | F-03 | Must | AD-UC-14.md | v1.1 Draft |  |
-| UC-15 | Review and Approve Blood Forecast | F-03 | Must | AD-UC-15.md | v1.2 Draft |  |
+| UC-15 | Review and Approve Blood Forecast | F-03 | Must | AD-UC-15.md | v1.3 Draft |  |
 | UC-16 | View Validated Blood Forecast | F-03 | Must | not needed |  | Single display step |
 | UC-17 | Synchronise NBC Inventory | F-02 | Must | AD-UC-17.md | v0.5 Draft |  |
 

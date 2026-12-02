@@ -14,7 +14,7 @@
 | Failure end state(s) | BMS returns an error, invalid data or no reply within the timeout: the previous snapshot stays unchanged, the failure is logged and the threshold check does not run |
 | FRs covered | `FR-02-05` · cross-reference `FR-02-04` (call step to AD-UC-11) |
 | Business rules applied | None with a BR ID. Assumption: UC-17 only reads from BMS and never writes back (reservations belong to UC-08) |
-| Version / status | v0.5 · Draft (02/12/2026: template format; primary actor is Time; stale-inventory label as default for open question 4) |
+| Version / status | v0.5 · Draft (02/12/2026: template format; primary actor is Time; short guards so labels do not overlap; stale-inventory label as default for open question 4) |
 | Author | Lê Thanh Nga (Project Brief) |
 
 ## 1. Diagram
@@ -27,17 +27,17 @@ swimlane-beta TB
     t1@{ shape: hourglass }
     s1("Request latest NBC inventory (FR-02-05)")
     d0{"Valid inventory<br>data received?"}
+    s4("Keep previous snapshot and log the failure (FR-02-05)")
     s2("Update inventory snapshot with source timestamp (FR-02-05)")
     s3("Check thresholds and create alerts (FR-02-04, AD-UC-11)")
-    s4("Keep previous snapshot and log the failure (FR-02-05)")
     stop@{ shape: fr-circ }
   end
   subgraph BMS["Blood Management Software"]
     b1("Return latest inventory and source timestamp, or an error (FR-02-05)")
   end
-  t1 -->|"every N min (configurable)"| s1 --> b1 --> d0
+  t1 -->|"every N min"| s1 --> b1 --> d0
+  d0 -->|"[no]"| s4 --> stop
   d0 -->|"[yes]"| s2 --> s3 --> stop
-  d0 -->|"[no: error, invalid data or no reply in time]"| s4 --> stop
 ```
 
 &nbsp;
@@ -46,7 +46,8 @@ Reading notes:
 
 - **Started by time, not by a person.** The time event `t1` starts each run; BMS is a lane because it answers the request. Each run is one activity: the next run starts again at `t1`.
 - **One end node.** Both paths end at the single activity final `stop`. Several flows may enter an activity final; it is not an action.
-- **No reply in time counts as an error.** NBSP stops waiting after the configured BMS timeout and takes the `[no]` branch (open question 3).
+- **`[no]` covers three cases:** BMS returns an error, the data is invalid, or BMS does not reply within the configured timeout (NBSP stops waiting and treats it as an error, open question 3). The guard is kept short so the labels do not overlap.
+- **`every N min`**: the interval is configurable (open question 1).
 - **Invalid data** means negative or non-integer units, or an unknown blood type (open question 2). One invalid row rejects the whole reply, so the snapshot is never half updated.
 - **`s3` is a call step.** The comparison with the thresholds and the alert are drawn in AD-UC-11, not copied here.
 - **Not drawn: stale inventory.** While runs fail, no threshold check runs, so no below-threshold alert can be raised. S-F02-02 and S-F03-05 therefore label the inventory "Dữ liệu chưa cập nhật" when the last valid sync is older than the stale limit (open question 4).
@@ -68,9 +69,9 @@ Reading notes:
 | Branch | Given | When | Then |
 | :---- | :---- | :---- | :---- |
 | d0 [yes] | BMS returns O- = 45 units with source timestamp 2026-10-31 08:00 | The scheduled sync runs | The snapshot is updated with timestamp 08:00 and the threshold check starts (AD-UC-11) |
-| d0 [no: error, invalid data or no reply in time] (invalid data) | The snapshot holds O- = 45 units from 07:45; BMS returns O- = -5 units | The scheduled sync runs | The snapshot still shows O- = 45 units at 07:45, the failure is logged and no threshold check runs |
-| d0 [no: error, invalid data or no reply in time] (error) | The snapshot holds O- = 45 units from 07:45; BMS returns an error | The scheduled sync runs | The snapshot is unchanged, the failure is logged and no threshold check runs |
-| d0 [no: error, invalid data or no reply in time] (timeout) | The snapshot holds O- = 45 units from 07:45; BMS does not answer within the configured timeout | The scheduled sync runs | The snapshot is unchanged, the failure is logged and no threshold check runs; after the stale limit S-F02-02 shows "Dữ liệu chưa cập nhật" |
+| d0 [no] (invalid data) | The snapshot holds O- = 45 units from 07:45; BMS returns O- = -5 units | The scheduled sync runs | The snapshot still shows O- = 45 units at 07:45, the failure is logged and no threshold check runs |
+| d0 [no] (error) | The snapshot holds O- = 45 units from 07:45; BMS returns an error | The scheduled sync runs | The snapshot is unchanged, the failure is logged and no threshold check runs |
+| d0 [no] (timeout) | The snapshot holds O- = 45 units from 07:45; BMS does not answer within the configured timeout | The scheduled sync runs | The snapshot is unchanged, the failure is logged and no threshold check runs; after the stale limit S-F02-02 shows "Dữ liệu chưa cập nhật" |
 
 ## 4. Object states used
 
@@ -106,4 +107,4 @@ Reading notes:
 | Every system action cites an FR | Pass (s3 is a call step to AD-UC-11, FR-02-04) | | |
 | Every FR of UC-17 appears in the diagram | Pass (1 of 1: FR-02-05) | | |
 | Lane names match the Context Diagram | Pass (NBSP, Blood Management Software) | | |
-| AI critic prompt run, findings resolved or logged | Pass, 3 findings: primary actor was BMS instead of Time → fixed; timeout not named in the guard → fixed; stale inventory after repeated failures → open question 4 | | |
+| AI critic prompt run, findings resolved or logged | Pass, 3 findings: primary actor was BMS instead of Time → fixed; timeout not named → reading note on `[no]`; stale inventory after repeated failures → open question 4 | | |
