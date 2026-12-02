@@ -7,7 +7,7 @@
 | Feature | `F-02 Inventory Monitoring & Usage` |
 | Primary actor | NBC Blood Storage and Distribution Department and NBC Operations (receive the alert, FR-02-04). The flow is called at the end of AD-UC-17, after each synchronisation |
 | Lanes | NBSP · NBC Blood Storage and Distribution Department · NBC Operations |
-| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3, UC-11 follows UC-17) · Sequence: `SD-UC-11` v2 · W1 row FR-02-04 (EARS v2, approved 2026-11-01) · Decisions of 2026-11-06 |
+| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3, UC-11 follows UC-17) · Sequence: `SD-UC-11` v2.1 · W1 row FR-02-04 (EARS v2, approved 2026-11-01) · Decisions of 2026-11-06 |
 | Trigger | A synchronisation has just updated the NBC inventory snapshot (end of AD-UC-17) |
 | Preconditions | The snapshot is updated. A threshold exists for each blood type: the values are loaded when the system is deployed and are not changed in release 1 (decided 2026-11-06) |
 | Success end state | For every blood type that has just fallen below its threshold, an Open alert exists and the Dept and NBC Operations are notified (in-app badge and email, FR-02-04); alerts whose stock is back at or above the threshold are Resolved |
@@ -118,5 +118,5 @@ Reading notes:
 | Every system action cites an FR | Pass on reading |  |  |
 | Every FR of this use case appears in the diagram | 1 of 1 |  |  |
 | Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass after rename 2026-11-06 (confirm the UC list text) |  |  |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-11 v2: two recipients; alt "below threshold and no Open alert" = d1; resolve step = s0) |  |  |
+| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-11 v2.1: two recipients; alt "below threshold and no Open alert" = d1; resolve step = s0) |  |  |
 | AI critic prompt run, findings resolved or logged as open questions | To be run by the author |  |  |

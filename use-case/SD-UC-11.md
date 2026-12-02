@@ -6,10 +6,10 @@
 | Use case | UC-11 |
 | Feature | F-02 |
 | Recipients | NBC Blood Storage and Distribution Department; NBC Operations |
-| Trigger | Successful inventory synchronisation (UC-17) |
+| Trigger | The Scheduler starts the threshold check after each valid inventory synchronisation (UC-17; architecture SF-15, ADR-004) |
 | Function trace | FR-02-04; dependency FR-02-05 |
 | Screen | No dedicated screen; UC-09 / S-F02-02 is a separate follow-up action |
-| Version | v2 (02/12/2026: loop over blood types; compare before resolve; thresholds loaded at deployment; aligned with AD-UC-11 v1.1) |
+| Version | v2.1 (02/12/2026: trigger lifeline is the NBSP Scheduler, as in SD-UC-17; earlier v2: loop over blood types, compare before resolve, thresholds loaded at deployment, aligned with AD-UC-11 v1.1) |
 | Status | Draft; review before implementation |
 
 ## Sequence Diagram
@@ -17,13 +17,13 @@
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Sync as UC-17 Inventory Synchronisation
+    participant SCH as NBSP Scheduler
     participant NBSP as NBSP Backend
     participant DB as NBSP Database
     actor Dept as NBC Blood Storage and Distribution Department
     actor Ops as NBC Operations
 
-    Sync->>NBSP: Trigger threshold check after successful synchronisation
+    SCH->>NBSP: Start threshold check after a valid synchronisation (UC-17)
     NBSP->>DB: Retrieve latest NBC stock snapshot
     DB-->>NBSP: Return current stock by blood type
     loop Each blood type
@@ -56,4 +56,6 @@ The UC-11 Sequence Diagram illustrates the automated process for detecting and n
 
 - Matches AD-UC-11 v1.1 and W1 FR-02-04: UC-17 is the upstream trigger; both the Department and NBC Operations receive the alert; thresholds are loaded at deployment; UC-11 has no screen of its own.
 - Channel: in-app badge and banner on S-F02-02 plus email (ADR-006). One alert per episode (FR-02-04). No acknowledgement or alert-centre screen.
-- The UC-17 lifeline denotes a logical upstream process rather than a new external system or deployable service.
+- The NBSP Scheduler starts the threshold check after each valid synchronisation (architecture SF-15, ADR-004), the same lifeline as in SD-UC-17. UC-17 itself is not a lifeline: it is the use case that ends just before this one.
+- Email is not drawn as a separate lifeline: the notification arrows go straight to the recipients and the channel (in-app badge and email) is written on them (ADR-006), as in SD-UC-13 and SD-UC-14. The Email service is not yet on the Context Diagram v4.1 (architecture open point 9).
+- NBSP Backend is one analysis-level lifeline, as in every other SD; splitting it into the modules of the physical design (Inventory service, Notification adapter) is architecture open point 12.

@@ -101,7 +101,7 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 | UC-08 Approve & Dispatch Blood Order | [SD-UC-08](SD-UC-08.md) | Done (decline branch kept: Not approved, FR-01-09; actor renamed) |
 | UC-09 View Inventory Dashboard | [SD-UC-09](SD-UC-09.md) | Done (header fixed; actor renamed) |
 | UC-10 View Near-Expiry Blood Units | [SD-UC-10](SD-UC-10.md) | Done (header and FR fixed; actor renamed) |
-| UC-11 Receive Below-Threshold Alert | [SD-UC-11](SD-UC-11.md) | Done (v2 02/12: loop over blood types, resolve branch; aligned with AD-UC-11 v1.1) |
+| UC-11 Receive Below-Threshold Alert | [SD-UC-11](SD-UC-11.md) | Done (v2.1 02/12: loop over blood types, resolve branch, Scheduler lifeline; aligned with AD-UC-11 v1.1) |
 | UC-12 Sign in with NBC account | [SD-UC-12](SD-UC-12.md) | Reconstructed draft, review |
 | UC-13 Validate Clinical Demand Data | [SD-UC-13](SD-UC-13.md) | Done (v2 02/12: redrawn to match AD-UC-13 v0.9) |
 | UC-14 Respond to Data Verification Request | [SD-UC-14](SD-UC-14.md) | Done (v2 02/12: input check, one result notification; aligned with AD-UC-14 v1.1) |
