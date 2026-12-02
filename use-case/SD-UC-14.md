@@ -17,7 +17,7 @@ sequenceDiagram
     actor FA as NBC Forecasting Analyst
 
     Note over B,D: UC-13 created the request (Open), the response deadline starts
-    alt Hospital responds before the deadline
+    alt Hospital opens the request before the deadline
         HS->>P: Open verification request (email link or menu)
         P->>B: Get request
         B->>D: Query request, flagged record, reason and analyst note

@@ -132,7 +132,7 @@ Reading notes:
 | Every system action cites an FR | Pass on reading | | |
 | Every FR of this use case appears in the diagram | 2 of 2 (FR-03-04, FR-04-04) | | |
 | Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass (Hospital Staff, NBSP; the Analyst only receives the notification of s3) | | |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-14 v2: alt "responds before the deadline" / "deadline passes" = s2 path / t1 path; inner alt "missing value or note" / "complete" = d2; one result notification = s3) | | |
+| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-14 v2: alt "opens the request before the deadline" / "deadline passes" = s2 path / t1 path; inner alt "missing value or note" / "complete" = d2; one result notification = s3) | | |
 | AI critic prompt run, findings resolved or logged as open questions | To be run by the author | | |
 
 ---

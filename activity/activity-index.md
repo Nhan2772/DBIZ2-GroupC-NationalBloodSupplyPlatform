@@ -55,3 +55,5 @@ Object state lists collected from all diagrams (copy into the data model in DBIZ
 | Verification request | Open, Responded, Overdue |
 | Forecast | Draft, Approved, Rejected, Published |
 | User account | Active, Locked |
+| Alert | Open, Resolved |
+| Demand period | Finalised |
