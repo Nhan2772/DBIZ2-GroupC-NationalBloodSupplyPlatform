@@ -15,7 +15,7 @@
 | FRs covered | `FR-02-04` |
 | Business rules applied | None with a BR ID. Assumptions: thresholds are fixed values loaded at deployment (no screen and no use case to configure them); alerts are informational only, allocation is manual via UC-07 and UC-08 |
 | Version / status | v1.1 · Draft (02/12/2026: compare before resolve; fork closed by a join; one end node; node trace, states, tests and verification log aligned with SD-UC-11 v2.1) |
-| Author | Lê Thanh Nga (UC-11 owner in W0) |
+| Author | Phung Duc Minh (UC-11 owner in W0) |
 
 ## 1\. Diagram
 
