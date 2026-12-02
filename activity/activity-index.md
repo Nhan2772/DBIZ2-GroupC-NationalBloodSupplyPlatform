@@ -23,7 +23,7 @@ covers two use cases.
 
 | Use case | Name | Feature | Priority | Activity diagram | Status | Reason if not needed |
 |---|---|---|---|---|---|---|
-| UC-01 | Request Blood Provision | F-01 | Must | AD-UC-01.md | v0.4 Draft |  |
+| UC-01 | Request Blood Provision | F-01 | Must | AD-UC-01.md | v0.5 Draft |  |
 | UC-02 | View Shipment Details | F-01 | Must | not needed |  | Read-only display; no decision, one lane |
 | UC-03 | Confirm Blood Received | F-01 | Must | AD-UC-03.md | v0.2 Draft |  |
 | UC-04 | Record Blood Usage | F-02 | Must | AD-UC-04.md | v0.2 Draft |  |

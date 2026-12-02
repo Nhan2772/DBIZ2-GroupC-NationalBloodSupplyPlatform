@@ -14,7 +14,7 @@
 | Failure end state(s) | None in this flow: invalid input is rejected with reasons and the flow returns to validation until the input is valid. Abandoning the request is not modeled (no FR covers it). |
 | FRs covered | `FR-01-01` · `FR-01-06` |
 | Business rules applied | BR-01 (valid blood type, blood product, urgency, quantity), BR-10 (needed-by date and time, contact name and phone, optional reason) |
-| Version / status | v0.4 · Draft |
+| Version / status | v0.5 · Draft (02/12/2026: s3 note, the queue reads Pending requests) |
 | Author | Vu Thanh Nhan |
 
 ## 1. Diagram
@@ -43,9 +43,10 @@ swimlane-beta TB
 
 Reading notes:
 
-- The invalid-input branch is approved as FR-01-06 (W1). The loop is drawn as option B of Q1.
+- The invalid-input branch is FR-01-06 (W1): Hospital Staff correct and resubmit.
 - `m1` is a merge. The first submission and every resubmission enter validation through it, so the loop returns through a merge and `s1` has one incoming flow.
 - Valid values are defined by BR-01 (blood type, product, urgency, quantity) and BR-10 (needed-by, contact, reason), so `d1` traces to both.
+- `s2` and `s3` are one save: the request enters the NBC request queue because it is stored with status Pending. There is no separate queue record; the queue (UC-07, FR-01-02) reads Pending requests (SD-UC-01).
 
 ## 2. Node trace
 
@@ -57,7 +58,7 @@ Reading notes:
 | s4 | Action | Reject request and show the reason for each invalid field | FR-01-06 |
 | s2 | Action | Create Pending blood request | FR-01-01 |
 | o1 | Object node | Blood request [Pending] | FR-01-01 |
-| s3 | Action | Place request in NBC request queue | FR-01-01 |
+| s3 | Action | Place request in NBC request queue | FR-01-01 (same save as s2: the queue reads Pending requests) |
 
 ## 3. Branches and acceptance tests
 

@@ -39,7 +39,7 @@
 | L3 ID | L2 ID | Layer | L3 work item | Size | Base hours | EARS precise? | Hidden work? |
 |---|---|---|---|---|---|---|---|
 | FR-01-01-FE | FR-01-01 | FE | Portal form for blood product, blood type, quantity, urgency, needed-by, contact and submit action | M | 8 | Yes | No |
-| FR-01-01-BE | FR-01-01 | BE | Validate request payload (blood product, blood type, quantity, urgency, needed-by, contact); create Pending request and queue record | M | 8 | Yes | No |
+| FR-01-01-BE | FR-01-01 | BE | Validate request payload (blood product, blood type, quantity, urgency, needed-by, contact); create Pending request (the NBC queue reads Pending requests, no separate queue record) | M | 8 | Yes | No |
 | FR-01-02-FE | FR-01-02 | FE | NBC request-queue screen with urgency/status display | S | 4 | Yes | No |
 | FR-01-02-BE | FR-01-02 | BE | Authorised pending-request query and urgency/submission-time ordering | M | 8 | Yes | No |
 | FR-01-03-FE | FR-01-03 | FE | Approve-and-dispatch screen for FEFO unit selection, ETA and validation feedback | M | 8 | Yes | No |
