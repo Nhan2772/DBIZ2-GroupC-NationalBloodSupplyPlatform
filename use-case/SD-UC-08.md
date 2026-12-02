@@ -1,98 +1,107 @@
-# Sequence Diagram: SD-UC-08 Review and process blood request
- 
+# Sequence Diagram: SD-UC-08 Approve & Dispatch Blood Order
+
 | Field | Value |
 |---|---|
-| Use case | UC-08 Review and process blood request |
-| Version | v3 (21/11/2026: separate branch for a Blood Management Software that does not answer or errors; refusal and save failure kept) |
+| Use case | UC-08 Approve & Dispatch Blood Order |
+| Activity diagram | [AD-UC-08](../activity/AD-UC-08.md) v0.7.1 |
+| Version | v4 (02/12/2026: redone to match AD-UC-08 v0.7. The stock is read from the Blood Management Software before the Dept decides; one single approve & dispatch action; a shortage ends in `Not approved` with reason "No eligible stock"; the error cases of FR-01-03 (AD open question 1) are drawn here) |
 | FRs | FR-01-03, FR-01-08, FR-01-09 |
 | Rules | BR-02, BR-04, BR-09; ADR-003 |
-| Screen | S-F01-04 |
- 
+| Screens | S-F01-01 (hospital request), S-F01-03 → S-F01-04 (Dept), S-F01-02 (hospital view of the request) |
+
 ```mermaid
 sequenceDiagram
   autonumber
+  actor H as Hospital Staff
   actor D as NBC Blood Storage and Distribution Department
   participant W as NBSP Web App
   participant BE as NBSP Backend
   participant DB as NBSP Database
   participant BMS as Blood Management Software
- 
-  D->>W: Open pending blood request
-  activate W
-  W->>BE: Get request details and eligible units
-  activate BE
-  BE->>DB: Query request status and stock snapshot
-  activate DB
-  DB-->>BE: Request details and eligible units with expiry dates
-  deactivate DB
-  BE->>BE: Pre-select units by FEFO (earliest expiry first)
-  BE-->>W: Request details, eligible units and FEFO pre-selection
-  deactivate BE
-  W-->>D: Display request with pre-selected units
- 
-  alt Not approve request (FR-01-09)
-    D->>W: Choose Not approve request and select reason from list
-    W->>BE: Submit Not approved decision and reason
-    activate BE
-    BE->>DB: Save status Not approved and reason
-    activate DB
-    DB-->>BE: Decision saved
-    deactivate DB
-    BE-->>W: Not approved confirmation
-    deactivate BE
-    W-->>D: Display request as Not approved
-    Note over W,DB: Final state Not approved. Hospital sees the status and the reason.
-  else Dispatch request (FR-01-03)
-    D->>W: Keep or adjust selected units, enter ETA, confirm dispatch
-    W->>BE: Submit dispatch with selected units, ETA and idempotency key
-    activate BE
-    Note over W,BE: Same idempotency key returns the first result, no second dispatch
-    BE->>DB: Revalidate request status and selected units
-    activate DB
-    DB-->>BE: Validation result
-    deactivate DB
-    alt Request no longer valid (not Pending)
-      BE-->>W: Reject dispatch, request no longer valid
-      W-->>D: Display request no longer valid message
-    else Insufficient eligible units (FR-01-08)
-      BE-->>W: Reject dispatch and report stock shortage
-      W-->>D: Display shortage reason
-    else Request valid and stock sufficient
-      BE->>BMS: Reserve selected units (one attempt, timeout 10 s, ADR-003)
+
+  Note over H,DB: Request stored as Pending and shown in the Dept request queue (UC-07)
+
+  D->>W: Open pending request and ask to view available blood (a1)
+  W->>BE: Get request details and available units
+  BE->>DB: Read request (blood group, quantity, status)
+  DB-->>BE: Request details, status Pending
+  BE->>BMS: Get available units for the blood group (s1, FR-01-03, timeout 10 s)
+
+  alt BMS does not answer in time or returns an error (FR-01-03)
+    Note over BE,BMS: No reply within the time limit counts as an error
+    BE-->>W: Stock service unavailable
+    W-->>D: Display stock service unavailable, request stays Pending, try again later
+  else BMS returns the available units
+    BMS-->>BE: Available units with expiry dates (b1)
+    BE->>BE: Compare available units with requested quantity (d1, FR-01-08, BR-04)
+
+    alt d1 not enough: available units less than requested quantity
+      BE-->>W: Request details and shortage
+      W-->>D: Display shortage and the Not approve action
+      D->>W: Confirm Not approve, reason No eligible stock preselected (a3, BR-02)
+      W->>BE: Submit Not approved with reason No eligible stock
+      BE->>DB: Save status Not approved and reason (s3, FR-01-08, FR-01-09)
+      DB-->>BE: Status Not approved saved (o2)
+      BE-->>W: Not approved confirmation
+      W-->>D: Display success state Not approved
+      H->>W: Open the request (S-F01-02)
+      W-->>H: Status Not approved with reason No eligible stock
+      Note over H,DB: End state Not approved (failure end state of AD-UC-08)
+
+    else d1 enough: available units at least the requested quantity
+      BE-->>W: Request details and available units
+      W-->>D: Display available units
+      D->>W: Select units, enter ETA, confirm approve & dispatch (a2)
+      Note over D,BE: Web App blocks the submit until the selected units equal the requested quantity (BR-04) and the ETA is in the future (AD open question 3)
+      W->>BE: Submit approve & dispatch with selected units, ETA and idempotency key
+      Note over W,BE: Same idempotency key returns the first result, no second dispatch
+      BE->>BMS: Reserve selected units (ADR-003, timeout 10 s)
+
       alt BMS does not answer in time or returns an error (FR-01-03)
-        Note over BE,BMS: No reply within the time limit counts as an error
-        BE-->>W: Block dispatch, stock service unavailable, nothing reserved
-        W-->>D: Display that the stock service is unavailable, request stays Pending, try again later
-      else Reservation refused, units no longer available (FR-01-08)
-        BMS-->>BE: Units unavailable for reservation
-        BE-->>W: Reject dispatch and report reservation conflict
-        W-->>D: Display shortage or reservation conflict, reselect units
+        BE-->>W: Stock service unavailable, nothing reserved
+        W-->>D: Display stock service unavailable, request stays Pending, try again later
+      else Unit taken before saving: reservation refused (FR-01-03)
+        BMS-->>BE: Selected units no longer available
+        BE-->>W: Reservation refused, nothing reserved
+        W-->>D: Display units no longer available, request stays Pending, view available blood again
       else Reservation successful
-        BMS-->>BE: Reserved units and expiry dates
-        BE->>DB: Save shipment, ETA and status Dispatched
-        activate DB
-        alt Save failed (FR-01-03)
+        BMS-->>BE: Units reserved
+        BE->>DB: Save shipment details (units, expiry dates, ETA) and status Dispatched (s2, FR-01-03)
+
+        alt Shipment not saved (FR-01-03)
           DB-->>BE: Save error
-          BE->>BMS: Release reserved units
-          BMS-->>BE: Reservation released
+          BE->>BMS: Cancel reservation (ADR-003)
+          BMS-->>BE: Reservation cancelled
           BE-->>W: Dispatch failed, no units held
-          W-->>D: Display error, request stays Pending, ask to retry
-        else Save successful
-          DB-->>BE: Shipment and status saved
+          W-->>D: Display error, request stays Pending, try again
+        else Shipment saved
+          DB-->>BE: Shipment saved, status Dispatched (o1)
           BE-->>W: Dispatch confirmation
-          W-->>D: Display dispatch confirmation
+          W-->>D: Display success state Dispatched
+          H->>W: Open the request (S-F01-02)
+          W-->>H: Status Dispatched with shipment details (units, expiry dates, ETA)
+          H->>W: Confirm blood received (h2, detailed in AD-UC-03)
+          Note over H,DB: End state Dispatched (success end state of AD-UC-08), then Received in AD-UC-03
         end
-        deactivate DB
       end
     end
-    deactivate BE
   end
-  deactivate W
 ```
- 
+
 Notes:
- 
-- The alt branches match the decisions of [AD-UC-08](../activity/AD-UC-08.md) v0.6: "Not approve" = d0, "request no longer valid" = d2, "insufficient units" = d1, "BMS not answering" = d3 [service unavailable or error], "reservation refused" = d3 [units refused], "Save failed" = d4 [save failed].
-- In every error branch the request stays Pending and no unit stays reserved. The only branch that changes the request to a final state without dispatch is Not approved (FR-01-09).
-- The screen states are described in S-F01-04 v2.1 (section 4): one error state for each failure branch.
- 
+
+- The flow follows [AD-UC-08](../activity/AD-UC-08.md) v0.7 node by node (table below). The stock is
+  read from the Blood Management Software **before** the Dept staff decides, as in AD s1 → b1 → d1.
+- **One approval only.** Approve, unit selection, ETA and dispatch are one action (a2). There is no
+  `Approved` state: the request goes from `Pending` to `Dispatched`.
+- **Shortage = Not approved.** When the Blood Management Software reports fewer available units than
+  requested (d1 not enough), the Dept staff confirms Not approved with reason "No eligible stock"
+  (BR-02). This is the only path that ends in `Not approved` (AD open question 2: default applied).
+- **No partial dispatch (BR-04):** the selected units must equal the requested quantity.
+- **Error cases of FR-01-03** (AD open question 1: stock service unavailable, unit taken before saving,
+  shipment not saved with cancellation of the reservation, ADR-003) are drawn only here. In every error
+  branch the request stays `Pending` and no unit stays reserved. They add no state and no decision to
+  the AD flow.
+- The reservation (step "Reserve selected units") is the technical part of AD node s2: it is how NBSP
+  tells the Blood Management Software that the units are taken before the shipment is saved.
+
