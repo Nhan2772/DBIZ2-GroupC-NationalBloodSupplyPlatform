@@ -61,8 +61,7 @@ Reading notes:
 - If the blood is not enough, the Dept staff confirms Not approved with reason "No eligible stock"
   (a3, BR-02). The hospital sees the reason on S-F01-02.
 - No partial dispatch (BR-04): the selected units must equal the requested quantity.
-- This is the short flow. The error cases of FR-01-03 (stock service unavailable, unit taken
-  before saving, shipment not saved) are not drawn; see open question 1.
+- This is the short flow. The error cases of FR-01-03 (stock service unavailable, shipment not saved) are not drawn; see open question 1.
 
 ## 2. Node trace
 
@@ -112,7 +111,7 @@ everywhere.
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: W1 FR-01-03 has IF clauses for the stock service unavailable, a unit taken before saving, and the shipment not saved (with cancellation of the reservation, ADR-003). Is the short flow accepted, with these cases left to SD-UC-08?] To: team | Yes | Not drawn |
+| 1 | [NEEDS CLARIFICATION: W1 FR-01-03 has IF clauses for the stock service unavailable, a unit taken before saving, and the shipment not saved. Is the short flow accepted, with these cases left to SD-UC-08?] To: team | Yes | Not drawn |
 | 2 | [NEEDS CLARIFICATION: BR-02 also allows Not approved for other reasons (Request data incorrect, Cancelled by hospital, Other). Can the Dept not approve a request when the blood is enough?] To: team | No | Not drawn; Not approved only after a shortage |
 | 3 | [NEEDS CLARIFICATION: ETA rules (not in the past?)] To: client | No | ETA must be in the future |
 | 4 | [NEEDS CLARIFICATION: which use case and FR cover the hospital's submission of the blood request list (h1), and which screen ID?] To: team | No | Drawn as the starting point only; detailed in the hospital's use case |
