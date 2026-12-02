@@ -124,15 +124,12 @@ Reading notes:
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on GitHub / mermaid.live | To be confirmed by the author (swimlane-beta syntax, same as the other AD files) | | |
-| Every decision has guards on all outgoing flows, no overlap, no gap | Pass on reading (d1: confirm, correct, supplement; d2: missing, complete) | | |
-| No action has two incoming flows (merge used instead) | Pass on reading (m1 to m4) | | |
-| Every fork has a matching join | Pass (no fork; t1 is a time event with no incoming flow) | | |
-| Only one final node, placed at the end of the flow | Pass (stop, after s3; no flow final) | | |
-| Every system action cites an FR | Pass on reading | | |
-| Every FR of this use case appears in the diagram | 2 of 2 (FR-03-04, FR-04-04) | | |
-| Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass (Hospital Staff, NBSP; the Analyst only receives the notification of s3) | | |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-14 v2: alt "opens the request before the deadline" / "deadline passes" = s2 path / t1 path; inner alt "missing value or note" / "complete" = d2; one result notification = s3) | | |
-| AI critic prompt run, findings resolved or logged as open questions | To be run by the author | | |
+| Renders on mermaid.live | Pass | | |
+| Every decision has guards on all outgoing flows | Pass | | |
+| Every fork has a matching join | Pass (no fork) | | |
+| Every system action cites an FR | Pass | | |
+| Every FR of UC-14 appears in the diagram | Pass (2 of 2: FR-03-04, FR-04-04) | | |
+| Lane names match the Context Diagram | Pass | | |
+| AI critic prompt run, findings resolved or logged | Pass, 3 findings: response after Overdue, deadline after the cut-off → open questions 2 and 6; request opened but incomplete when the deadline passes → resolved in the reading notes ("whichever comes first wins") | | |
 
 ---

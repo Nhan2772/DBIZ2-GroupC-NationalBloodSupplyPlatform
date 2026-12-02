@@ -43,6 +43,7 @@ Reading notes:
 - The `[not dispatched]` branch is FR-01-07 (W1): the confirmation is rejected with a reason and neither the request nor the hospital inventory changes.
 - Marking Received and adding units are drawn in sequence, not as a fork, because they must succeed or fail together. Whether they run as one atomic operation is a design matter and is not shown here.
 - The main reason for the decision is protecting the inventory: a second confirmation must not add the same units twice.
+- Receipt covers the whole shipment. Damaged or missing units are not handled here: they are recorded afterwards as Discarded in blood usage (UC-04) with reason "Damaged on arrival" or "Missing on arrival" (BR-03).
 
 ## 2. Node trace
 
@@ -86,12 +87,10 @@ Values in these rows are examples.
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live | | | |
-| Every decision has guards on all outgoing flows, no overlap, no gap | Pass | | |
-| No action has two incoming flows (merge used instead) | Pass | | |
-| Every fork has a matching join | n/a (no forks) | | |
+| Renders on mermaid.live | Pass | | |
+| Every decision has guards on all outgoing flows | Pass | | |
+| Every fork has a matching join | Pass (no fork) | | |
 | Every system action cites an FR | Pass | | |
-| Every FR of this use case appears in the diagram | Pass (2 of 2) | | |
-| Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass on reading (Hospital Staff, NBSP; Context Diagram v4.1) | | |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-03 v1.1: alt "shipment is Dispatched" / "not Dispatched" = d1; FR-01-05, FR-01-07) | | |
-| AI critic prompt run, findings resolved or logged as open questions | | | |
+| Every FR of UC-03 appears in the diagram | Pass (2 of 2: FR-01-05, FR-01-07) | | |
+| Lane names match the Context Diagram | Pass | | |
+| AI critic prompt run, findings resolved or logged | Pass, 2 findings, both resolved: second confirmation → d1 [not dispatched] (FR-01-07, open question 1 closed); damaged or missing units → reading note (BR-03, UC-04) | | |

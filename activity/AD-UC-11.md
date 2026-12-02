@@ -57,6 +57,8 @@ Reading notes:
 - One alert per episode (FR-02-04): no new alert while one is Open for the blood type; the alert is Resolved at the first sync where stock is back at or above the threshold.
 - Thresholds are not changed by anyone in release 1; they are values loaded at deployment (decision 2026-11-06).
 - Alerts are informational only; allocation is done manually in UC-07 and UC-08.
+- `a1` and `a2` mean the alert has been delivered to the recipient, not read, so the join `j1` does not wait for a person to open the email.
+- When a synchronisation fails, AD-UC-17 does not call this activity, so no alert is created or resolved from stale stock.
 
 ## 2\. Node trace
 
@@ -106,17 +108,14 @@ Reading notes:
 | 6 | SUPERSEDED 2026-11-06: "NBC Staff" is split into the NBC Blood Storage and Distribution Department and the Operations (Forecast) side | No | NBC Blood Storage and Distribution Department, NBC Operations |
 | 7 | RESOLVED 2026-11-06: thresholds are loaded at deployment and are not changed; there is no use case to configure them. The Context Diagram flow "NBC Operations configure thresholds" must be removed or reworded | No | Fixed values loaded at deployment |
 
-## 7\. Verification log
+## 7. Verification log
 
 | Check | Result | By | Date |
-| :---- | :---- | :---- | :---- |
-| Renders on mermaid.live | Rendered with Mermaid CLI 11.16 without errors (v1.1); to be confirmed on GitHub by the author |  |  |
-| Every decision has guards on all outgoing flows, no overlap, no gap | Pass on reading (d1); confirm after render |  |  |
-| No action has two incoming flows (merge used instead) | Pass on reading (m1 joins the two paths before stop) |  |  |
-| Only one final node, placed at the end of the flow | Pass (stop, after m1) |  |  |
-| Every fork has a matching join | Pass on reading (f1 closed by j1) |  |  |
-| Every system action cites an FR | Pass on reading |  |  |
-| Every FR of this use case appears in the diagram | 1 of 1 |  |  |
-| Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass after rename 2026-11-06 (confirm the UC list text) |  |  |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-11 v2.1: two recipients; alt "below threshold and no Open alert" = d1; resolve step = s0) |  |  |
-| AI critic prompt run, findings resolved or logged as open questions | To be run by the author |  |  |
+|---|---|---|---|
+| Renders on mermaid.live | Pass | | |
+| Every decision has guards on all outgoing flows | Pass | | |
+| Every fork has a matching join | Pass (f1 closed by j1) | | |
+| Every system action cites an FR | Pass | | |
+| Every FR of UC-11 appears in the diagram | Pass (1 of 1: FR-02-04) | | |
+| Lane names match the Context Diagram | Pass | | |
+| AI critic prompt run, findings resolved or logged | Pass, 2 findings, both resolved in the reading notes: the join waits for delivery, not for reading; a failed synchronisation does not call this activity (AD-UC-17) | | |

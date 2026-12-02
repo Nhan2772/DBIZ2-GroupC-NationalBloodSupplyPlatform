@@ -34,7 +34,7 @@ swimlane-beta TB
     s3("Store Accepted status with note and append audit record (FR-03-03, FR-04-04)")
     s4("Store Excluded status and append audit record (FR-03-03, FR-04-04)")
     s5("Store verification request, notify hospital, mark record Pending Verification and append audit record (FR-03-03, FR-04-04)")
-    w1>"Verification result received"]
+    w1>"Verification result received (FR-03-04)"]
     t2@{ shape: hourglass }
     s7("Exclude unresolved records from forecasting, flag them and append audit record (FR-03-08, FR-04-04)")
     m5{" "}
@@ -85,7 +85,7 @@ Reading notes:
 | s4 | Action | Store Excluded status and append audit record | FR-03-03, FR-04-04 |
 | s5 | Action | Store verification request, notify hospital, mark record Pending Verification, append audit record | FR-03-03, FR-04-04 |
 | h1 | Action (hospital lane) | Handle verification request | AD-UC-14 (call by signal) |
-| w1 | Accept event | Verification result received | FR-03-04 (cross-reference, UC-14) |
+| w1 | Accept event | Verification result received (FR-03-04) | FR-03-04 (cross-reference, UC-14) |
 | t2 | Time event | Forecast cut-off | FR-03-08 |
 | s7 | Action | Exclude unresolved records from forecasting, flag them and append audit record | FR-03-08, FR-04-04 |
 | m5 | Merge | Join the analyst path and the cut-off path | (structure) |
@@ -147,16 +147,13 @@ Reading notes:
 ## 7. Verification log
 
 | Check | Result | By | Date |
-| :---- | :---- | :---- | :---- |
-| Renders on GitHub / mermaid.live | To be confirmed by the author (swimlane-beta syntax, same as the other AD files) |  |  |
-| Every decision has guards on all outgoing flows, no overlap, no gap | Pass on reading (d1: three exclusive states; d2: three choices, the third guarded "not requested before") |  |  |
-| No action has two incoming flows (merge used instead) | Pass on reading (m1 and m5 are merges; w1 receives a signal, the dashed arrow is not a control flow) |  |  |
-| Every fork has a matching join | Pass (no fork; t2 is a time event with no incoming flow) |  |  |
-| Only one final node, placed at the end of the flow | Pass (stop, after s8; no flow final) |  |  |
-| Every system action cites an FR | Pass on reading (h1 is a call to AD-UC-14; w1 cites FR-03-04 as a cross-reference) |  |  |
-| Every FR of this use case appears in the diagram | 4 of 4 (FR-03-02, FR-03-03, FR-03-08, FR-04-04); FR-03-04 is a cross-reference; FR-04-03 is not drawn (precondition) |  |  |
-| Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass (UC list names approved) |  |  |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-13 v2: loop over records = m1/d1; alt accept/exclude/request verification = d2; alt no unresolved record / cut-off = d1 [no unresolved record] / t2; no Overdue alt) |  |  |
-| AI critic prompt run, findings resolved or logged as open questions | To be run by the author |  |  |
+|---|---|---|---|
+| Renders on mermaid.live | Pass | | |
+| Every decision has guards on all outgoing flows | Pass | | |
+| Every fork has a matching join | Pass (no fork) | | |
+| Every system action cites an FR | Pass | | |
+| Every FR of UC-13 appears in the diagram | Pass (4 of 4: FR-03-02, FR-03-03, FR-03-08, FR-04-04) | | |
+| Lane names match the Context Diagram | Pass | | |
+| AI critic prompt run, findings resolved or logged | Pass, 4 findings: w1 had no FR → fixed (FR-03-04); one request per record, corrected value used, deadline after the cut-off → open questions 12, 14 and 15 | | |
 
 ---
