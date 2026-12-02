@@ -74,7 +74,8 @@ flowchart LR
 Reading notes:
 
 - Solid line = the actor takes part in the use case. Dashed line = relationship between use cases.
-- **UC-17** is started by time (a scheduler), not by a person. The Blood Management Software (BMS) answers the request. NBSP only reads inventory (FR-02-05). **UC-08** is the only use case that writes to BMS (reserve selected units, FR-01-03). This matches the Context Diagram v4.
+- **UC-17** is started by time (a scheduler), not by a person. The Blood Management Software (BMS) answers the request. NBSP only reads inventory (FR-02-05).
+- **UC-08** reads the available units from BMS (FR-01-03). NBSP never writes to BMS.
 - **UC-11** has no actor trigger: it is called at the end of UC-17 after each valid synchronisation. The recipients are the Dept and NBC Operations (FR-02-04).
 - **UC-14** extends UC-13: it only happens when the Analyst requests verification of a flagged record.
 - **UC-15** is preceded by an automatic background step (FR-03-05, generate draft forecast), which is not a use case and has no actor. The Analyst only reviews and approves the result.
