@@ -9,7 +9,7 @@
 | Feature | F-04 Access & Authorization |
 | Use cases / FRs | UC-06, UC-12 · FR-04-01, FR-04-02 (as in `screen-list.md`); related FR-04-03 · BR-06 |
 | Activity diagrams | None: "not needed" for UC-06 and UC-12 (`usage-flow.md` v2.3; the sign-in is the same in every flow and other ADs only state "signed in" as a precondition) |
-| Sequence diagrams | SD-UC-06 (v2), SD-UC-12 |
+| Sequence diagrams | SD-UC-06 (v2.1), SD-UC-12 |
 | Usage flow | First step of every flow of the four actors (`usage-flow.md` v2.3): UC-06 for Hospital Staff, UC-12 for the NBC actors |
 | Mockup images | `img/s-f04-01-default.png`, `img/s-f04-01-empty.png`, `img/s-f04-01-loading.png`, `img/s-f04-01-error.png`, `img/s-f04-01-error-failed.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
 | Frame size | 1440 × 1024 px, 1× (desktop, UI conventions v2.0 §2.1). All five images have the same size; the content fits the frame |
