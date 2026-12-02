@@ -13,27 +13,41 @@ sequenceDiagram
   autonumber
   actor H as Hospital Staff
   actor D as NBC Blood Storage and Distribution Department
-  participant N as NBSP
+  participant W as NBSP Web App
+  participant BE as NBSP Backend
+  participant DB as NBSP Database
   participant BMS as Blood Management Software
 
-  N-->>D: Show the request as Pending in the request queue (UC-07)
-  D->>N: Open the pending request and ask to view available blood
-  N->>BMS: Ask for the available units (FR-01-03)
-  BMS-->>N: Return the available units (FR-01-03)
-  N->>N: Check if there is enough blood for the requested quantity (FR-01-08, BR-04)
+  W-->>D: Show the request as Pending in the request queue (UC-07)
+  D->>W: Open the pending request and ask to view available blood
+  W->>BE: Get the request and the available units
+  BE->>DB: Read the request (blood group, quantity)
+  DB-->>BE: Request details
+  BE->>BMS: Ask for the available units (FR-01-03)
+  BMS-->>BE: Return the available units (FR-01-03)
+  BE->>BE: Check if there is enough blood for the requested quantity (FR-01-08, BR-04)
 
   alt Enough blood
-    N-->>D: Show the available units
-    D->>N: Approve & dispatch: select the units and enter the ETA
-    N->>N: Save the shipment details and set the request to Dispatched (FR-01-03)
-    N-->>H: Shipment confirmation: units, expiry dates, ETA (UC-02)
-    H->>N: Confirm the blood was received (UC-03)
+    BE-->>W: Available units
+    W-->>D: Show the available units
+    D->>W: Approve & dispatch: select the units and enter the ETA
+    W->>BE: Submit approve & dispatch (selected units, ETA)
+    BE->>DB: Save the shipment details and set the request to Dispatched (FR-01-03)
+    DB-->>BE: Saved
+    BE-->>W: Request Dispatched
+    W-->>H: Shipment confirmation: units, expiry dates, ETA (UC-02)
+    H->>W: Confirm the blood was received (UC-03)
   else Not enough blood
-    N-->>D: Show that the blood is not enough
-    D->>N: Not approve: confirm with reason No eligible stock (BR-02)
-    N->>N: Set the request to Not approved and store the reason (FR-01-08, FR-01-09)
-    N-->>H: Request Not approved with reason No eligible stock (S-F01-02)
+    BE-->>W: Blood not enough
+    W-->>D: Show that the blood is not enough
+    D->>W: Not approve: confirm with reason No eligible stock (BR-02)
+    W->>BE: Submit Not approved with reason No eligible stock
+    BE->>DB: Set the request to Not approved and store the reason (FR-01-08, FR-01-09)
+    DB-->>BE: Saved
+    BE-->>W: Request Not approved
+    W-->>H: Request Not approved with reason No eligible stock (S-F01-02)
   end
+
 ```
 
 Notes:
