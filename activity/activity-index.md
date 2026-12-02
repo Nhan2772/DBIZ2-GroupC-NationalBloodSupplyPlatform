@@ -37,9 +37,9 @@ covers two use cases.
 | UC-12 | Sign in with NBC account | F-04 | Must | not needed |  | Same sign-in for every flow, no business decision |
 | UC-13 | Validate Clinical Demand Data | F-03 | Must | AD-UC-13.md | v0.9 Draft |  |
 | UC-14 | Respond to Data Verification Request | F-03 | Must | AD-UC-14.md | v1.1 Draft |  |
-| UC-15 | Review and Approve Blood Forecast | F-03 | Must | AD-UC-15.md | v1.0 Draft |  |
+| UC-15 | Review and Approve Blood Forecast | F-03 | Must | AD-UC-15.md | v1.2 Draft |  |
 | UC-16 | View Validated Blood Forecast | F-03 | Must | not needed |  | Single display step |
-| UC-17 | Synchronise NBC Inventory | F-02 | Must | AD-UC-17.md | v0.4 Draft |  |
+| UC-17 | Synchronise NBC Inventory | F-02 | Must | AD-UC-17.md | v0.5 Draft |  |
 
 UC-17 is time-triggered and its function FR-02-05 is Must (W1), so it has a diagram.
 
@@ -53,7 +53,8 @@ Object state lists collected from all diagrams (copy into the data model in DBIZ
 | Blood unit | Available, Reserved, Used, Discarded |
 | Demand record | Pending Verification, Accepted, Excluded |
 | Verification request | Open, Responded, Overdue |
-| Forecast | Draft, Approved, Rejected, Published |
+| Forecast item | Draft, Approved, Rejected |
+| Forecast version | Published |
 | User account | Active, Locked |
 | Alert | Open, Resolved |
 | Demand period | Finalised |
