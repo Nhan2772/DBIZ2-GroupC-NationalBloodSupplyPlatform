@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Use case | UC-08 Approve & Dispatch Blood Order |
-| Version | v4 (02/12/2026: redone from the Use Case Diagram (Fig. 3), the Context Diagram (Fig. 2) and the function list (F-09); matches AD-UC-08 v0.7, short flow) |
+| Version | v4.1 (02/12/2026: no message to the hospital, shown as notes; message numbers in the notes corrected. v4: 02/12/2026: redone from the Use Case Diagram (Fig. 3), the Context Diagram (Fig. 2) and the function list (F-09); matches AD-UC-08 v0.7, short flow) |
 | FRs | FR-01-03, FR-01-08, FR-01-09 |
 | Rules | BR-02, BR-04, BR-09 |
 | Screen | S-F01-01, S-F01-03 → S-F01-04, S-F01-02 |
@@ -35,17 +35,17 @@ sequenceDiagram
     BE->>DB: Save the shipment details and set the request to Dispatched (FR-01-03)
     DB-->>BE: Saved
     BE-->>W: Request Dispatched
-    W-->>H: Shipment confirmation: units, expiry dates, ETA (UC-02)
+    Note over H,W: No message is sent to the hospital (ADR-006, W0 Table 3). Hospital Staff see the request Dispatched with units, expiry dates and ETA on S-F01-02 (UC-02)
     H->>W: Confirm the blood was received (UC-03)
   else Not enough blood
     BE-->>W: Blood not enough
-    W-->>D: Show that the blood is not enough (FR - 01 - 08)
+    W-->>D: Show that the blood is not enough (FR-01-08)
     D->>W: Not approve: confirm with reason No eligible stock (BR-02)
     W->>BE: Submit Not approved with reason No eligible stock
     BE->>DB: Set the request to Not approved and store the reason (FR-01-09)
     DB-->>BE: Saved
     BE-->>W: Request Not approved
-    W-->>H: Request Not approved with reason No eligible stock (S-F01-02)
+    Note over H,W: No message is sent to the hospital. Hospital Staff see the request Not approved with the reason on S-F01-02
   end
 
 ```
@@ -55,8 +55,9 @@ Notes:
 - The participants are the four lanes of [AD-UC-08](../activity/AD-UC-08.md): Hospital Staff, NBC Blood
   Storage and Distribution Department, NBSP and the Blood Management Software (external system,
   Context Diagram: real-time inventory sync through the API).
-- The messages follow the AD nodes in order: h1 (1), a1 (3), s1 (4), b1 (5), d1 (6), then
-  a2 (8), s2 (9), o1 (10), h2 (11) for "Enough blood", or a3 (13), s3 (14), o2 (15) for "Not enough blood".
+- The messages follow the AD nodes in order: h1 (1), a1 (2), s1 (6), b1 (7), d1 (8), then
+  a2 (11), s2 (13), o1 (15), h2 (16) for "Enough blood", or a3 (19), s3 (21), o2 (23) for "Not enough blood".
+- The hospital is not notified of the outcome (ADR-006, W0 Table 3): it reads the status, and the reason of a non-approval, on S-F01-02. The two notes in the diagram say so.
 - The stock is checked through the Blood Management Software before the Dept staff decides.
 - One approval only: approve, unit selection, ETA and dispatch are one action. There is no `Approved`
   state: the request goes from `Pending` to `Dispatched`, or to `Not approved`.
