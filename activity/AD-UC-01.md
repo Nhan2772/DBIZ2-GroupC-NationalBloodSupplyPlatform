@@ -14,7 +14,7 @@
 | Failure end state(s) | None in this flow: invalid input is rejected with reasons and the flow returns to validation until the input is valid. Abandoning the request is not modeled (no FR covers it). |
 | FRs covered | `FR-01-01` · `FR-01-06` |
 | Business rules applied | BR-01 (valid blood type, blood product, urgency, quantity), BR-10 (needed-by date and time, contact name and phone, optional reason) |
-| Version / status | v0.5 · Draft (02/12/2026: Q1 split; no maximum quantity) |
+| Version / status | v0.4 · Draft |
 | Author | Vu Thanh Nhan |
 
 ## 1. Diagram
@@ -86,8 +86,7 @@ Values in these rows are examples that follow BR-01 and BR-10.
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | Is there a maximum quantity per request? RESOLVED 02/12/2026 (team): no maximum; BR-10 unchanged, SD-UC-01 v2.1 note corrected, S-F01-01 open question 9 closed | No | Closed: no maximum |
-| 2 | [NEEDS CLARIFICATION: Are duplicate requests blocked?] To: client / integrator | No | No duplicate check |
+| 1 | [NEEDS CLARIFICATION: Is there a maximum quantity per request, and are duplicate requests blocked? SD-UC-01 v2 mentions a maximum under BR-10, but BR-10 in W0 has none (S-F01-01 open question 9)] To: client / integrator | No | No maximum and no duplicate check |
 
 ## 7. Verification log
 

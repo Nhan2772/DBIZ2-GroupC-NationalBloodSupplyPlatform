@@ -91,7 +91,7 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 
 | Use case | Sequence diagram | Status |
 |---|---|---|
-| UC-01 Request Blood Provision | [SD-UC-01](SD-UC-01.md) | Done (v2.1 02/12: no maximum quantity) |
+| UC-01 Request Blood Provision | [SD-UC-01](SD-UC-01.md) | Done |
 | UC-02 View Shipment Details | [SD-UC-02](SD-UC-02.md) | Done (v1.1 02/12: Request ID; AD link removed) |
 | UC-03 Confirm Blood Received | [SD-UC-03](SD-UC-03.md) | Done |
 | UC-04 Record Blood Usage | [SD-UC-04](SD-UC-04.md) | Done (v2 18/11: lifelines aligned) |
