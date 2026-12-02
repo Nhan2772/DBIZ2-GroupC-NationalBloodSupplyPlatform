@@ -40,4 +40,4 @@ Notes:
 - The session is created only inside the `valid credentials` branch, so an invalid sign-in never produces a session or token.
 - The Database only returns the stored account; the Backend checks the password.
 - The failure message is the same for every cause (unknown account, wrong password, account of the other type), as SR-003 of S-F04-01 requires.
-- Account locking (state Locked in activity-index) is not modeled: no FR covers it (S-F04-01 open question 2).
+- Account locking after repeated failed sign-ins is proposed in NFR-05 ([architecture](../architecture/architecture.md)) and ADR-002 r3 (limits are configuration values) but has no FR yet, so it is not drawn here. A locked account sees the same failure message (S-F04-01 open question 2).
