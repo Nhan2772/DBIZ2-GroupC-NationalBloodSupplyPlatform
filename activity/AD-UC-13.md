@@ -15,7 +15,7 @@
 | FRs covered | `FR-03-02` · `FR-03-03` · `FR-03-08` · `FR-04-04` · cross-reference `FR-03-04` (UC-14) · `FR-04-03` not drawn (precondition, non-countable) |
 | Business rules applied | Initial anomaly detection rules from the UC list: Missing Data, Invalid Value, Spike, Inconsistency, Duplicate, Late Entry (no BR IDs yet; final rules are open question 2). One verification request per record (proposed, open question 12) |
 | Version / status | v0.9 · Draft (29/11/2026: changes after lecturer review: one end node, loop check merged into d1, Overdue branch removed, analyst no longer waits for the hospital. FR-03-03 wording to be re-approved, open question 13) |
-| Author | Lê Thanh Nga (Project Brief) |
+| Author | Phung Duc Minh (Project Brief) |
 
 ## 1. Diagram
 
