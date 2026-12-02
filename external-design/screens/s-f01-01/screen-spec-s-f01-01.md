@@ -80,7 +80,7 @@ Vietnamese labels are written as they appear in the mockup.
 | 11 | Section title | Header | static: "Thông tin máu cần cấp" | Yes | none |
 | 12 | Blood type | Label and single-choice chips (8, two rows of 4) | label "Nhóm máu *"; `request.blood_type`: A+, A−, B+, B−, AB+, AB−, O+, O−; the selected chip has a tick, a thicker border and a light background | Yes | exactly one of the 8 valid types (BR-01) |
 | 13 | Blood type hint | Helper text | static: "Chọn một nhóm máu theo ký hiệu ABO + Rh." | Yes | replaced by the error message when invalid |
-| 14 | Quantity | Label and number input with unit | label "Số lượng *"; `request.quantity`; placeholder "Nhập số lượng"; unit "đơn vị" inside the field (one unit = one 350 ml bag) | Yes | whole number of 1 or more (BR-01); maximum [TBD, open question 9] |
+| 14 | Quantity | Label and number input with unit | label "Số lượng *"; `request.quantity`; placeholder "Nhập số lượng"; unit "đơn vị" inside the field (one unit = one 350 ml bag) | Yes | whole number of 1 or more (BR-01); no maximum (open question 9) |
 | 15 | Quantity hint | Helper text | static: "Số nguyên từ 1 trở lên." | Yes | replaced by the error message when invalid |
 | 16 | Blood product | Label and select | label "Chế phẩm máu *"; `request.blood_product`, list from the approved product catalogue (release 1: red blood cells only, BR-01); placeholder "Chọn chế phẩm máu"; sample value "Hồng cầu lắng" | Yes | one value of the list |
 | 17 | Blood product hint | Helper text | static: "Danh sách theo danh mục chế phẩm đã duyệt." | Yes | replaced by the error message when invalid |
@@ -193,6 +193,7 @@ Differences between the five images and this spec. Fix them in Figma before expo
 | 3 | Phone number format and maximum length of Reason? | No | Closed (BR-10): phone 10 or 11 digits starting with 0, spaces and dots ignored; Reason at most 500 characters. |
 | 4 | Is Reason required for the most urgent level? | No | Closed (BR-10): optional for every level. |
 | 6 | Which element numbers should the numbered images show? | No | Closed: five numbered images made from section 3 (39 elements, section 2). |
+| 9 | Is there a maximum quantity per request? | No | Closed 02/12/2026 (team): no maximum; BR-10 has none (AD-UC-01 Q1, SD-UC-01 v2.1). |
 
 ---
 
