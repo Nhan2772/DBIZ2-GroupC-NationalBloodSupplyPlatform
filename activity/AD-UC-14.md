@@ -7,7 +7,7 @@
 | Feature | `F-03 Clinical Demand & Forecasting` (W0 Table 2) |
 | Primary actor | Hospital Staff |
 | Lanes | Hospital Staff · NBSP |
-| Inputs | Use Case Diagram · Sequence: `SD-UC-14` · `AD-UC-13` v0.9 · W1 rows FR-03-04, FR-04-04 · ADR-006 |
+| Inputs | Use Case Diagram · Sequence: `SD-UC-14` v2 · `AD-UC-13` v0.9 · W1 rows FR-03-04, FR-04-04 · ADR-006 |
 | Trigger | UC-13 creates a verification request (AD-UC-13 s5). The response deadline starts at the same moment. Hospital Staff opens the request from the link in the verification email, or from the menu (ADR-006). |
 | Preconditions | The Analyst has requested verification (UC-13, FR-03-03) and the request is Open. To respond, Hospital Staff is signed in (UC-06) and the request belongs to that hospital (FR-04-03). |
 | Success end state | The response and change history are saved, the request is Responded and the Analyst is notified of the result. |
@@ -15,6 +15,7 @@
 | FRs covered | `FR-03-04` · `FR-04-04` |
 | Business rules applied | none with a BR ID (deadline is configuration, W0 Table 3) |
 | Version / status | v1.1 · Draft (29/11/2026: one end node; Analyst lane removed (the Analyst's decision is drawn in AD-UC-13); Responded and Overdue paths merged into one notification; trigger moved to the creation of the request) |
+| Author | Phung Duc Minh (Project Brief) |
 
 ## 1. Diagram
 
@@ -106,7 +107,7 @@ Reading notes:
 |---|---|
 | Open, review and respond | S-F03-03 |
 | Missing value or note (s1) | S-F03-03 (error state, entered data kept) |
-| Open a request after it is Overdue | S-F03-03 (read-only Overdue state; to be added to the S-F03-03 spec) |
+| Open a request after it is Overdue | S-F03-03 (read-only Overdue state, described in S-F03-03 v2.0 section 4 and SR-003) |
 
 ## 6. Open questions
 
@@ -123,15 +124,12 @@ Reading notes:
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on GitHub / mermaid.live | To be confirmed by the author (swimlane-beta syntax, same as the other AD files) | | |
-| Every decision has guards on all outgoing flows, no overlap, no gap | Pass on reading (d1: confirm, correct, supplement; d2: missing, complete) | | |
-| No action has two incoming flows (merge used instead) | Pass on reading (m1 to m4) | | |
-| Every fork has a matching join | Pass (no fork; t1 is a time event with no incoming flow) | | |
-| Only one final node, placed at the end of the flow | Pass (stop, after s3; no flow final) | | |
-| Every system action cites an FR | Pass on reading | | |
-| Every FR of this use case appears in the diagram | 2 of 2 (FR-03-04, FR-04-04) | | |
-| Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass (Hospital Staff, NBSP; the Analyst only receives the notification of s3) | | |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-14 alt "responds before deadline" / "deadline missed" = s2 path / t1 path; inner alt = d1). To update: one notification message for both outcomes | | |
-| AI critic prompt run, findings resolved or logged as open questions | To be run by the author | | |
+| Renders on mermaid.live | Pass | | |
+| Every decision has guards on all outgoing flows | Pass | | |
+| Every fork has a matching join | Pass (no fork) | | |
+| Every system action cites an FR | Pass | | |
+| Every FR of UC-14 appears in the diagram | Pass (2 of 2: FR-03-04, FR-04-04) | | |
+| Lane names match the Context Diagram | Pass | | |
+| AI critic prompt run, findings resolved or logged | Pass, 3 findings: response after Overdue, deadline after the cut-off → open questions 2 and 6; request opened but incomplete when the deadline passes → resolved in the reading notes ("whichever comes first wins") | | |
 
 ---

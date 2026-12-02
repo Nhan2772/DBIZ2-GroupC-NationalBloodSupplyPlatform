@@ -76,15 +76,15 @@ Hospital Staff may record usage only, the plan only, or both in one session, in 
 flowchart LR
   A(["Hospital receives a verification email from NBC"]) --> U6["UC-06 Sign in with Hospital account"]
   U6 --> U14["UC-14 Respond to Data Verification Request"]
-  U14 --> Z(["Flagged data verified"])
+  U14 --> Z(["Response sent; the NBC Analyst decides on the record in UC-13"])
 ```
 
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 | UC-06 Sign in with Hospital account | not needed (as in Hospital Staff Flow 1) | S-F04-01 |
-| 2 | UC-14 Respond to Data Verification Request | `AD-UC-14.md` (v1.0) | S-F03-03 |
+| 2 | UC-14 Respond to Data Verification Request | `AD-UC-14.md` (v1.1) | S-F03-03 |
 
-NBC checks the blood usage (UC-04) and the blood demand (UC-05) that the hospital submitted. When it finds a problem (for example an unusually high usage, a missing value or an invalid value), it flags the data and sends it back, and the hospital gets an email. UC-04, UC-05 and the NBC check itself are not boxes here: the first two happened earlier in Hospital Staff Flow 2, and the check is done by NBC. The hospital answers on its own screen (S-F03-03), inside UC-14, so it does not go back to UC-04 or UC-05; how it answers each kind of problem is drawn in `AD-UC-14.md`.
+NBC checks the blood usage (UC-04) and the blood demand (UC-05) that the hospital submitted. When it finds a problem (for example an unusually high usage, a missing value or an invalid value), it flags the data and sends it back, and the hospital gets an email. UC-04, UC-05 and the NBC check itself are not boxes here: the first two happened earlier in Hospital Staff Flow 2, and the check is done by NBC. The hospital answers on its own screen (S-F03-03), inside UC-14, so it does not go back to UC-04 or UC-05; how it answers each kind of problem is drawn in `AD-UC-14.md`. The response does not decide the record: the NBC Analyst still accepts or excludes it in UC-13. If the hospital does not answer before the deadline, the request becomes Overdue, the hospital can no longer answer, and the Analyst is told there was no response (AD-UC-14 v1.1, SD-UC-14 v2).
 
 ## NBC Blood Storage and Distribution Department: Flow 1 — Fulfil hospital blood requests
 
@@ -145,9 +145,9 @@ flowchart LR
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 (if no active session) | UC-12 Sign in with NBC account | "not needed" (as in the Dept Flow 1) | S-F04-01 |
-| 2 | UC-13 Validate Clinical Demand Data | `AD-UC-13.md` (v0.7) | S-F03-02 |
+| 2 | UC-13 Validate Clinical Demand Data | `AD-UC-13.md` (v0.9) | S-F03-02 |
 
-Inside UC-13, not separate boxes: the Analyst selects hospital, date range and blood group, and NBSP shows blood usage, transfusion-patient counts, scheduled demand and anomaly reasons (FR-03-02). For a flagged record the Analyst can Accept, Exclude or Request Verification (FR-03-03). A verification request becomes Pending Verification and goes to Hospital Staff, who answer in UC-14 (see "Hospital Staff: Flow 3 — Respond to a data verification request"). An overdue verification may be accepted with a note or excluded.
+Inside UC-13, not separate boxes: the Analyst selects hospital, date range and blood group, and NBSP shows blood usage, transfusion-patient counts, scheduled demand and anomaly reasons (FR-03-02). For a flagged record the Analyst can Accept, Exclude or Request Verification (FR-03-03). A verification request becomes Pending Verification and goes to Hospital Staff, who answer in UC-14 (see "Hospital Staff: Flow 3 — Respond to a data verification request"). The Analyst does not wait: the record shows "Đang chờ bệnh viện phản hồi" and the Analyst goes on with other records. When the result comes back (a response, or no response when the request is Overdue), the record returns to the review with the hospital response and the Analyst accepts it (a note is required after no response) or excludes it. A record is sent for verification only once (AD-UC-13 v0.9, SD-UC-13 v2).
 
 A recorded decision does not finalise the whole forecasting period. The period becomes Finalised only under FR-03-08 (no unresolved flagged record, or the cut-off is reached).
 

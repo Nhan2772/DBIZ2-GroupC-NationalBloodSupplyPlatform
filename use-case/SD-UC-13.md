@@ -6,73 +6,72 @@
 | Use case | UC-13 |
 | Feature | F-03 |
 | Primary actor | NBC Forecasting Analyst |
-| Supporting actor | Hospital Staff (verification handoff) |
+| Supporting actor | Hospital Staff (verification handoff, UC-14) |
 | Screen | S-F03-02 — Demand Data Review |
-| Function trace | FR-03-02; FR-03-03; FR-03-08 (closure rule) |
+| Function trace | FR-03-02; FR-03-03; FR-03-08; FR-04-04; cross-reference FR-03-04 (UC-14) |
 | Related use cases | UC-12 (sign in); UC-14 (verification response); UC-15 (downstream forecast review) |
-| Status | Recovered simplified Mermaid sequence; review before implementation |
+| Version | v2 (02/12/2026: redrawn to match AD-UC-13 v0.9: loop over flagged records, no separate Overdue branch, period Finalised) |
+| Status | Draft; review before implementation |
 
 ## Sequence Diagram
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    actor Analyst as NBC Forecasting Analyst
-    participant NBSP as NBSP Backend
-    actor Hospital as Hospital Staff
+    actor A as NBC Forecasting Analyst
+    participant P as NBSP Web App
+    participant B as NBSP Backend
+    participant D as NBSP Database
+    actor H as Hospital Staff
 
-    Analyst->>NBSP: Select hospital, date range, and blood group
-    activate NBSP
-    NBSP-->>Analyst: Display demand data and flag anomalies with reasons
-    deactivate NBSP
+    A->>P: Select hospital, date range and blood group
+    P->>B: Get demand data (hospital, date range, blood group)
+    B->>D: Query usage, transfusion-patient counts and scheduled demand
+    D-->>B: Demand records
+    B->>B: Apply configured anomaly rules and flag records with reason (FR-03-02)
+    B-->>P: Records with flags and reasons
+    P-->>A: Show demand data and flagged records
 
-    alt Accept flagged record
-        Analyst->>NBSP: Accept record
-        activate NBSP
-        NBSP-->>Analyst: Record status as Accepted
-        deactivate NBSP
-    else Exclude flagged record
-        Analyst->>NBSP: Exclude from forecasting
-        activate NBSP
-        NBSP-->>Analyst: Record status as Excluded
-        deactivate NBSP
-    else Request hospital verification
-        Analyst->>NBSP: Request verification
-        activate NBSP
-        NBSP-->>Hospital: Send verification request
-        NBSP-->>Analyst: Mark record as Pending Verification
-        deactivate NBSP
-    end
-
-    opt Verification requested and no response within specified timeframe
-        NBSP-->>Analyst: Notify unresolved verification
-        alt Analyst accepts with note
-            Analyst->>NBSP: Accept record with note
-        else Analyst excludes record
-            Analyst->>NBSP: Exclude record
+    loop Each flagged record awaiting decision
+        A->>P: Choose accept (optional note), exclude, or request verification
+        P->>B: Submit decision
+        alt Accept
+            B->>D: Store Accepted with note and append audit record (FR-03-03, FR-04-04)
+        else Exclude
+            B->>D: Store Excluded and append audit record (FR-03-03, FR-04-04)
+        else Request verification (only if not requested before)
+            B->>D: Store request, mark record Pending Verification and append audit record (FR-03-03, FR-04-04)
+            B-->>H: Notify hospital by email (ADR-006), starts UC-14
         end
+        D-->>B: Saved
+        B-->>P: Updated record status
+        P-->>A: Show status and continue with the next record
     end
 
-    opt Still unresolved at forecast cut-off
-        NBSP->>NBSP: Exclude record from forecasting and keep it flagged
+    alt No unresolved record left
+        B->>D: Mark demand period Finalised (FR-03-08)
+    else Forecast cut-off reached (scheduler, ADR-004)
+        B->>D: Exclude and flag unresolved records, append audit records, mark period Finalised (FR-03-08, FR-04-04)
     end
 ```
 
 ## Description
 
-The UC-13 Sequence Diagram illustrates the process for validating clinical demand data before forecasting. The analyst reviews hospital demand data and system-flagged anomalies, then decides whether to accept, exclude, or request verification of each flagged record. If a verification remains unresolved, the analyst makes the final decision, while unresolved records at the forecast cut-off are excluded. The main objective is to ensure that reviewed and reliable data are used for forecasting.
+The analyst selects a hospital, a date range and a blood group. NBSP shows the demand data and flags every record that breaks a configured anomaly rule, with the reason. The analyst then decides on the flagged records one at a time: accept (with an optional note), exclude, or request verification from the hospital. After a request the analyst does not wait: the record is marked Pending Verification and the analyst carries on with the next record. When no record is left unresolved, or when the forecast cut-off is reached, NBSP closes the period: unresolved records are excluded and flagged, and the demand period is marked Finalised, so only reviewed data goes on to forecasting.
 
 ## Requirement trace
 
 | Requirement | Sequence responsibility |
 |---|---|
-| FR-03-02 | Display blood usage, transfusion-patient counts and scheduled demand within the selected scope, including anomaly flags and reasons. |
-| FR-03-03 | Record Accept, Exclude or Request Verification decisions; handle overdue verification decisions. |
-| FR-03-08 | Exclude unresolved records at the forecast cut-off and finalise the forecasting period under the defined closure rule. The record-level exclusion is shown in the diagram. |
-| FR-04-04 | Related cross-cutting audit requirement for validation decisions; detailed audit persistence is not expanded in this use-case-level sequence. |
+| FR-03-02 | Display blood usage, transfusion-patient counts and scheduled demand within the selected scope, with anomaly flags and reasons. |
+| FR-03-03 | Store Accepted or Excluded, or mark the record Pending Verification and notify the hospital. A verification result (response or no response) is decided in the same loop. |
+| FR-03-08 | When no record is unresolved or the cut-off is reached, exclude and flag unresolved records and mark the period Finalised. |
+| FR-04-04 | Append an audit record for every decision and for each record excluded at the cut-off. |
+| FR-03-04 | Cross-reference: UC-14 handles the hospital response and the deadline, and returns one result to the analyst. |
 
 ## Source and review notes
 
-- `usage-flow.md` v2.3 (20/11/2026) confirms the three analyst decisions and the UC-14 handoff. The hospital response and overdue-request processing belong to UC-14 / FR-03-04; this sequence illustrates the analyst-facing consequences, not a second implementation of that process.
-- The source sequence depicts one flagged record. Repeat the applicable decision for each flagged record as needed. A decision on one record does not finalise the entire period. Under FR-03-08, the period is Finalised only when no flagged record remains unresolved or the forecast cut-off is reached. Draft generation (FR-03-05) and review (UC-15) are downstream, not immediate screen transitions.
-- The anomaly rule definitions, timeframe, cut-off configuration and detailed persistence/API design are outside this simplified sequence. No new rule values are assumed.
+- Matches AD-UC-13 v0.9: one decision step for every flagged record, including a record whose verification result came back. UC-14 (SD-UC-14 v2) returns one result, "response" or "no response"; the record comes back to the review list with the hospital response and is decided in the loop above (accept with a note, or exclude). There is no separate Overdue branch.
+- A record awaiting decision is a flagged record with no final status that is not Pending Verification, or a Pending Verification record whose verification result has come back. "Request verification" is offered only once per record (AD-UC-13 open question 12).
+- W1 FR-03-03 still has the EARS v3 wording with a separate overdue decision; the re-approval as EARS v4 is AD-UC-13 open question 13. The analyst's choices (accept with a note, or exclude) are the same in both wordings.
+- The forecast cut-off can come at any time, also while the loop is still running (time event t2 in AD-UC-13): it ends the review, and every record still without a final status is excluded and flagged.
+- The anomaly rules, the response deadline and the cut-off schedule are configuration values and are not assumed here (AD-UC-13 open questions 1 to 3). Draft generation (FR-03-05) and review (UC-15) start after the period is Finalised.

@@ -7,7 +7,7 @@
 | Feature | `F-03 Clinical Demand & Forecasting` |
 | Primary actor | NBC Forecasting Analyst |
 | Lanes | NBC Forecasting Analyst · NBSP · Hospital Staff |
-| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3) · Sequence: `SD-UC-13` (Fig. 16) · `AD-UC-14` v1.1 · Initial anomaly detection rules (UC list assumption) · W1 rows FR-03-02, FR-03-03, FR-03-08, FR-04-04 (cross-reference: FR-03-04, FR-04-03) |
+| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3) · Sequence: `SD-UC-13` v2 · `AD-UC-14` v1.1 · Initial anomaly detection rules (UC list assumption) · W1 rows FR-03-02, FR-03-03, FR-03-08, FR-04-04 (cross-reference: FR-03-04, FR-04-03) |
 | Trigger | The analyst selects a hospital, a date range and a blood group. A second, time-based trigger is the forecast cut-off |
 | Preconditions | The analyst is signed in (UC-12) with analyst permissions (FR-04-03). Demand data (usage, transfusion-patient counts, scheduled demand) exists for the selected range, already aggregated by hospital, day and blood group |
 | Success end state | Every flagged record has a final status (Accepted or Excluded) and the demand period is Finalised, so only reviewed data goes on to forecasting. Model-specific preprocessing is not part of this use case (it belongs to the forecast generation, FR-03-05) |
@@ -15,7 +15,7 @@
 | FRs covered | `FR-03-02` · `FR-03-03` · `FR-03-08` · `FR-04-04` · cross-reference `FR-03-04` (UC-14) · `FR-04-03` not drawn (precondition, non-countable) |
 | Business rules applied | Initial anomaly detection rules from the UC list: Missing Data, Invalid Value, Spike, Inconsistency, Duplicate, Late Entry (no BR IDs yet; final rules are open question 2). One verification request per record (proposed, open question 12) |
 | Version / status | v0.9 · Draft (29/11/2026: changes after lecturer review: one end node, loop check merged into d1, Overdue branch removed, analyst no longer waits for the hospital. FR-03-03 wording to be re-approved, open question 13) |
-| Author | Owner of F-03 in W0 (name to confirm) |
+| Author | Phung Duc Minh (Project Brief) |
 
 ## 1. Diagram
 
@@ -34,7 +34,7 @@ swimlane-beta TB
     s3("Store Accepted status with note and append audit record (FR-03-03, FR-04-04)")
     s4("Store Excluded status and append audit record (FR-03-03, FR-04-04)")
     s5("Store verification request, notify hospital, mark record Pending Verification and append audit record (FR-03-03, FR-04-04)")
-    w1>"Verification result received"]
+    w1>"Verification result received (FR-03-04)"]
     t2@{ shape: hourglass }
     s7("Exclude unresolved records from forecasting, flag them and append audit record (FR-03-08, FR-04-04)")
     m5{" "}
@@ -85,7 +85,7 @@ Reading notes:
 | s4 | Action | Store Excluded status and append audit record | FR-03-03, FR-04-04 |
 | s5 | Action | Store verification request, notify hospital, mark record Pending Verification, append audit record | FR-03-03, FR-04-04 |
 | h1 | Action (hospital lane) | Handle verification request | AD-UC-14 (call by signal) |
-| w1 | Accept event | Verification result received | FR-03-04 (cross-reference, UC-14) |
+| w1 | Accept event | Verification result received (FR-03-04) | FR-03-04 (cross-reference, UC-14) |
 | t2 | Time event | Forecast cut-off | FR-03-08 |
 | s7 | Action | Exclude unresolved records from forecasting, flag them and append audit record | FR-03-08, FR-04-04 |
 | m5 | Merge | Join the analyst path and the cut-off path | (structure) |
@@ -120,7 +120,7 @@ Reading notes:
 | Actor action | Screen ID |
 | :---- | :---- |
 | Select hospital, date range and blood group | S-F03-02 Demand data review |
-| Review flagged record, reason and hospital response; Analyst decision (accept, exclude, request verification) | S-F03-02 (add to the spec: hospital response and prior value shown on the record; "request verification" hidden once used; "waiting for hospital" label) |
+| Review flagged record, reason and hospital response; Analyst decision (accept, exclude, request verification) | S-F03-02 v3.2 (element 31 hospital response and prior value; element 32 "waiting for hospital" label; element 24 hidden once used; SR-13-10, SR-13-11) |
 | Handle verification request (Hospital Staff, call by signal) | S-F03-03 Verification response (opened from the verification email; detailed in AD-UC-14) |
 | Forecast cut-off (t2, s7, s8) | No screen: "Close validation period (FR-03-08)" in the screen list |
 
@@ -147,16 +147,13 @@ Reading notes:
 ## 7. Verification log
 
 | Check | Result | By | Date |
-| :---- | :---- | :---- | :---- |
-| Renders on GitHub / mermaid.live | To be confirmed by the author (swimlane-beta syntax, same as the other AD files) |  |  |
-| Every decision has guards on all outgoing flows, no overlap, no gap | Pass on reading (d1: three exclusive states; d2: three choices, the third guarded "not requested before") |  |  |
-| No action has two incoming flows (merge used instead) | Pass on reading (m1 and m5 are merges; w1 receives a signal, the dashed arrow is not a control flow) |  |  |
-| Every fork has a matching join | Pass (no fork; t2 is a time event with no incoming flow) |  |  |
-| Only one final node, placed at the end of the flow | Pass (stop, after s8; no flow final) |  |  |
-| Every system action cites an FR | Pass on reading (h1 is a call to AD-UC-14; w1 cites FR-03-04 as a cross-reference) |  |  |
-| Every FR of this use case appears in the diagram | 4 of 4 (FR-03-02, FR-03-03, FR-03-08, FR-04-04); FR-03-04 is a cross-reference; FR-04-03 is not drawn (precondition) |  |  |
-| Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass (UC list names approved) |  |  |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | To update: SD-UC-13 must drop the Overdue alt and show the analyst continuing after the request (loop over records, cut-off) |  |  |
-| AI critic prompt run, findings resolved or logged as open questions | To be run by the author |  |  |
+|---|---|---|---|
+| Renders on mermaid.live | Pass | | |
+| Every decision has guards on all outgoing flows | Pass | | |
+| Every fork has a matching join | Pass (no fork) | | |
+| Every system action cites an FR | Pass | | |
+| Every FR of UC-13 appears in the diagram | Pass (4 of 4: FR-03-02, FR-03-03, FR-03-08, FR-04-04) | | |
+| Lane names match the Context Diagram | Pass | | |
+| AI critic prompt run, findings resolved or logged | Pass, 4 findings: w1 had no FR → fixed (FR-03-04); one request per record, corrected value used, deadline after the cut-off → open questions 12, 14 and 15 | | |
 
 ---

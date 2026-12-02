@@ -74,6 +74,7 @@ Main task "dispatch a blood order": S-F01-03 → S-F01-04. Two screens from the 
 flowchart LR
     ENTRY(["Opens NBSP"])
     NOTICE(["Email: forecast draft ready"])
+    VERIFY(["Email: verification result (response or no response)"])
 
     S_F04_01["S-F04-01<br>Sign in"]
     S_F03_02["S-F03-02<br>Demand Data Review"]
@@ -91,6 +92,8 @@ flowchart LR
 
     NOTICE -->|"Open with active session"| S_F03_04
     NOTICE -->|"Sign in required"| S_F04_01
+    VERIFY -->|"Open with active session"| S_F03_02
+    VERIFY -->|"Sign in required"| S_F04_01
 
 ```
 
@@ -148,6 +151,7 @@ NBC Operations shares S-F02-02 with the Dept (decided 2026-11-06); the screen is
 | NBC Dept | Flow 2 | UC-09 or UC-10 to Flow 1 | S-F02-02 → S-F01-03 ("Back to queue"), or S-F02-03 → menu "Requests" |
 | NBC Dept | Flow 2 | alert (UC-11) to UC-09 | Entry point "Below-threshold alert received" (a notification, no screen) → S-F02-02 Inventory dashboard |
 | NBC Forecasting Analyst | Flow 1 | UC-12 to UC-13 | S-F04-01 Sign in → S-F03-02 Demand data review ("Signed in: Select Demand data") |
+| NBC Forecasting Analyst | Flow 1 | UC-14 result to UC-13 | Entry point "Email: verification result" (response or no response, AD-UC-14 s3, ADR-006) → S-F03-02 with the record opened (after S-F04-01 when signed out) |
 | NBC Forecasting Analyst | Flow 2 | UC-12 to UC-15 | S-F04-01 → S-F03-04 Forecast review and approval ("Signed in: Select Forecast"); or entry point "Email: forecast draft ready" → S-F03-04 (after S-F04-01 when signed out) |
 | NBC Forecasting Analyst | — | UC-13 and UC-15 | Not joined by an arrow in the usage flow (asynchronous handoff); on the diagram the menu arrows between S-F03-02 and S-F03-04 are only navigation |
 | NBC Operations | Flow 1 | UC-12 to UC-16 | S-F04-01 → S-F03-05 Validated forecast ("signed in, to view the forecast") |

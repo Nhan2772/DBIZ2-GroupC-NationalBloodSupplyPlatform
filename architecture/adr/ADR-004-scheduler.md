@@ -29,7 +29,8 @@ Forecast service.
 1. the **Overdue check** in the Forecast service at each verification deadline (FR-03-04);
 2. the **cut-off job** in the Forecast service at the forecast cut-off, which excludes unresolved
    records and marks the period Finalised (FR-03-08); the draft forecast (FR-03-05) runs after it;
-3. the **reservation reconciliation** in the Order service ([ADR-009](ADR-009-bms-failure-emergency-fallback.md)).
+3. the **reservation reconciliation** in the Order service ([ADR-009](ADR-009-bms-failure-emergency-fallback.md));
+4. the **forecast review reminder** in the Forecast service: a reminder to the Analyst before the review deadline, and a notice to the Analyst and NBC Operations at the deadline if the batch is not published (FR-03-06, AD-UC-15). It never publishes.
 
 Every job is idempotent (running it twice gives the same result), records its start, end and
 outcome, and, when several instances of the deployable run, executes on one instance only (a lock
@@ -48,8 +49,8 @@ row in the database).
 - UC-17, UC-11, FR-03-05 and FR-03-08 have no screen of their own; their results appear on
   S-F02-02, S-F03-02 and S-F03-04 or by notification (Screen List, "What is deliberately not a
   screen").
-- The sync interval, the forecast trigger time, the verification deadline and the cut-off are
-  configuration values (W0 Table 3), set by the NBSP administrator.
+- The sync interval, the forecast trigger time, the verification deadline, the cut-off and the
+  forecast review deadline are configuration values (W0 Table 3), set by the NBSP administrator.
 - W1 already covers the job logic (FR-02-05-INT, FR-02-04-BE, FR-03-05-BE, FR-03-08-BE). The
   scheduler frame itself (locking, job log) is hidden work inside those rows.
 - Open point 7 is closed.
@@ -60,3 +61,4 @@ row in the database).
 |---|---|---|
 | r1 | 2026-11-19 | Decision accepted: sync, threshold check, draft forecast. Overdue and cut-off named only as candidates. |
 | r2 | 2026-11-29 | **Proposed:** Overdue check, cut-off job and reservation reconciliation added as Scheduler jobs; job rules (idempotent, logged, single instance). Alternatives added. |
+| r2.1 | 2026-12-02 | **Proposed:** forecast review reminder added as a Scheduler job (item 4). |

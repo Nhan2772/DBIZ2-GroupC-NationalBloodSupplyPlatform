@@ -14,8 +14,9 @@
 | Failure end state(s) | None in the current flow: invalid data loops back to re-entry until the data is valid (see Open question 2) |
 | FRs covered | `FR-03-01` |
 | Business rules applied | `BR-11` (daily total per hospital, date, blood type and blood product, not per surgery; date window; entry before the cut-off) |
-| Version / status | v0.2 · Draft |
+| Version / status | v0.3 · Draft (02/12/2026: a2 lists the periodic-transfusion fields, as in SD-UC-05 v3) |
 | Author | Nguyen Minh Anh |
+
 ## 1. Diagram
 
 ```mermaid
@@ -23,7 +24,7 @@ swimlane-beta TB
   subgraph STF["Hospital Staff"]
     start@{ shape: sm-circ }
     a1("Select plan type")
-    a2("Enter the planned date, blood type, blood product and total units for that day")
+    a2("Enter the planned date, blood type, blood product and total units for that day (periodic: also number of patients and cycle)")
     a3("Correct plan details")
     a4("See confirmation")
     stop1@{ shape: fr-circ }

@@ -24,13 +24,13 @@ sequenceDiagram
     Portal->>NBSP: Submit NBC sign-in credentials
     NBSP->>DB: Retrieve account and role information
     DB-->>NBSP: Return account information
-    NBSP->>NBSP: Verify credentials and NBC account permissions
+    NBSP->>NBSP: Verify credentials, account is Active and has an NBC role
 
     alt Valid NBC credentials
         NBSP->>NBSP: Establish authenticated session with role and department permissions
         NBSP-->>Portal: Return authenticated session and permitted scope
-        Portal-->>NBC: Display authorised workspace
-    else Invalid or unauthorised credentials
+        Portal-->>NBC: Open the role's home screen, or the screen requested by an email link
+    else Invalid credentials, account not Active, or no NBC role
         NBSP-->>Portal: Reject sign-in without creating a session
         Portal-->>NBC: Display sign-in failure and allow retry
     end
@@ -38,7 +38,7 @@ sequenceDiagram
 
 ## Description
 
-The UC-12 Sequence Diagram illustrates how authorised NBC user sign in to NBSP using their NBC account. The system verifies the submitted credentials and establishes an authenticated session with the user's role and department permissions. The user can then access the workspace and functions permitted by that role. If the credentials are invalid or the account is not authorised, the system rejects the sign-in without creating an authenticated session and allows the user to try again.
+The UC-12 Sequence Diagram illustrates how authorised NBC user sign in to NBSP using their NBC account. The system verifies the submitted credentials, checks that the account is Active, and establishes an authenticated session with the user's role and department permissions. The Web App then opens the home screen of the role, or the screen requested by an email link (for example the draft-ready email of UC-15), as defined on S-F04-01. If the credentials are invalid, the account is not Active, or the account is not authorised, the system rejects the sign-in without creating an authenticated session and allows the user to try again.
 
 ## Requirement trace
 
@@ -49,5 +49,5 @@ The UC-12 Sequence Diagram illustrates how authorised NBC user sign in to NBSP u
 
 ## Source and review notes
 
-- The invalid sign-in branch and logical Account Data lifeline are proposed design details; confirm against the original use-case specification. No password storage scheme, authentication protocol, MFA, password recovery or specific default landing screen is assumed.
+- The invalid sign-in branch and logical Account Data lifeline are proposed design details; confirm against the original use-case specification. A Locked or deactivated account follows the same failure branch and sees the same message as a wrong password (S-F04-01 SR-003). When and how an account becomes Locked is defined by ADR-002 r3 (Proposed), not by this diagram. No password storage scheme, authentication protocol, MFA or password recovery is assumed. The home screen per role is defined on S-F04-01 (section 5).
 - NBC user covers the Department, NBC Forecasting Analyst and NBC Operations. This use case does not automatically launch UC-13 or other workspaces.

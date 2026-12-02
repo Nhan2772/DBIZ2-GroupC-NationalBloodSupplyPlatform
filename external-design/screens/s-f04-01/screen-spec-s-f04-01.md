@@ -9,7 +9,7 @@
 | Feature | F-04 Access & Authorization |
 | Use cases / FRs | UC-06, UC-12 · FR-04-01, FR-04-02 (as in `screen-list.md`); related FR-04-03 · BR-06 |
 | Activity diagrams | None: "not needed" for UC-06 and UC-12 (`usage-flow.md` v2.3; the sign-in is the same in every flow and other ADs only state "signed in" as a precondition) |
-| Sequence diagrams | SD-UC-06, SD-UC-12 |
+| Sequence diagrams | SD-UC-06 (v2.1), SD-UC-12 |
 | Usage flow | First step of every flow of the four actors (`usage-flow.md` v2.3): UC-06 for Hospital Staff, UC-12 for the NBC actors |
 | Mockup images | `img/s-f04-01-default.png`, `img/s-f04-01-empty.png`, `img/s-f04-01-loading.png`, `img/s-f04-01-error.png`, `img/s-f04-01-error-failed.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
 | Frame size | 1440 × 1024 px, 1× (desktop, UI conventions v2.0 §2.1). All five images have the same size; the content fits the frame |
@@ -48,7 +48,7 @@
 | Error (sign-in failed) | `img/s-f04-01-error-failed.png` | Banner "Không thể đăng nhập"; the account type and the account name are kept, the password is cleared |
 | Success | none | The screen is replaced by the workspace of the role (section 4) |
 
-All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../ui-conventions.md#6-design-tokens)), except the colours listed in section 9.
+All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../../ui-conventions.md#6-design-tokens)), except the colours listed in section 9.
 
 ## 3. Element inventory
 
@@ -103,7 +103,7 @@ Vietnamese labels are written as they appear in the mockup.
 | 6 | Sign-in accepted: NBC Blood Storage and Distribution Department | automatic | Opens the request queue (`screen-list.md` "Home after sign in (NBC)"; open question 1) | S-F01-03 |
 | 7 | Sign-in accepted: NBC Forecasting Analyst | automatic | Opens the demand data review (`screen-list.md` "Home after sign in (analyst)") | S-F03-02 |
 | 8 | Sign-in accepted: NBC Operations | automatic | Opens the validated forecast (`screen-list.md` "Home after sign in (NBC Operations)") | S-F03-05 |
-| 9 | Sign-in accepted after an email link or an expired session | automatic | Returns to the screen the link asked for: verification email → S-F03-03; below-threshold alert → S-F02-02; draft forecast ready → S-F03-04 (`screen-transition.md`) | S-F03-03, S-F02-02 or S-F03-04 |
+| 9 | Sign-in accepted after an email link or an expired session | automatic | Returns to the screen the link asked for: verification email → S-F03-03; verification result (to the analyst) → S-F03-02; below-threshold alert → S-F02-02; draft forecast ready → S-F03-04 (`screen-transition.md`) | S-F03-03, S-F03-02, S-F02-02 or S-F03-04 |
 
 Leaving the screen with typed values discards them; no confirmation dialog is shown (no modal for this screen in `screen-list.md`).
 

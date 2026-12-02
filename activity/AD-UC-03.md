@@ -6,15 +6,15 @@
 | Use case | `UC-03 Confirm Blood Received` |
 | Feature | `F-01 Blood Ordering & Fulfillment` (W0 Table 2) |
 | Primary actor | Hospital Staff |
-| Lanes | Hospital Staff · NBSP (name taken from the workbook, confirm against the Context Diagram) · no external systems |
-| Inputs (L3-L5) | Context Diagram v<n> · Use Case Diagram v<n> · Sequence: `SD-UC-03` · Architecture/ADR: not used · W1 rows: FR-01-05 (IF clause proposed, see Q1) |
+| Lanes | Hospital Staff · NBSP (name matches Context Diagram v4.1) · no external systems |
+| Inputs (L3-L5) | Context Diagram v4.1 · Use Case Diagram · Sequence: `SD-UC-03` (v1.1) · Architecture/ADR: not used · W1 rows: FR-01-05, FR-01-07 · W0 BR-03 |
 | Trigger | Hospital Staff confirms arrival of a dispatched shipment (FR-01-05). |
 | Preconditions | Hospital Staff is signed in (assumed; UC-06 / FR-04-01). The shipment was dispatched (FR-01-03). |
 | Success end state | The request is Received and the received units are in the hospital inventory. |
-| Failure end state(s) | The shipment is not Dispatched: the confirmation is rejected, nothing changes (proposed, Q1). |
+| Failure end state(s) | The shipment is not Dispatched: the confirmation is rejected, nothing changes (FR-01-07). |
 | FRs covered | `FR-01-05` · `FR-01-07` |
 | Business rules applied | BR-03 (confirm only a Dispatched shipment, only once) |
-| Version / status | v0.1 · Draft |
+| Version / status | v0.2 · Draft (02/12/2026: Q1 closed by FR-01-07; header, screens and verification log aligned with SD-UC-03) |
 | Author | Vu Thanh Nhan |
 
 ## 1. Diagram
@@ -40,15 +40,16 @@ swimlane-beta TB
 
 Reading notes:
 
-- **The `[not dispatched]` branch is now approved as FR-01-07 (W1).** Earlier note: FR-01-05 says only what happens for a dispatched shipment. The rejection is drawn as option A of Q1. The row FR-01-05 in W1 needs this IF clause (EARS): *IF the shipment is not in Dispatched status, the system SHALL reject the confirmation and SHALL change neither the request nor the hospital inventory.*
+- The `[not dispatched]` branch is FR-01-07 (W1): the confirmation is rejected with a reason and neither the request nor the hospital inventory changes.
 - Marking Received and adding units are drawn in sequence, not as a fork, because they must succeed or fail together. Whether they run as one atomic operation is a design matter and is not shown here.
 - The main reason for the decision is protecting the inventory: a second confirmation must not add the same units twice.
+- Receipt covers the whole shipment. Damaged or missing units are not handled here: they are recorded afterwards as Discarded in blood usage (UC-04) with reason "Damaged on arrival" or "Missing on arrival" (BR-03).
 
 ## 2. Node trace
 
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
-| d1 | Decision | Shipment dispatched? | FR-01-05 (confirms a dispatched shipment); proposed IF clause (Q1) |
+| d1 | Decision | Shipment dispatched? | FR-01-05, FR-01-07; BR-03 |
 | s1 | Action | Mark request Received | FR-01-05 |
 | o1 | Object node | Blood request [Received] | FR-01-05 |
 | s2 | Action | Add received units to hospital inventory | FR-01-05 |
@@ -61,37 +62,35 @@ Values in these rows are examples.
 | Branch | Given | When | Then |
 |---|---|---|---|
 | d1 [dispatched] | A request has status Dispatched with 3 assigned units of A+; hospital A+ inventory is 5 | Hospital Staff confirms arrival | Request status is Received; hospital A+ inventory is 8 |
-| d1 [not dispatched] | The request is already Received and hospital A+ inventory is 8 | Hospital Staff confirms arrival again | The confirmation is rejected with the reason (proposed, Q1); status stays Received; A+ inventory stays 8 |
+| d1 [not dispatched] | The request is already Received and hospital A+ inventory is 8 | Hospital Staff confirms arrival again | The confirmation is rejected with the reason (FR-01-07); status stays Received; A+ inventory stays 8 |
 
 ## 4. Object states used
 
 | Object | States in this diagram | Full state list (all diagrams) |
 |---|---|---|
-| Blood request | Received | Pending, Dispatched, Received (from FR-01-01, FR-01-03, FR-01-05; confirm whether Approved is a separate value) |
+| Blood request | Received | Pending, Dispatched, Not approved, Received (activity-index) |
 
 ## 5. Screens touched
 
 | Actor action | Screen ID |
 |---|---|
-| | |
+| Confirm arrival of dispatched shipment | S-F01-02 (card "Xác nhận đã nhận máu") |
 
 ## 6. Open questions
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: What happens when the shipment is not in Dispatched status, for example a second confirmation of an already Received request? Reject with a reason, or show the current status without an error? FR-01-05 must be revised to add this IF clause.] | No | Reject with a reason, change nothing (drawn in section 1), pending confirmation. |
+| 1 | [NEEDS CLARIFICATION: What happens when the shipment is not in Dispatched status, for example a second confirmation of an already Received request? Reject with a reason, or show the current status without an error?] RESOLVED: approved as FR-01-07 (W1) | No | Closed: reject with a reason, change nothing |
 
 
 ## 7. Verification log
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live | | | |
-| Every decision has guards on all outgoing flows, no overlap, no gap | Pass | | |
-| No action has two incoming flows (merge used instead) | Pass | | |
-| Every fork has a matching join | n/a (no forks) | | |
+| Renders on mermaid.live | Pass | | |
+| Every decision has guards on all outgoing flows | Pass | | |
+| Every fork has a matching join | Pass (no fork) | | |
 | Every system action cites an FR | Pass | | |
-| Every FR of this use case appears in the diagram | 1 of 1 | | |
-| Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | | | |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | | | |
-| AI critic prompt run, findings resolved or logged as open questions | | | |
+| Every FR of UC-03 appears in the diagram | Pass (2 of 2: FR-01-05, FR-01-07) | | |
+| Lane names match the Context Diagram | Pass | | |
+| AI critic prompt run, findings resolved or logged | Pass, 2 findings, both resolved: second confirmation → d1 [not dispatched] (FR-01-07, open question 1 closed); damaged or missing units → reading note (BR-03, UC-04) | | |

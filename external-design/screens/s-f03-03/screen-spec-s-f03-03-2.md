@@ -8,13 +8,13 @@
 | Priority | Could (`screen-list.md`; W4 effective priority of FR-03-04: Could, release R3) |
 | Feature | F-03 Clinical Demand & Forecasting |
 | Use cases / FRs | UC-14 · FR-03-04 (as in `screen-list.md`); supporting: FR-04-04 (change history) |
-| Activity diagrams | AD-UC-14 (v1.0) |
-| Sequence diagrams | SD-UC-14 |
+| Activity diagrams | AD-UC-14 (v1.1) |
+| Sequence diagrams | SD-UC-14 (v2) |
 | Usage flow | Hospital Staff Flow 3 "Respond to a data verification request" (`usage-flow.md` v2.3): verification email from NBC → S-F04-01 (if signed out) → **S-F03-03** |
 | Mockup images | `img/s-f03-03-default.png`, `img/s-f03-03-empty.png`, `img/s-f03-03-loading.png`, `img/s-f03-03-error.png`, `img/s-f03-03-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
 | Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), exported at 2x (2880 px). Height grows with the content: 1455 px (default), 1024 px (empty), 1527 px (loading), 1551 px (error), 1131 px (success); the page scrolls vertically |
 | Figma frame | Not yet in Figma. Draft frames on the design canvas https://claude.ai/artifact/BF77VmyRjL3vdqqTiHCMYU (frames "S-F03-03 · Phản hồi xác minh · 1 to 5") |
-| Version | v2.0, 21/11/2026 (changes at the end of this file) |
+| Version | v2.1, 02/12/2026 (changes at the end of this file) |
 | Status | Draft |
 
 ## 1. Purpose
@@ -51,7 +51,7 @@
 
 The Overdue and Responded views of a request have no image; they are described in section 4. An Overdue request appears in the list of every image.
 
-All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../ui-conventions.md#6-design-tokens)), except the colours listed in open question 8.
+All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../../ui-conventions.md#6-design-tokens)), except the colours listed in open question 8.
 
 ## 3. Element inventory
 
@@ -235,6 +235,10 @@ Leaving the screen with unsent values discards them; no confirmation dialog is s
 - [x] Every navigation target is a Screen ID that exists in the Screen List.
 - [x] Every element that displays data names the field it displays.
 - [x] Every linked FR exists in the Function List, and every action of this screen in AD-UC-14 is covered by an interaction row. *(open → 1, 7; review → elements 11–18; confirm/correct/supplement → 2–3; complete → 4 and Success; incomplete → Error; deadline → Overdue view)*
+
+## Changes in v2.1 (02/12/2026)
+
+- Header: AD-UC-14 v1.1 and SD-UC-14 v2. The Overdue read-only view (section 4, SR-003) and the incomplete-response error (SR-001) already match the new SD-UC-14 branches; no change to the screen itself.
 
 ## Changes in v2.0 (21/11/2026)
 

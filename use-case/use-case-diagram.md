@@ -74,7 +74,8 @@ flowchart LR
 Reading notes:
 
 - Solid line = the actor takes part in the use case. Dashed line = relationship between use cases.
-- **UC-17** is started by time (a scheduler), not by a person. The Blood Management Software (BMS) answers the request. NBSP only reads inventory (FR-02-05). **UC-08** is the only use case that writes to BMS (reserve selected units, FR-01-03). This matches the Context Diagram v4.
+- **UC-17** is started by time (a scheduler), not by a person. The Blood Management Software (BMS) answers the request. NBSP only reads inventory (FR-02-05).
+- **UC-08** reads the available units from BMS (FR-01-03). NBSP never writes to BMS.
 - **UC-11** has no actor trigger: it is called at the end of UC-17 after each valid synchronisation. The recipients are the Dept and NBC Operations (FR-02-04).
 - **UC-14** extends UC-13: it only happens when the Analyst requests verification of a flagged record.
 - **UC-15** is preceded by an automatic background step (FR-03-05, generate draft forecast), which is not a use case and has no actor. The Analyst only reviews and approves the result.
@@ -92,20 +93,20 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 | Use case | Sequence diagram | Status |
 |---|---|---|
 | UC-01 Request Blood Provision | [SD-UC-01](SD-UC-01.md) | Done |
-| UC-02 View Shipment Details | [SD-UC-02](SD-UC-02.md) | Done |
-| UC-03 Confirm Blood Received | [SD-UC-03](SD-UC-03.md) | Done |
+| UC-02 View Shipment Details | [SD-UC-02](SD-UC-02.md) | Done (v1.1 02/12: Request ID; AD link removed) |
+| UC-03 Confirm Blood Received | [SD-UC-03](SD-UC-03.md) | Done (v1.1 02/12: BR-03, BR-06 and screen in the header) |
 | UC-04 Record Blood Usage | [SD-UC-04](SD-UC-04.md) | Done (v2 18/11: lifelines aligned) |
 | UC-05 Log Surgical Schedules with Blood Demand | [SD-UC-05](SD-UC-05.md) | Done (v3 29/11: daily total and date window, BR-11) |
-| UC-06 Sign in with Hospital account | [SD-UC-06](SD-UC-06.md) | Done |
+| UC-06 Sign in with Hospital account | [SD-UC-06](SD-UC-06.md) | Done (v2.1 02/12: Active hospital account; email-link landing as in SD-UC-12) |
 | UC-07 View Request Queue | [SD-UC-07](SD-UC-07.md) | Done (v2 18/11: actor renamed, backend lifeline added) |
-| UC-08 Approve & Dispatch Blood Order | [SD-UC-08](SD-UC-08.md) | Done (decline branch kept: Not approved, FR-01-09; actor renamed) |
+| UC-08 Approve & Dispatch Blood Order | [SD-UC-08](SD-UC-08.md) | Done (v4.1 02/12: no message to the hospital, shown as notes; decline branch Not approved, FR-01-09) |
 | UC-09 View Inventory Dashboard | [SD-UC-09](SD-UC-09.md) | Done (header fixed; actor renamed) |
 | UC-10 View Near-Expiry Blood Units | [SD-UC-10](SD-UC-10.md) | Done (header and FR fixed; actor renamed) |
-| UC-11 Receive Below-Threshold Alert | [SD-UC-11](SD-UC-11.md) | Recovered, review (recipients and episode rule aligned with AD-UC-11 v1.0) |
+| UC-11 Receive Below-Threshold Alert | [SD-UC-11](SD-UC-11.md) | Done (v2.2 02/12: loop over blood types, resolve branch; called from SD-UC-17; aligned with AD-UC-11 v1.1) |
 | UC-12 Sign in with NBC account | [SD-UC-12](SD-UC-12.md) | Reconstructed draft, review |
-| UC-13 Validate Clinical Demand Data | [SD-UC-13](SD-UC-13.md) | Recovered, review |
-| UC-14 Respond to Data Verification Request | [SD-UC-14](SD-UC-14.md) | Done |
-| UC-15 Review and Approve Blood Forecast | [SD-UC-15](SD-UC-15.md) | Done |
+| UC-13 Validate Clinical Demand Data | [SD-UC-13](SD-UC-13.md) | Done (v2 02/12: redrawn to match AD-UC-13 v0.9) |
+| UC-14 Respond to Data Verification Request | [SD-UC-14](SD-UC-14.md) | Done (v2 02/12: input check, one result notification; aligned with AD-UC-14 v1.1) |
+| UC-15 Review and Approve Blood Forecast | [SD-UC-15](SD-UC-15.md) | Done (v2.2 02/12: trigger = period Finalised by FR-03-08, early or at cut-off) |
 | UC-16 View Validated Blood Forecast | [SD-UC-16](SD-UC-16.md) | Done |
 | UC-17 Synchronise NBC Inventory | [SD-UC-17](SD-UC-17.md) | Done (new use case, approved 2026-11-01) |
 

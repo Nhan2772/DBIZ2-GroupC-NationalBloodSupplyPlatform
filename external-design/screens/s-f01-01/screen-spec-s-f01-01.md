@@ -47,7 +47,7 @@
 | Error | `img/s-f01-01-error.png` | Invalid fields (FR-01-06): banner plus a message under each invalid field (quantity 0, product, urgency, needed-by, contact name and phone empty); O− kept; values kept. The uncertain-result error is described in section 4 only |
 | Success | `img/s-f01-01-success.png` | Success banner, request summary, status "Đang chờ xử lý" |
 
-All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../ui-conventions.md#6-design-tokens)), except the colours listed in open question 7.
+All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../../ui-conventions.md#6-design-tokens)).
 
 ## 3. Element inventory
 
@@ -85,7 +85,7 @@ Vietnamese labels are written as they appear in the mockup.
 | 16 | Blood product | Label and select | label "Chế phẩm máu *"; `request.blood_product`, list from the approved product catalogue (release 1: red blood cells only, BR-01); placeholder "Chọn chế phẩm máu"; sample value "Hồng cầu lắng" | Yes | one value of the list |
 | 17 | Blood product hint | Helper text | static: "Danh sách theo danh mục chế phẩm đã duyệt." | Yes | replaced by the error message when invalid |
 | 18 | Urgency | Label and select | label "Mức độ khẩn *"; `request.urgency`, the three values of BR-01 in the order of BR-05: Emergency "Cấp cứu", Urgent "Khẩn", Periodic "Định kỳ" (labels proposed in UI conventions §1.2, to confirm with the client); placeholder "Chọn mức độ khẩn"; the mockup shows the sample value "Định kỳ" | Yes | one of the 3 values (BR-01) |
-| 19 | Urgency hint | Helper text | static: "Danh sách giá trị lấy từ hệ thống." (open question 11) | Yes | replaced by the error message when invalid |
+| 19 | Urgency hint | Helper text | static: "Danh sách giá trị lấy từ hệ thống." | Yes | replaced by the error message when invalid |
 | 20 | Needed by | Label and date and time input with calendar icon | label "Cần trước ngày *"; `request.needed_by`; placeholder "dd/MM/yyyy HH:mm" | Yes | valid date and time in the format dd/MM/yyyy HH:mm, Vietnam time (UTC+07:00); not in the past (BR-10) |
 | 21 | Needed by hint | Helper text | static: "Định dạng dd/MM/yyyy HH:mm, giờ Việt Nam." | Yes | replaced by the error message when invalid |
 | 22 | Reason | Label and multi-line text | label "Lý do (không bắt buộc)"; `request.reason`; placeholder "Nêu lý do cần máu"; no helper text | No | at most 500 characters (BR-10) |
@@ -193,6 +193,8 @@ Differences between the five images and this spec. Fix them in Figma before expo
 | 3 | Phone number format and maximum length of Reason? | No | Closed (BR-10): phone 10 or 11 digits starting with 0, spaces and dots ignored; Reason at most 500 characters. |
 | 4 | Is Reason required for the most urgent level? | No | Closed (BR-10): optional for every level. |
 | 6 | Which element numbers should the numbered images show? | No | Closed: five numbered images made from section 3 (39 elements, section 2). |
+| 9 | SD-UC-01 says BR-10 sets the maximum quantity per request, but BR-10 in W0 has no maximum. What is it? | No | Open. Default: no maximum on the screen. |
+| 10 | The UI conventions §4.2 have no copy for the BR-10 errors (past date, name too long, phone format, Reason too long). Add the proposed texts in section 4. | No | Open. |
 
 ---
 
