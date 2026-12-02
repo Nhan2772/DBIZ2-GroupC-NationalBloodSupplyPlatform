@@ -51,7 +51,7 @@
 
 The Overdue and Responded views of a request have no image; they are described in section 4. An Overdue request appears in the list of every image.
 
-All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../ui-conventions.md#6-design-tokens)), except the colours listed in open question 8.
+All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../../ui-conventions.md#6-design-tokens)), except the colours listed in open question 8.
 
 ## 3. Element inventory
 

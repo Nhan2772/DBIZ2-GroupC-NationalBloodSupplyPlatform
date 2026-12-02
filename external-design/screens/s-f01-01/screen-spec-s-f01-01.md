@@ -47,7 +47,7 @@
 | Error | `img/s-f01-01-error.png` | Invalid fields (FR-01-06): banner plus a message under each invalid field (quantity 0, product, urgency, needed-by, contact name and phone empty); O− kept; values kept. The uncertain-result error is described in section 4 only |
 | Success | `img/s-f01-01-success.png` | Success banner, request summary, status "Đang chờ xử lý" |
 
-All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../ui-conventions.md#6-design-tokens)).
+All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../../ui-conventions.md#6-design-tokens)).
 
 ## 3. Element inventory
 

@@ -76,15 +76,15 @@ Hospital Staff may record usage only, the plan only, or both in one session, in 
 flowchart LR
   A(["Hospital receives a verification email from NBC"]) --> U6["UC-06 Sign in with Hospital account"]
   U6 --> U14["UC-14 Respond to Data Verification Request"]
-  U14 --> Z(["Flagged data verified"])
+  U14 --> Z(["Response sent; the NBC Analyst decides on the record in UC-13"])
 ```
 
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 | UC-06 Sign in with Hospital account | not needed (as in Hospital Staff Flow 1) | S-F04-01 |
-| 2 | UC-14 Respond to Data Verification Request | `AD-UC-14.md` (v1.0) | S-F03-03 |
+| 2 | UC-14 Respond to Data Verification Request | `AD-UC-14.md` (v1.1) | S-F03-03 |
 
-NBC checks the blood usage (UC-04) and the blood demand (UC-05) that the hospital submitted. When it finds a problem (for example an unusually high usage, a missing value or an invalid value), it flags the data and sends it back, and the hospital gets an email. UC-04, UC-05 and the NBC check itself are not boxes here: the first two happened earlier in Hospital Staff Flow 2, and the check is done by NBC. The hospital answers on its own screen (S-F03-03), inside UC-14, so it does not go back to UC-04 or UC-05; how it answers each kind of problem is drawn in `AD-UC-14.md`.
+NBC checks the blood usage (UC-04) and the blood demand (UC-05) that the hospital submitted. When it finds a problem (for example an unusually high usage, a missing value or an invalid value), it flags the data and sends it back, and the hospital gets an email. UC-04, UC-05 and the NBC check itself are not boxes here: the first two happened earlier in Hospital Staff Flow 2, and the check is done by NBC. The hospital answers on its own screen (S-F03-03), inside UC-14, so it does not go back to UC-04 or UC-05; how it answers each kind of problem is drawn in `AD-UC-14.md`. The response does not decide the record: the NBC Analyst still accepts or excludes it in UC-13. If the hospital does not answer before the deadline, the request becomes Overdue, the hospital can no longer answer, and the Analyst is told there was no response (AD-UC-14 v1.1, SD-UC-14 v2).
 
 ## NBC Blood Storage and Distribution Department: Flow 1 — Fulfil hospital blood requests
 

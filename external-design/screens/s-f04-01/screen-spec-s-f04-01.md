@@ -48,7 +48,7 @@
 | Error (sign-in failed) | `img/s-f04-01-error-failed.png` | Banner "Không thể đăng nhập"; the account type and the account name are kept, the password is cleared |
 | Success | none | The screen is replaced by the workspace of the role (section 4) |
 
-All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../ui-conventions.md#6-design-tokens)), except the colours listed in section 9.
+All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../../ui-conventions.md#6-design-tokens)), except the colours listed in section 9.
 
 ## 3. Element inventory
 
@@ -103,7 +103,7 @@ Vietnamese labels are written as they appear in the mockup.
 | 6 | Sign-in accepted: NBC Blood Storage and Distribution Department | automatic | Opens the request queue (`screen-list.md` "Home after sign in (NBC)"; open question 1) | S-F01-03 |
 | 7 | Sign-in accepted: NBC Forecasting Analyst | automatic | Opens the demand data review (`screen-list.md` "Home after sign in (analyst)") | S-F03-02 |
 | 8 | Sign-in accepted: NBC Operations | automatic | Opens the validated forecast (`screen-list.md` "Home after sign in (NBC Operations)") | S-F03-05 |
-| 9 | Sign-in accepted after an email link or an expired session | automatic | Returns to the screen the link asked for: verification email → S-F03-03; below-threshold alert → S-F02-02; draft forecast ready → S-F03-04 (`screen-transition.md`) | S-F03-03, S-F02-02 or S-F03-04 |
+| 9 | Sign-in accepted after an email link or an expired session | automatic | Returns to the screen the link asked for: verification email → S-F03-03; verification result (to the analyst) → S-F03-02; below-threshold alert → S-F02-02; draft forecast ready → S-F03-04 (`screen-transition.md`) | S-F03-03, S-F03-02, S-F02-02 or S-F03-04 |
 
 Leaving the screen with typed values discards them; no confirmation dialog is shown (no modal for this screen in `screen-list.md`).
 

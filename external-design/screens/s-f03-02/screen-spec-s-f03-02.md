@@ -9,7 +9,7 @@
 | Feature | F-03 Clinical Demand & Forecasting |
 | Use cases / FRs | UC-13 · FR-03-02, FR-03-03; related FR-03-04, FR-03-08, FR-04-03, FR-04-04 |
 | Activity / Sequence | [`AD-UC-13`](../../../activity/AD-UC-13.md) (v0.9) · [`SD-UC-13`](../../../use-case/SD-UC-13.md) (v2) |
-| Usage Flow | NBC Forecasting Analyst Flow 1, [`usage-flow.md`](../usage-flow.md) |
+| Usage Flow | NBC Forecasting Analyst Flow 1, [`usage-flow.md`](../../usage-flow.md) |
 | Frame size | **1440 × 1024 px**, desktop, 1× (no mobile mockup) |
 | Mockup images | `img/s-f03-02-{default,empty,loading,error,success}.png`, the two Default variants `img/s-f03-02-{responded,waiting}.png`, and each corresponding `-numbered.png` (14 PNG). HTML sources of the two variants: `src/s-f03-02-{responded,waiting}.html` (1440 × 1024, Inter, UI conventions §6 tokens) |
 | Design reference | **Canonical screen `external-design/screens/s-f01-01`** (same outer layout); project UI Conventions v2.0 |
@@ -18,7 +18,7 @@
 
 ## 1. Purpose
 
-**Shown when:** an authorised NBC Forecasting Analyst opens the clinical demand review workspace through the common sign-in (`S-F04-01`) or Analyst menu. The analyst selects a hospital, date range and blood group. NBSP loads usage quantities, transfusion-patient counts, scheduled demand, flags and their reasons (`FR-03-02`).
+**Shown when:** an authorised NBC Forecasting Analyst opens the clinical demand review workspace through the common sign-in (`S-F04-01`), the Analyst menu, or the link in the verification-result email (response or no response, ADR-006), which opens the record. The analyst selects a hospital, date range and blood group. NBSP loads usage quantities, transfusion-patient counts, scheduled demand, flags and their reasons (`FR-03-02`).
 
 **Main task:** choose a flagged record and **Chấp nhận bản ghi**, **Loại khỏi dự báo**, or **Yêu cầu xác minh**. A verification request becomes `Pending Verification` and is handed off to Hospital Staff on UC-14; it is **not** an instant successful verification. While the hospital has not answered, the record shows "Đang chờ bệnh viện phản hồi". When the result comes back, the record returns to the review with the hospital response (or "no response" when the request is `Overdue`) and the analyst accepts or excludes it; a "no response" record can be accepted only with a note (`FR-03-03`, AD-UC-13 v0.9). A record is sent for verification at most once. The server appends the decision history (`FR-04-04`).
 
@@ -209,6 +209,7 @@ Every number refers to a visible element or UI group; English terms in the spec 
 
 - Aligned with AD-UC-13 v0.9 and SD-UC-13 v2: new element 31 (hospital response and prior value on the returned record) and element 32 ("Đang chờ bệnh viện phản hồi" label); element 24 hidden once used; SR-13-04 reworded ("no response" decided at the same step), new SR-13-10 and SR-13-11; purpose, interactions 5 and 8 and FR-03-04 row updated.
 - Two Default variants added with images: `s-f03-02-responded.png` (element 31) and `s-f03-02-waiting.png` (element 32), each with its numbered image (14 PNG in total). They follow the S-F01-01 shell; the warning chip and the flag-reason box use the `color/warning` and `color/warning-bg` tokens of UI conventions §6, so they look slightly redder than the amber of the five v3.1 images (open question 4).
+- Usage Flow link fixed to `../../usage-flow.md` (the v3.1 path `../usage-flow.md` pointed inside `screens/`); entry from the verification-result email added to the purpose.
 - The HTML sources of the two variants are in `src/` so the images can be edited or rebuilt in Figma without redrawing.
 - Element 18 lists the two new chip texts; §4 has the two variant rows; §2 tables list the new images.
 
