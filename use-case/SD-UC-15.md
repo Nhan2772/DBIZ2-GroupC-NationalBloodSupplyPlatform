@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Use case | UC-15 Review and Approve Blood Forecast |
-| Version | v2 (02/12/2026: explicit Publish step, each decision saved when made, multi-select, model-error branch, review deadline) |
+| Version | v2.1 (02/12/2026: explicit Publish step, each decision saved when made, multi-select, model-error branch, review deadline; two decision branches as in AD-UC-15 v1.4) |
 | FRs | FR-03-05, FR-03-06; supporting: FR-04-04 (audit of review decisions); trigger comes from FR-03-08 (period Finalised) |
 
 ```mermaid
@@ -28,11 +28,9 @@ sequenceDiagram
         NBSP-->>FA: Show Needs Review and Normal groups, flag reasons, previous forecast accuracy
 
         loop Until no Needs Review item is undecided
-            alt Approve as is (one or more selected items)
-                FA->>NBSP: Approve selected items
-            else Adjust and approve (one item)
-                FA->>NBSP: Approve with adjusted value and reason
-            else Reject (one or more selected items)
+            alt Approve
+                FA->>NBSP: Approve selected items as is, or adjust the value of one item with a reason and approve
+            else Reject
                 FA->>NBSP: Reject selected items with one reason
             end
             NBSP->>NBSP: Save each decision at once (system and adjusted value, reviewer, time, reason)
@@ -51,7 +49,8 @@ sequenceDiagram
 
 - Each click on Approve, Adjust or Reject is the save. There is no separate Save button, and a value being typed is not saved until the Analyst clicks an action.
 - Until Publish, the Analyst can change a decision by selecting the item again; every change is audited (FR-04-04). After Publish the decisions of the batch are locked.
-- Publish is enabled only when no item of the batch is still Draft and at least one item is Approved (screen rule SR-15-05, S-F03-04).
+- Publish is enabled only when no item of the batch is still Draft (FR-03-06) and at least one item is Approved.
+- The two alt branches match decision d2 of AD-UC-15: `[approve]` covers approve as is (one or more items) and adjust and approve (one item); `[reject]` needs a reason.
 - A rejected item and a hospital skipped for insufficient data get no value in this version; UC-16 shows the last approved value of an earlier period with a "previous period" label (SD-UC-16).
 - Review deadline (configurable, W0 Table 3): before the deadline the Scheduler reminds the Analyst; if the batch is still not published at the deadline, the Analyst and NBC Operations are notified. NBSP never publishes on its own (BR-07). These timed notices are not drawn here (ADR-004).
 - A rejected item is not regenerated in release 1; its reason goes to the NBSP Data/ML Team outside NBSP (W0 Table 3).
