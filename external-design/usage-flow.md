@@ -145,9 +145,9 @@ flowchart LR
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 (if no active session) | UC-12 Sign in with NBC account | "not needed" (as in the Dept Flow 1) | S-F04-01 |
-| 2 | UC-13 Validate Clinical Demand Data | `AD-UC-13.md` (v0.7) | S-F03-02 |
+| 2 | UC-13 Validate Clinical Demand Data | `AD-UC-13.md` (v0.9) | S-F03-02 |
 
-Inside UC-13, not separate boxes: the Analyst selects hospital, date range and blood group, and NBSP shows blood usage, transfusion-patient counts, scheduled demand and anomaly reasons (FR-03-02). For a flagged record the Analyst can Accept, Exclude or Request Verification (FR-03-03). A verification request becomes Pending Verification and goes to Hospital Staff, who answer in UC-14 (see "Hospital Staff: Flow 3 — Respond to a data verification request"). An overdue verification may be accepted with a note or excluded.
+Inside UC-13, not separate boxes: the Analyst selects hospital, date range and blood group, and NBSP shows blood usage, transfusion-patient counts, scheduled demand and anomaly reasons (FR-03-02). For a flagged record the Analyst can Accept, Exclude or Request Verification (FR-03-03). A verification request becomes Pending Verification and goes to Hospital Staff, who answer in UC-14 (see "Hospital Staff: Flow 3 — Respond to a data verification request"). The Analyst does not wait: the record shows "Đang chờ bệnh viện phản hồi" and the Analyst goes on with other records. When the result comes back (a response, or no response when the request is Overdue), the record returns to the review with the hospital response and the Analyst accepts it (a note is required after no response) or excludes it. A record is sent for verification only once (AD-UC-13 v0.9, SD-UC-13 v2).
 
 A recorded decision does not finalise the whole forecasting period. The period becomes Finalised only under FR-03-08 (no unresolved flagged record, or the cut-off is reached).
 

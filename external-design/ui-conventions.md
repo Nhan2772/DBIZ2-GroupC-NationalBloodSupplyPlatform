@@ -152,7 +152,7 @@ For **every screen where the risk applies**, check the states below. They are **
 | `S-F02-02` — **Tổng quan tồn kho** | Hospital Staff, Dept, NBC Operations (read-only, same scope as the Dept) | Only data within the permitted scope; list and totals; latest sync time when available; for NBC roles, a banner and a "Dưới ngưỡng" badge on the affected blood-type tiles (UC-11) | UC-09 · FR-02-02 (FR-02-04 display) |
 | `S-F02-03` — **Đơn vị máu gần hết hạn** | Dept | Expiry date, days remaining, list by the configured criterion, earliest expiry first | UC-10 · FR-02-03 |
 | `S-F03-01` — **Ghi nhận nhu cầu máu theo kế hoạch** | Hospital Staff | Demand tied to scheduled surgery or periodic transfusion; period label and quantity | UC-05 · FR-03-01 |
-| `S-F03-02` — **Rà soát dữ liệu nhu cầu** | Forecasting Analyst | Filters for hospital, date range and blood type; anomaly flag + reason; Chấp nhận / Loại / Yêu cầu xác minh | UC-13 · FR-03-02, FR-03-03 |
+| `S-F03-02` — **Rà soát dữ liệu nhu cầu** | Forecasting Analyst | Filters for hospital, date range and blood type; anomaly flag + reason; Chấp nhận / Loại / Yêu cầu xác minh (once per record); "Đang chờ bệnh viện phản hồi" label; hospital response on a returned record | UC-13 · FR-03-02, FR-03-03 |
 | `S-F03-03` — **Phản hồi yêu cầu xác minh** | Hospital Staff | Flagged record and analyst note; confirm, correct or supplement (UC-14); change history kept | UC-14 · FR-03-04 |
 | `S-F03-04` — **Xem xét & duyệt dự báo** | Forecasting Analyst | Two groups Cần xem xét / Bình thường; a decision **per item** (approve as is, adjust and approve with a reason, reject with a reason); approve the Normal group; publish a version containing only approved items | UC-15 · FR-03-06 |
 | `S-F03-05` — **Dự báo đã duyệt** | NBC Operations | Only the published forecast, with forecast period and data scope; read access by role | UC-16 · FR-03-07 |
@@ -198,7 +198,9 @@ The messages below are **UI copy**. They add no behaviour or business branch bey
 | Anomalous demand data | **"Bản ghi này có dấu hiệu bất thường: [Lý do]. Vui lòng chọn hướng xử lý."** | `S-F03-02`, next to the record |
 | Verification requested | **"Đã ghi nhận yêu cầu xác minh. Bản ghi đang chờ phản hồi từ bệnh viện."** | `S-F03-02`, success |
 | Hospital responded | **"Đã gửi thông tin xác minh. Hệ thống đã ghi nhận phản hồi để chuyên viên xem xét."** | `S-F03-03`, success |
-| Verification overdue | **"Yêu cầu xác minh đã quá hạn. Vui lòng xem lại bản ghi và quyết định hướng xử lý theo quy định."** | `S-F03-02`, warning |
+| Verification overdue | **"Yêu cầu xác minh đã quá hạn. Vui lòng xem lại bản ghi và quyết định hướng xử lý theo quy định."** | `S-F03-02`, warning in element 31 when the result is "no response" |
+| Waiting for hospital | **"Đang chờ bệnh viện phản hồi. Bản ghi sẽ quay lại danh sách rà soát khi có kết quả."** | `S-F03-02`, element 32 (record card) |
+| Hospital response returned | **"Bệnh viện đã phản hồi yêu cầu xác minh. Xem phản hồi rồi chấp nhận hoặc loại bản ghi."** | `S-F03-02`, element 31 (record card) |
 | Forecast item approved | **"Đã duyệt mục dự báo."** | `S-F03-04`, action status |
 | Forecast item rejected | **"Đã ghi nhận quyết định từ chối mục dự báo cùng lý do. Mục này không được công bố."** | `S-F03-04`, action status |
 | Forecast version published | **"Đã công bố phiên bản dự báo. Phiên bản chỉ gồm các mục đã duyệt và sẵn sàng cho bộ phận vận hành xem."** | `S-F03-04`, success |
