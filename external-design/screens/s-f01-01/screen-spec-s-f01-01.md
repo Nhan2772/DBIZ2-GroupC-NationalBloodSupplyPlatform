@@ -9,7 +9,7 @@
 | Feature | F-01 Blood Ordering & Fulfillment |
 | Use cases / FRs | UC-01 · FR-01-01, FR-01-06 (as in `screen-list.md`); related FR-04-03 · BR-01, BR-10 |
 | Activity diagrams | AD-UC-01 |
-| Sequence diagrams | SD-UC-01 (v2, 21/11/2026) |
+| Sequence diagrams | SD-UC-01 (v2.1, 02/12/2026) |
 | Usage flow | Hospital Staff Flow 1 "Order blood and Receive" (`usage-flow.md` v2.3): S-F04-01 → **S-F01-01** → S-F01-02 |
 | Mockup images | `img/s-f01-01-default.png`, `img/s-f01-01-empty.png`, `img/s-f01-01-loading.png`, `img/s-f01-01-error.png`, `img/s-f01-01-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
 | Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), 1× (1440 px). Height grows with the content: 1134 px (default, empty), 1203 px (loading, error), 1024 px (success); the page scrolls vertically |

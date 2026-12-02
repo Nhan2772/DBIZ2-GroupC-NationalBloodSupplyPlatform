@@ -7,7 +7,7 @@ Lesson 4, analysis level: how the parts of NBSP talk to each other when Hospital
 | Field | Value |
 |---|---|
 | Use case | UC-02 View shipment details |
-| Version | v1.1 (02/12/2026: link to a non-existent AD-UC-02 removed) |
+| Version | v1.1 (02/12/2026: link to a non-existent AD-UC-02 removed; Order ID renamed Request ID as in S-F01-02) |
 | FRs | FR-01-04 |
 
 ```mermaid
@@ -17,8 +17,8 @@ sequenceDiagram
   participant B as NBSP Backend
   participant D as NBSP Database
   H->>P: open My Requests (list with status) and select a dispatched request
-  P->>B: fetch shipment details (Order ID)
-  B->>D: query order status, expiry date, ETA and delivery status
+  P->>B: fetch shipment details (Request ID)
+  B->>D: query request status, assigned units, expiry dates, ETA and shipment status
   D-->>B: shipment record details
   B-->>P: response shipment details payload
   P-->>H: display shipment details (expiry date, ETA, status)

@@ -9,7 +9,7 @@
 | Feature | F-01 Blood Ordering & Fulfillment |
 | Use cases / FRs | UC-02, UC-03 · FR-01-04, FR-01-05, FR-01-07 (as in `screen-list.md`); related FR-04-03 · BR-02, BR-03, BR-06 |
 | Activity diagrams | AD-UC-03 (action "Confirm arrival of dispatched shipment"); UC-02 has no activity diagram ("not needed", `usage-flow.md`) |
-| Sequence diagrams | SD-UC-02 (v1), SD-UC-03 (v1) |
+| Sequence diagrams | SD-UC-02 (v1.1), SD-UC-03 (v1) |
 | Usage flow | Hospital Staff Flow 1 "Order blood and Receive" (`usage-flow.md` v2.3): S-F04-01 → S-F01-01 → **S-F01-02** |
 | Mockup images | `img/s-f01-02-default.png`, `img/s-f01-02-empty.png`, `img/s-f01-02-loading.png`, `img/s-f01-02-error.png`, `img/s-f01-02-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
 | Frame width | 1440 px wide (desktop, UI conventions v2.0 §2.1), 1× (1440 × 1024 px in all five states); the page scrolls vertically when the content is longer |
