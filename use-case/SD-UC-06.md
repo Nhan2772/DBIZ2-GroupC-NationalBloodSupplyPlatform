@@ -1,14 +1,16 @@
 # Sequence Diagram: SD-UC-06 Sign in with hospital account
 
 Lesson 4, analysis level: how the parts of NBSP talk to each other when Hospital Staff sign in with a hospital account. The lifelines are the elements of the
-[physical design](../architecture/architecture.md). The user's own actions (what they choose or
-type) are shown in the activity diagram [AD-UC-06](../activity/AD-UC-06.md), not here.
+[physical design](../architecture/architecture.md). UC-06 has no activity diagram ("not needed" in
+[activity-index](../activity/activity-index.md): same sign-in for every flow, no business decision).
 
 | Field | Value |
 |---|---|
 | Use case | UC-06 Sign in with hospital account |
-| Version | v1 |
-| FRs | FR-04-01 |
+| Version | v2 (02/12/2026: session created only for valid credentials; landing screen S-F01-01; failure message per SR-003 of S-F04-01) |
+| FRs | FR-04-01; related FR-04-03 |
+| Business rules | BR-06 |
+| Screen | S-F04-01 |
 
 ```mermaid
 sequenceDiagram
@@ -18,16 +20,24 @@ sequenceDiagram
   participant D as NBSP Database
   H->>P: enter account name and password, click "Sign In"
   P->>B: send credentials payload (username, password)
-  B->>D: query hospital account and verify credentials
-  D-->>B: user data and password hash
-  B->>B: verify password and generate access token
+  B->>D: query hospital account by username
+  D-->>B: account data and password hash (or not found)
+  B->>B: verify password
   alt valid credentials
-    B-->>P: return auth success and access token / session
-    P-->>H: grant access and open hospital dashboard functions
+    B->>B: create session scoped to the user's hospital (FR-04-01, BR-06)
+    B-->>P: return auth success and session
+    P-->>H: open the blood request form (S-F01-01)
   else invalid credentials
-    B-->>P: return authentication error
-    P-->>H: show error message ("Invalid username or password")
+    B-->>P: return authentication error, no session created
+    P-->>H: show one sign-in failure message, keep account name, clear password
   end
 ```
 
 The `alt` fragment is an outcome decided inside the system, so it belongs in a sequence diagram.
+
+Notes:
+
+- The session is created only inside the `valid credentials` branch, so an invalid sign-in never produces a session or token.
+- The Database only returns the stored account; the Backend checks the password.
+- The failure message is the same for every cause (unknown account, wrong password, account of the other type), as SR-003 of S-F04-01 requires.
+- Account locking (state Locked in activity-index) is not modeled: no FR covers it (S-F04-01 open question 2).
