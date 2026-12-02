@@ -15,7 +15,7 @@
 | FRs covered | `FR-03-04` · `FR-04-04` |
 | Business rules applied | none with a BR ID (deadline is configuration, W0 Table 3) |
 | Version / status | v1.1 · Draft (29/11/2026: one end node; Analyst lane removed (the Analyst's decision is drawn in AD-UC-13); Responded and Overdue paths merged into one notification; trigger moved to the creation of the request) |
-| Author | Đào Bích Hằng (Project Brief) |
+| Author | Phung Duc Minh (Project Brief) |
 
 ## 1. Diagram
 
