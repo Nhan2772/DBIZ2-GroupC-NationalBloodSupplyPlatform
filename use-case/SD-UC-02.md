@@ -7,8 +7,10 @@ Lesson 4, analysis level: how the parts of NBSP talk to each other when Hospital
 | Field | Value |
 |---|---|
 | Use case | UC-02 View shipment details |
-| Version | v1.1 (02/12/2026: link to a non-existent AD-UC-02 removed; Order ID renamed Request ID as in S-F01-02) |
-| FRs | FR-01-04 |
+| Version | v1.1 (02/12/2026: link to a non-existent AD-UC-02 removed; Order ID renamed Request ID as in S-F01-02; BR-06 note) |
+| FRs | FR-01-04; related FR-04-03 |
+| Business rules | BR-06 |
+| Screen | S-F01-02 |
 
 ```mermaid
 sequenceDiagram
@@ -25,3 +27,7 @@ sequenceDiagram
 ```
 
 There is no `alt` fragment: the exchange only reads data and changes nothing (FR-01-04).
+
+Notes:
+
+- The hospital is not sent by the web app: the Backend takes it from the signed-in user's session and returns only requests of that hospital (BR-06, FR-04-03).

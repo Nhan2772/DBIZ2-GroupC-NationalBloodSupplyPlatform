@@ -7,7 +7,7 @@
 | Feature | `F-01 Blood Ordering & Fulfillment` (W0 Table 2) |
 | Primary actor | Hospital Staff |
 | Lanes | Hospital Staff · NBSP (name matches Context Diagram v4.1) · no external systems |
-| Inputs (L3-L5) | Context Diagram v4.1 · Use Case Diagram · Sequence: `SD-UC-03` (v1) · Architecture/ADR: not used · W1 rows: FR-01-05, FR-01-07 · W0 BR-03 |
+| Inputs (L3-L5) | Context Diagram v4.1 · Use Case Diagram · Sequence: `SD-UC-03` (v1.1) · Architecture/ADR: not used · W1 rows: FR-01-05, FR-01-07 · W0 BR-03 |
 | Trigger | Hospital Staff confirms arrival of a dispatched shipment (FR-01-05). |
 | Preconditions | Hospital Staff is signed in (assumed; UC-06 / FR-04-01). The shipment was dispatched (FR-01-03). |
 | Success end state | The request is Received and the received units are in the hospital inventory. |
@@ -93,5 +93,5 @@ Values in these rows are examples.
 | Every system action cites an FR | Pass | | |
 | Every FR of this use case appears in the diagram | Pass (2 of 2) | | |
 | Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Pass on reading (Hospital Staff, NBSP; Context Diagram v4.1) | | |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-03 v1: alt "shipment is Dispatched" / "not Dispatched" = d1; FR-01-05, FR-01-07) | | |
+| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass on reading (SD-UC-03 v1.1: alt "shipment is Dispatched" / "not Dispatched" = d1; FR-01-05, FR-01-07) | | |
 | AI critic prompt run, findings resolved or logged as open questions | | | |
