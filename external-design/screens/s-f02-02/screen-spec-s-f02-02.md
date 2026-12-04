@@ -135,6 +135,7 @@ All colours, fonts and corners come from the design tokens in
 | SR-006 | The UC-11 alert reaches the Dept and NBC Operations by email; inside NBSP it shows only as the banner, the "Dưới ngưỡng" chip and the alert detail here, with no menu badge and no alert screen. The banner stays in Success while the alert is Open. | UI Conventions OQ-03; FR-02-04 |
 | SR-007 | One Open alert per below-threshold episode; it resolves when stock recovers. The threshold is set at deployment and never shown or edited here. | AD-UC-11; UI Conventions OQ-07 |
 | SR-008 | Empty is not zero stock, Error is not Empty, and Success is shown only after the read completes. A real quantity of 0 returned by the query is shown as "0 đơn vị". | UI Conventions §2.2, §3.1, §4.1 |
+| SR-009 | Hospital scope: lots past their expiry date that are not recorded as Discarded are left out of the quantities (tiles 16, table 30) and shown in a separate row "Đã hết hạn, chưa ghi huỷ" with the number of units and a link "Ghi huỷ" to S-F02-01. Not drawn yet (frames to update). | W1 FR-02-02; W0 BR-09 |
 
 ## 7. Linked requirements
 
@@ -166,6 +167,10 @@ All colours, fonts and corners come from the design tokens in
 | 7 | usage-flow v2.3 says Hospital Staff "has no dashboard flow of its own yet". | No | Open. Entry for Hospital Staff taken from the Screen List (menu, S-F02-01 success). |
 | 8 | The second line of banners, the result panels and element 31 are new helper copy, and the banner drops "Xem tổng quan tồn kho." (an email link, pointless on this screen). | No | Open. Images v1.2 use the UI Conventions §4.2 primary messages; add the helper lines to the message library or shorten them. |
 | 9 | The Hospital Staff sidebar labels in `s-f02-02-hospital-default.png` are working names. v1.3 uses one item per Screen List screen: "Tạo yêu cầu máu" (S-F01-01), "Yêu cầu & lô hàng" (S-F01-02), "Ghi nhận sử dụng máu" (S-F02-01), "Tổng quan tồn kho" (S-F02-02), "Nhu cầu máu dự kiến" (S-F03-01), "Phản hồi xác minh" (S-F03-03). | No | Open. Confirm the labels in UI Conventions (menu wording). |
+
+## Changes in v1.4 (04/12/2026)
+
+- SR-009 added: expired hospital lots not recorded as Discarded are left out of available stock and shown separately (W1 FR-02-02, BR-09). The Figma frames and PNGs do not show this row yet.
 
 ## Changes in v1.3 (29/11/2026)
 

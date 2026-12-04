@@ -118,7 +118,7 @@ Only the image and Screen Spec **naming patterns** are illustrated above: some s
 | Activity diagram | `AD-UC-nn` | `AD-UC-15` | `activity/AD-UC-15.md` |
 | Screen | `S-Fxx-nn` | `S-F03-04` | Screen List |
 | Screen-local rule | `SR-nnn` or the spec's local convention | `SR-001` | The relevant Screen Spec |
-| Architecture decision | `ADR-nnn`, where referenced | `ADR-001` | Architecture §5; dedicated `adr/` directory not yet present |
+| Architecture decision | `ADR-nnn`, where referenced | `ADR-001` | Architecture §5; one file per decision in `architecture/adr/` (ADR-001 to ADR-010) |
 
 The traceability direction is:
 
@@ -132,7 +132,7 @@ Stakeholder requirement (StR)
     → Wireframes and acceptance tests
 ```
 
-**Numbering caution:** the local `F-xx` labels in *Architecture §3 (Functional design)* describe subfunctions and do **not** match the four business features `F-01`–`F-04` in **W0 Table 2**. For feature ownership and `FR-xx-yy` prefixes, always use **W0/W1**. Do not conflate these two numbering schemes.
+**Numbering caution:** the system functions in *Architecture §3 (Functional design)* are numbered `SF-xx`; `F-01`–`F-04` always mean the four business features of **W0 Table 2**. For feature ownership and `FR-xx-yy` prefixes, always use **W0/W1**.
 
 ## 5. Common workflows for editing and building
 
@@ -154,7 +154,7 @@ Stakeholder requirement (StR)
 
 - **Language:** the documentation, screen specifications and explanatory notes are in **English**; the **application UI is Vietnamese**. Internal identifiers and statuses remain in English.
 - **Date/time:** `dd/MM/yyyy`, `HH:mm` (24-hour) and `dd/MM/yyyy HH:mm` for timestamps; use Vietnamese time (`UTC+07:00`) where applicable. Use the authoritative rules in [UI Conventions §2](external-design/ui-conventions.md).
-- **Numbers and inventory:** use `đơn vị` for blood-unit quantities. Per W0 `BR-01`, release 1 handles **red blood cells** and **350 ml per bag**; do not silently extend this to other products or bag sizes.
+- **Numbers and inventory:** use `đơn vị` for blood-unit quantities. Per W0 `BR-01`, release 1 handles **red blood cells** only, and one unit is **one bag** of 250, 350 or 450 ml (the request may say "Any"); do not silently extend this to other products.
 - **UI dimensions:** standard desktop Figma frame **1440 × 1024 px**. Sidebar, top bar, typography, colours, spacing, message content and accessibility requirements come from [UI Conventions](external-design/ui-conventions.md), not individual AI preferences.
 - **UI states:** Default, Empty, Loading, Error and Success are the baseline presentation states. Some screen-specific states or overlays may also be documented; read their Screen Spec. Always distinguish `Empty` (valid query, zero results) from `Error` (could not retrieve or validate data).
 - **Role scoping:** Hospital Staff access their own hospital's records; NBC departments see only data permitted to their role. Authorization must be enforced by the system, not only by UI visibility (`BR-06`, `FR-04-03`).
@@ -171,9 +171,9 @@ This section is an **audit snapshot of `main` on 22 November 2026**, not an appr
 | Project | `project/project-brief.md` | Present. There is no separate decision log: decisions live in the W0 business rules, W1 acceptance criteria, the ADRs and the resolved open questions of each document. |
 | Context | `context/cvca.md`, `context/context-diagram.md` | Present. |
 | Use cases | `use-case/use-case-diagram.md`, `SD-UC-01.md` through `SD-UC-17.md` | Present; diagram content still needs normal review and trace checks. |
-| Architecture | `architecture/architecture.md` | Present. It refers to an `architecture/adr/` directory that does **not** exist on `main`; decisions appear in Architecture §5. |
+| Architecture | `architecture/architecture.md` | Present (v4, 2026-12-04). Decisions are listed in Architecture §5, one file each in `architecture/adr/` (ADR-001 to ADR-010). |
 | Function List | W0, W1, W2, W4, W5, W6 | All six current filenames exist as mapped in section 2. **W4 effective priorities** govern scope. |
-| Activity diagrams | `activity-index.md` and **10 `AD-UC-xx.md` files** | Present. The Activity Index contains stale feature-number references and historical “open” findings; reconcile against current W0/W1 before treating its rows as authoritative. |
+| Activity diagrams | `activity-index.md` and **10 `AD-UC-xx.md` files** | Present. The Activity Index findings, priorities (initial and effective) and object states were brought in line with W0/W1/W4 on 2026-12-04. |
 | External design | `usage-flow.md`, `screen-list.md`, `screen-transition.md`, `ui-conventions.md` | Present; Screen List declares **13 screens**. |
 | Screen Specs | **12 screen folders** with Screen Specs and `img/` | Planned `S-F03-01` folder/spec is **absent**. Existing screens may be drafts and require final review. |
 | Screen Spec filenames | `s-f02-02/screen-specs-s-f02-02.md`, `s-f03-03/screen-spec-s-f03-03-2.md` | These two names **differ from** the canonical `screen-spec-s-fxx-nn.md` pattern; resolve references before renaming. |

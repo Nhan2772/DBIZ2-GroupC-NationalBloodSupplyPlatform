@@ -14,7 +14,7 @@
 | Mockup images | `img/s-f01-01-default.png`, `img/s-f01-01-empty.png`, `img/s-f01-01-loading.png`, `img/s-f01-01-error.png`, `img/s-f01-01-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
 | Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), 1× (1440 px). Height grows with the content: 1134 px (default, empty), 1203 px (loading, error), 1024 px (success); the page scrolls vertically |
 | Figma frame | https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz (frames "S-F01-01 · Yêu cầu cấp máu · 1 to 5") |
-| Version | v1.2, 21/11/2026 (changes at the end of this file) |
+| Version | v1.3, 04/12/2026 (changes at the end of this file; the mockups do not show the bag-volume field yet) |
 | Status | Draft |
 
 ## 1. Purpose
@@ -80,10 +80,11 @@ Vietnamese labels are written as they appear in the mockup.
 | 11 | Section title | Header | static: "Thông tin máu cần cấp" | Yes | none |
 | 12 | Blood type | Label and single-choice chips (8, two rows of 4) | label "Nhóm máu *"; `request.blood_type`: A+, A−, B+, B−, AB+, AB−, O+, O−; the selected chip has a tick, a thicker border and a light background | Yes | exactly one of the 8 valid types (BR-01) |
 | 13 | Blood type hint | Helper text | static: "Chọn một nhóm máu theo ký hiệu ABO + Rh." | Yes | replaced by the error message when invalid |
-| 14 | Quantity | Label and number input with unit | label "Số lượng *"; `request.quantity`; placeholder "Nhập số lượng"; unit "đơn vị" inside the field (one unit = one 350 ml bag) | Yes | whole number of 1 or more (BR-01); maximum [TBD, open question 9] |
+| 14 | Quantity | Label and number input with unit | label "Số lượng *"; `request.quantity`; placeholder "Nhập số lượng"; unit "đơn vị" inside the field (one unit = one bag of the volume chosen in 17a) | Yes | whole number of 1 or more (BR-01), not above the configured maximum per request (BR-10) |
 | 15 | Quantity hint | Helper text | static: "Số nguyên từ 1 trở lên." | Yes | replaced by the error message when invalid |
 | 16 | Blood product | Label and select | label "Chế phẩm máu *"; `request.blood_product`, list from the approved product catalogue (release 1: red blood cells only, BR-01); placeholder "Chọn chế phẩm máu"; sample value "Hồng cầu lắng" | Yes | one value of the list |
 | 17 | Blood product hint | Helper text | static: "Danh sách theo danh mục chế phẩm đã duyệt." | Yes | replaced by the error message when invalid |
+| 17a | Bag volume | Label and select | label "Thể tích túi *"; `request.bag_volume`: "Bất kỳ" (default), "250 ml", "350 ml", "450 ml" (BR-01); helper "Chọn Bất kỳ nếu bệnh viện nhận được mọi thể tích; NBC dễ đáp ứng hơn." | No (to draw) | one value from the list; default "Bất kỳ" |
 | 18 | Urgency | Label and select | label "Mức độ khẩn *"; `request.urgency`, the three values of BR-01 in the order of BR-05: Emergency "Cấp cứu", Urgent "Khẩn", Periodic "Định kỳ" (labels proposed in UI conventions §1.2, to confirm with the client); placeholder "Chọn mức độ khẩn"; the mockup shows the sample value "Định kỳ" | Yes | one of the 3 values (BR-01) |
 | 19 | Urgency hint | Helper text | static: "Danh sách giá trị lấy từ hệ thống." | Yes | replaced by the error message when invalid |
 | 20 | Needed by | Label and date and time input with calendar icon | label "Cần trước ngày *"; `request.needed_by`; placeholder "dd/MM/yyyy HH:mm" | Yes | valid date and time in the format dd/MM/yyyy HH:mm, Vietnam time (UTC+07:00); not in the past (BR-10) |
@@ -112,7 +113,7 @@ Vietnamese labels are written as they appear in the mockup.
 | # | Element | Type | Content / data source | Required | Validation |
 |---|---|---|---|---|---|
 | 35 | Summary title | Header | static: "Tóm tắt yêu cầu" | No | none |
-| 36 | Request summary | List of label–value rows | "Mã yêu cầu" `request.id` ("[Mã yêu cầu]"); "Nhóm máu" `request.blood_type`; "Số lượng" `request.quantity` + " đơn vị"; "Chế phẩm máu" `request.blood_product`; "Mức độ khẩn" `request.urgency`; "Cần trước ngày" `request.needed_by`; "Lý do" `request.reason` ("—" when empty, see mockup correction 1); "Người liên hệ" `request.contact_name` · `request.contact_phone`; "Gửi lúc" `request.created_at` (dd/MM/yyyy HH:mm); "Trạng thái" (element 37) | No | read-only |
+| 36 | Request summary | List of label–value rows | "Mã yêu cầu" `request.id` ("[Mã yêu cầu]"); "Nhóm máu" `request.blood_type`; "Số lượng" `request.quantity` + " đơn vị"; "Thể tích túi" `request.bag_volume`; "Chế phẩm máu" `request.blood_product`; "Mức độ khẩn" `request.urgency`; "Cần trước ngày" `request.needed_by`; "Lý do" `request.reason` ("—" when empty, see mockup correction 1); "Người liên hệ" `request.contact_name` · `request.contact_phone`; "Gửi lúc" `request.created_at` (dd/MM/yyyy HH:mm); "Trạng thái" (element 37) | No | read-only |
 | 37 | Status chip | Chip, in the row "Trạng thái" | `request.status` = Pending, label "Đang chờ xử lý" (marker, text and colour) | No | read-only |
 | 38 | View shipment | Primary button | label "Xem chi tiết lô hàng" | No | none |
 | 39 | Send another request | Secondary button | label "Gửi yêu cầu khác" | No | none |
@@ -139,7 +140,7 @@ Vietnamese labels are written as they appear in the mockup.
 | 6 | Send another request (39) | click (success state) | Shows the empty form | stays |
 | 7 | Menu item "Yêu cầu cấp máu" (2) | click | Current screen; opens the empty form if the success state is shown | stays |
 | 8 | Menu item "Chi tiết lô hàng" (2) | click | Opens the shipment screen | S-F01-02 |
-| 9 | Menu item "Sử dụng & nhu cầu máu" (2) | click | Opens the blood usage and demand record (tabs "Sử dụng máu", "Nhu cầu theo kế hoạch", "Số dư đầu kỳ") | S-F02-01 |
+| 9 | Menu item "Sử dụng & nhu cầu máu" (2) | click | Opens the blood usage and demand record (tabs "Sử dụng máu", "Nhu cầu theo kế hoạch", "Số dư đầu kỳ / Kiểm kê") | S-F02-01 |
 | 10 | Menu item "Phản hồi xác minh" (2) | click | Opens the verification response | S-F03-03 |
 | 11 | Menu item "Tổng quan tồn kho" (2) | click | Opens the inventory dashboard | S-F02-02 |
 | 12 | Sign out (4) | click | Ends the session | S-F04-01 |
@@ -150,7 +151,7 @@ Leaving the screen with unsaved values discards them; no confirmation dialog is 
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | A request is created only if blood type, quantity, blood product, urgency, needed-by date and time, contact name and contact phone are all valid (and the optional reason, when given, is within its limit); otherwise nothing is created. | FR-01-06, BR-01, BR-10 |
+| SR-001 | A request is created only if blood type, quantity, blood product, bag volume, urgency, needed-by date and time, contact name and contact phone are all valid (and the optional reason, when given, is within its limit); otherwise nothing is created. | FR-01-06, BR-01, BR-10 |
 | SR-002 | After a failed validation every value already entered stays in the form. | FR-01-06 |
 | SR-003 | The screen shows "success" only after the server confirms the new request; while it waits, the fields and buttons are disabled so the request cannot be sent twice. If the result is unknown, the screen does not say that the request was sent or failed. | UI conventions v2.0 §3, §4.1; SD-UC-01 (success shown only after the request ID is returned) |
 | SR-004 | The new request has status Pending ("Đang chờ xử lý"); the screen does not show it as Dispatched or Received. "Đang vận chuyển" in the next-steps card is an explanatory label, not a status of this request. | FR-01-01, BR-02, UI conventions §1.2 |
@@ -193,8 +194,14 @@ Differences between the five images and this spec. Fix them in Figma before expo
 | 3 | Phone number format and maximum length of Reason? | No | Closed (BR-10): phone 10 or 11 digits starting with 0, spaces and dots ignored; Reason at most 500 characters. |
 | 4 | Is Reason required for the most urgent level? | No | Closed (BR-10): optional for every level. |
 | 6 | Which element numbers should the numbered images show? | No | Closed: five numbered images made from section 3 (39 elements, section 2). |
-| 9 | SD-UC-01 says BR-10 sets the maximum quantity per request, but BR-10 in W0 has no maximum. What is it? | No | Open. Default: no maximum on the screen. |
+| 9 | SD-UC-01 says BR-10 sets the maximum quantity per request, but BR-10 in W0 has no maximum. What is it? | No | Closed 04/12/2026: BR-10 now has a configurable maximum per request (W0 Table 3). |
 | 10 | The UI conventions §4.2 have no copy for the BR-10 errors (past date, name too long, phone format, Reason too long). Add the proposed texts in section 4. | No | Open. |
+
+## Changes in v1.3 (04/12/2026)
+
+- New element 17a "Thể tích túi" (250, 350, 450 ml or "Bất kỳ", default "Bất kỳ"; BR-01); the quantity counts bags, still labelled "đơn vị" (14) and the summary (36) shows the volume. To draw in the mockups.
+- Maximum quantity per request from BR-10 (question 9 closed).
+- Menu tab renamed "Số dư đầu kỳ / Kiểm kê" (W1 FR-02-07).
 
 ---
 

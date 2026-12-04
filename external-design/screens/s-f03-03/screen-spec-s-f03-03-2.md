@@ -14,7 +14,7 @@
 | Mockup images | `img/s-f03-03-default.png`, `img/s-f03-03-empty.png`, `img/s-f03-03-loading.png`, `img/s-f03-03-error.png`, `img/s-f03-03-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
 | Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), exported at 2x (2880 px). Height grows with the content: 1455 px (default), 1024 px (empty), 1527 px (loading), 1551 px (error), 1131 px (success); the page scrolls vertically |
 | Figma frame | Not yet in Figma. Draft frames on the design canvas https://claude.ai/artifact/BF77VmyRjL3vdqqTiHCMYU (frames "S-F03-03 · Phản hồi xác minh · 1 to 5") |
-| Version | v2.1, 02/12/2026 (changes at the end of this file) |
+| Version | v2.2, 04/12/2026 (changes at the end of this file) |
 | Status | Draft |
 
 ## 1. Purpose
@@ -92,7 +92,7 @@ Vietnamese labels are written as they appear in the mockup.
 | 19 | Response title | Header | static: "Phản hồi của bệnh viện" | Yes | none |
 | 20 | Response type | Label and single-choice cards (3) | label "Hướng phản hồi *"; `response.type`: "Xác nhận dữ liệu đúng" (Giữ nguyên giá trị đã gửi), "Sửa dữ liệu" (Nhập giá trị đúng và lý do sửa), "Bổ sung thông tin" (Giữ giá trị, giải thích thêm) | Yes | exactly one value (FR-03-04) |
 | 21 | Corrected value | Label and number input with unit | shown only for "Sửa dữ liệu"; "Giá trị đúng *"; `response.corrected_value`; placeholder "Nhập số đơn vị đúng"; unit of the flagged field | Yes for Correct | whole number of 1 or more [0 allowed? open question 4]; different from the sent value |
-| 22 | Corrected value hint | Helper text | static: "Số nguyên từ 1 trở lên." | Yes for Correct | replaced by the error message when invalid |
+| 22 | Corrected value hint | Helper text | static: "Số nguyên từ 1 trở lên. Sửa ở đây chỉ cập nhật dữ liệu dự báo; tồn kho được điều chỉnh qua Kiểm kê." (second sentence not drawn yet) | Yes for Correct | replaced by the error message when invalid |
 | 23 | Sent value reminder | Text beside element 21 | "Giá trị đã gửi: `record.flagged_value`" | Yes for Correct | read-only |
 | 24 | Response text | Label and multi-line text | label by type: "Ghi chú (không bắt buộc)" for Confirm, "Lý do sửa *" for Correct, "Thông tin bổ sung *" for Supplement; `response.note` | Yes for Correct and Supplement | not empty for Correct and Supplement (AD-UC-14 d2); maximum length [TBD] |
 | 25 | Response text hint | Helper text | static: "Chuyên viên NBC đọc ghi chú này khi xem lại bản ghi." | Yes | replaced by the error message when invalid |
@@ -177,6 +177,7 @@ Leaving the screen with unsent values discards them; no confirmation dialog is s
 | SR-006 | "Success" is shown only after the server confirms; while it waits, the fields and buttons are disabled so the response cannot be sent twice. If the result is unknown, the screen does not say that it was sent or failed. | UI conventions v2.0 §3, §4.1 |
 | SR-007 | Hospital Staff see and answer only their own hospital's verification requests. | BR-06, FR-04-03 |
 | SR-008 | A request still unanswered at the forecast cut-off is excluded from the forecast; the screen does not promise otherwise. | BR-08, FR-03-08 |
+| SR-010 | A correction changes only the demand record used for forecasting; it changes neither the usage history nor the hospital inventory, which Hospital Staff correct with a stock count on S-F02-01. | W1 FR-03-04, FR-02-07; W0 Table 3 |
 | SR-009 | No count badge is shown on the menu: verification requests reach the hospital by email, and the menu item leads to them. | `screen-list.md`, `screen-transition.md`, UI conventions OQ-03 |
 | SR-010 | State is never shown by colour alone: a selected response type has a filled radio and a border, an error an icon and text, a status chip a marker and a word. | UI conventions v2.0 §5 |
 
@@ -235,6 +236,10 @@ Leaving the screen with unsent values discards them; no confirmation dialog is s
 - [x] Every navigation target is a Screen ID that exists in the Screen List.
 - [x] Every element that displays data names the field it displays.
 - [x] Every linked FR exists in the Function List, and every action of this screen in AD-UC-14 is covered by an interaction row. *(open → 1, 7; review → elements 11–18; confirm/correct/supplement → 2–3; complete → 4 and Success; incomplete → Error; deadline → Overdue view)*
+
+## Changes in v2.2 (04/12/2026)
+
+- SR-010 and hint 22: a correction updates forecast data only; stock is corrected with a stock count (W1 FR-03-04, FR-02-07). The hint text is not drawn in the mockups yet.
 
 ## Changes in v2.1 (02/12/2026)
 

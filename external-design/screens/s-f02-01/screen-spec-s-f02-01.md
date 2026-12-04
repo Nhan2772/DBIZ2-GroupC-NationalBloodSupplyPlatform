@@ -7,14 +7,14 @@
 | Actor | Hospital Staff |
 | Priority | Must (highest of its FRs). Effective priorities in W4: FR-02-01 Must, FR-02-06 Should (R2), FR-02-07 Should (R2), FR-03-01 Could (R3) |
 | Feature | F-02 Inventory Monitoring & Usage (owner of the Screen ID); also serves F-03 Clinical Demand & Forecasting (FR-03-01) |
-| Use cases / FRs | UC-04, UC-05 · FR-02-01, FR-02-06, FR-02-07 (opening balance tab: entered once, per blood type quantity and earliest expiry date, stored as one lot; later changes by the NBSP administrator), FR-03-01 |
+| Use cases / FRs | UC-04, UC-05 · FR-02-01, FR-02-06, FR-02-07 (tab "Số dư đầu kỳ / Kiểm kê": opening balance first, then stock counts with a reason; NBC units only; the difference is stored as an inventory adjustment), FR-03-01 |
 | Activity diagrams | AD-UC-04 (v0.2), AD-UC-05 (v0.1) |
 | Sequence diagrams | SD-UC-04, SD-UC-05 |
 | Usage flow | Hospital Staff Flow 2 "Record blood usage and planned blood demand" (`usage-flow.md` v2.3): S-F04-01 → **S-F02-01**. The decision "What to record?" is the choice of tab; the loop "More to record?" stays on this screen |
 | Mockup images | `img/s-f02-01-default.png`, `img/s-f02-01-empty.png`, `img/s-f02-01-loading.png`, `img/s-f02-01-error.png`, `img/s-f02-01-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
 | Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), exported at 2x (2880 px). Height grows with the content: 1035 px (default), 1298 px (empty), 1368 px (loading), 1127 px (error), 1024 px (success); the page scrolls vertically |
 | Figma frame | Not yet in Figma. Draft frames on the design canvas https://claude.ai/artifact/BF77VmyRjL3vdqqTiHCMYU (frames "S-F02-01 · Sử dụng & nhu cầu máu · 1 to 5") |
-| Version | v2.0, 21/11/2026 (replaces S-F02-01 v1.2 and S-F03-01 v1.2; changes at the end of this file) |
+| Version | v2.1, 04/12/2026 (changes at the end of this file; the stock count, bag volume and reason list are not drawn yet) |
 | Status | Draft |
 
 ## 1. Purpose
@@ -23,7 +23,7 @@
 
 - **"Sử dụng máu" (UC-04):** blood units used for a patient or discarded. The user chooses the blood type and product and enters the quantity, the date, the status Used or Discarded and a reason. NBSP deducts the units from the hospital lots, earliest expiry first (BR-09), and appends the transaction to the usage history (FR-02-01). An incomplete record, or a quantity above the stock, changes nothing and shows the reason (FR-02-06).
 - **"Nhu cầu theo kế hoạch" (UC-05):** a scheduled surgery or a periodic transfusion plan that will need blood. NBSP stores the plan as input for the NBC forecast; an invalid plan is not saved and the reason is shown (FR-03-01, IF clause).
-- **"Số dư đầu kỳ" (FR-02-07):** the hospital's opening inventory, entered once before the first usage record. Per blood type, the user enters the quantity and the earliest expiry date at a cut-off date; NBSP stores each blood type as one lot with that expiry date, so FEFO applies from the start. After the save the tab is read-only; a later change is made by the NBSP administrator.
+- **"Số dư đầu kỳ / Kiểm kê" (FR-02-07):** first the hospital's opening inventory, entered before the first usage record (or imported by the project team at go-live). Per blood product, bag volume and blood type, the user enters the quantity and the earliest expiry date at a cut-off date; NBSP stores each line as one lot with that expiry date, so FEFO applies from the start. Afterwards the same tab records a **stock count** (section 3.9): the counted quantity of NBC units that are not expired, with a reason; NBSP adds or deducts lots for the difference and stores it as an inventory adjustment, not as usage. Only units supplied by NBC (NBC label on the bag) are counted (BR-12).
 
 **The user leaves this screen when:** the work is saved and the user presses "Xem tổng quan tồn kho" (to S-F02-02), opens another menu item, or signs out. "Ghi nhận thêm" and "Ghi nhận nhu cầu theo kế hoạch" stay on this screen.
 
@@ -91,8 +91,8 @@ Vietnamese labels are written as they appear in the mockup.
 | 19 | Usage date | Label and date input with calendar icon | label "Ngày sử dụng / loại bỏ *"; `usage.usage_date`; placeholder "dd/MM/yyyy" | Yes | valid date dd/MM/yyyy; not after today (Vietnam time); earliest date [TBD, open question 2] |
 | 20 | Usage date hint | Helper text | static: "Định dạng dd/MM/yyyy, không sau hôm nay." | Yes | replaced by the error message when invalid |
 | 21 | Status | Label and single-choice cards (2) | label "Trạng thái *"; `usage.status`: Used "Đã sử dụng" (Truyền cho bệnh nhân), Discarded "Đã loại bỏ" (Hết hạn, hỏng, không đạt) | Yes | exactly one value |
-| 22 | Reason | Label and multi-line text | label "Lý do *"; `usage.reason`; placeholder "Nêu lý do sử dụng hoặc loại bỏ" | Yes (default, open question 1) | not empty; maximum length [TBD] |
-| 23 | Reason hint | Helper text | static: "Ví dụ: truyền máu trong phẫu thuật; hết hạn dùng; túi máu hỏng." | Yes | replaced by the error message when invalid |
+| 22 | Reason | Label and select, with a note field for "Khác" | label "Lý do *"; `usage.reason`, list by status (BR-12): Used "Phẫu thuật", "Cấp cứu / chấn thương", "Truyền máu định kỳ", "Điều trị khác"; Discarded "Hết hạn", "Hỏng khi nhận", "Thiếu khi nhận", "Hỏng khi bảo quản", "Khác" (note required) | Yes (list not drawn yet) | one value of the list for the chosen status; note at most 500 characters |
+| 23 | Reason hint | Helper text | static: "Chỉ ghi nhận túi máu do NBC cấp. Túi đã hết hạn chỉ được ghi Loại bỏ." (BR-09, BR-12) | Yes | replaced by the error message when invalid |
 | 24 | Save usage | Primary button | label "Lưu dữ liệu sử dụng" (UI conventions §1.1); while saving a spinner and "Đang lưu…" | Yes | disabled while saving |
 | 25 | Clear form | Secondary button | label "Xóa biểu mẫu" | No | disabled while saving |
 | 26 | Field error messages | Inline text with error icon | one message under each invalid field, in place of its helper text (texts in section 4); used in all three tabs | No | shown only after a rejected save |
@@ -176,6 +176,7 @@ Vietnamese labels are written as they appear in the mockup.
 | 74 | Opening balance notice | Notice (`role="status"`) with info icon | before the save: "**Bệnh viện chưa có số dư đầu kỳ.** Nhập một lần, trước lần ghi nhận sử dụng đầu tiên: số đơn vị và hạn dùng sớm nhất của từng nhóm máu tại ngày chốt. Mỗi nhóm máu được lưu thành một lô; nếu một giá trị thiếu hoặc không hợp lệ, hệ thống không lưu gì."; after the save: "Số dư đầu kỳ chỉ nhập một lần. Cần thay đổi, liên hệ quản trị viên NBSP." The first sentence is also shown at the top of the usage tab while no balance is stored | Yes | none |
 | 75 | Section title | Header | static: "Số dư đầu kỳ theo nhóm máu" | Yes | none |
 | 76 | Blood product | Label and select | "Chế phẩm máu *"; `opening_balance.blood_product`; placeholder "Chọn chế phẩm máu" | Yes | one value of the enabled list (BR-01) |
+| 76a | Bag volume | Label and select | "Thể tích túi *"; `opening_balance.bag_volume`: 250 ml, 350 ml, 450 ml; helper "Nhập riêng cho từng thể tích." | No (to draw) | one value of the list (BR-01) |
 | 77 | Blood product hint | Helper text | static: "Nhập riêng cho từng chế phẩm." | Yes | hidden after the save |
 | 78 | Cut-off date | Label and date input with calendar icon | "Ngày chốt số dư *"; `opening_balance.cutoff_date` | Yes | valid date dd/MM/yyyy; not after today |
 | 79 | Cut-off date hint | Helper text | static: "Số dư tính đến hết ngày này." | Yes | replaced by the error message when invalid; hidden after the save |
@@ -189,7 +190,17 @@ Vietnamese labels are written as they appear in the mockup.
 | 87 | Stored balance title | Header | static: "Số dư hiện lưu" | Yes | none |
 | 88 | Stored product row | Label–value row | "Chế phẩm" `opening_balance.blood_product` ("—" before the save) | Yes | read-only |
 | 89 | Stored balance status | Chip | "Chưa nhập số dư" (dot) or "Đã lưu · `opening_balance.saved_at`" (tick) | Yes | read-only |
-| 90 | Stored balance note | Helper text | static: "Nhập một lần, trước lần ghi nhận sử dụng đầu tiên. Thay đổi sau đó do quản trị viên NBSP thực hiện. Ghi nhận nhu cầu theo kế hoạch không cần số dư." | Yes | none |
+| 90 | Stored balance note | Helper text | static: "Nhập một lần, trước lần ghi nhận sử dụng đầu tiên. Sau đó điều chỉnh tồn kho bằng Kiểm kê. Ghi nhận nhu cầu theo kế hoạch không cần số dư." | Yes | none |
+
+### 3.9 Stock count (FR-02-07, after the opening balance; not drawn yet)
+
+| # | Element | Type | Content / data source | Required | Validation |
+|---|---|---|---|---|---|
+| 91 | Start stock count | Secondary button | label "Kiểm kê"; shown once an opening balance is stored | No | none |
+| 92 | Count table | Same columns as 80 to 83, per product and bag volume, pre-filled with the recorded quantity of lots not expired, plus a column "Chênh lệch" (counted minus recorded) | `stock_count.lines[type]` | Yes | whole number of 0 or more; earliest expiry required when the counted quantity is above the recorded one |
+| 93 | Count reason | Select and note | label "Lý do kiểm kê *"; "Ghi nhận sử dụng bị sai", "Nhận máu ngoài hệ thống khi có sự cố", "Khác" (note required) (BR-12) | Yes | one value; note at most 500 characters |
+| 94 | Count hint | Helper text | static: "Chỉ đếm túi do NBC cấp, còn hạn dùng. Ghi Loại bỏ cho túi hết hạn trước khi kiểm kê." | Yes | none |
+| 95 | Save stock count | Primary button | label "Lưu kiểm kê" | Yes | disabled while saving; NBSP adds a lot for a higher count or deducts lots earliest expiry first for a lower count, and stores the difference as an inventory adjustment (not as usage) |
 
 ## 4. States
 
@@ -234,10 +245,10 @@ Leaving the screen with unsaved values discards them; no confirmation dialog is 
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | A usage record is saved only if blood type, product, quantity, usage date, status and reason are all valid and the quantity is not more than the hospital stock of that type and product; otherwise neither the inventory nor the usage history changes. | FR-02-01, FR-02-06, BR-01 |
+| SR-001 | A usage record is saved only if blood type, product, quantity, usage date, status and reason are all valid (BR-12) and the quantity is not more than the units the record may use (Used: lots of that type and product not expired on the usage date); otherwise neither the inventory nor the usage history changes. Only units supplied by NBC are recorded. | FR-02-01, FR-02-06, BR-09, BR-12 |
 | SR-002 | A plan is saved only if the plan type and every required field of that type are valid; otherwise nothing is saved. A saved plan is only forecasting input; the screen never says that NBC has accepted it. | FR-03-01, SD-UC-05 |
-| SR-003 | The opening balance is entered once, for all 8 blood types at once or not at all: an empty quantity is invalid (0 must be typed) and a quantity above 0 needs its earliest expiry. Each blood type with a quantity above 0 becomes one lot with that expiry. After the save the tab is read-only for Hospital Staff; only the NBSP administrator changes it. | FR-02-07, `screen-list.md`, `usage-flow.md` v2.3 |
-| SR-004 | Usage deducts lots earliest expiry first, for Used and Discarded alike. "Dự kiến trừ" is only a preview; the summary shows the lots actually deducted. | BR-09 |
+| SR-003 | The opening balance is entered once, for all 8 blood types at once or not at all: an empty quantity is invalid (0 must be typed) and a quantity above 0 needs its earliest expiry. Each blood type with a quantity above 0 becomes one lot with that expiry. After that, Hospital Staff correct stock only with a stock count (section 3.9), which needs a reason and is stored as an inventory adjustment; a saved usage record is never edited or deleted (W0 Table 3). | FR-02-07, BR-12, W0 Table 3 |
+| SR-004 | Usage deducts lots earliest expiry first; a Used record takes only lots not expired on the usage date, a Discarded record takes expired lots first. "Dự kiến trừ" is only a preview; the summary shows the lots actually deducted. | BR-09 |
 | SR-005 | After a rejected save every value already entered stays in the form of that tab. | FR-02-06, FR-03-01, FR-02-07 |
 | SR-006 | "Success" is shown only after the server confirms; while it waits, the fields and buttons of that tab are disabled so the data cannot be saved twice. If the result is unknown, the screen does not say that it was saved or rejected. | UI conventions v2.0 §3, §4.1 |
 | SR-007 | Hospital Staff see and change only their own hospital's inventory, usage history and plans; the hospital comes from the session and is not a field. | BR-06, FR-04-03 |
@@ -250,7 +261,7 @@ Leaving the screen with unsaved values discards them; no confirmation dialog is 
 |---|---|
 | FR-02-01 | Usage tab: form and Save; shows the deducted lots, the updated stock and the new history entry |
 | FR-02-06 | Usage tab: shows the reason for each invalid field and for a quantity above the stock, changes nothing, keeps the values |
-| FR-02-07 | Opening balance tab: quantity and earliest expiry per blood type, stored once as one lot each, all or nothing; read-only afterwards |
+| FR-02-07 | Opening balance and stock count tab: opening balance stored once as one lot per line, all or nothing; afterwards stock counts with a reason, stored as inventory adjustments |
 | FR-03-01 | Demand tab: plan form for scheduled surgery and periodic transfusion; stores the plan as forecasting input; shows the reasons and saves nothing when invalid |
 | FR-04-03 | Shows only the menu items and the hospital data allowed for the signed-in Hospital Staff |
 | BR-09 | Stock card and summary show the earliest-expiry-first deduction |
@@ -278,7 +289,7 @@ Leaving the screen with unsaved values discards them; no confirmation dialog is 
 
 | # | Question | Blocking? | Status |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: is the usage reason mandatory, and is it free text or chosen from a list? (AD-UC-04 Q2)] | Yes | Open. Default: mandatory free text. |
+| 1 | RESOLVED 04/12/2026 (W0 BR-12): the reason is mandatory and chosen from a list per status; "Khác" needs a note. | No | Closed |
 | 2 | [NEEDS CLARIFICATION: how far in the past may the usage date be? Must it be on or after the opening balance cut-off date?] | No | Open. Default: not after today. |
 | 3 | [NEEDS CLARIFICATION: for a periodic plan, are the units per cycle for the whole group, or per patient per cycle?] | Yes | Open. Default: total per cycle ("Số đơn vị mỗi kỳ"). |
 | 4 | [NEEDS CLARIFICATION: which cycle values are allowed? Does a periodic plan need an end date or a number of cycles?] | Yes | Open. |
@@ -305,6 +316,12 @@ Leaving the screen with unsaved values discards them; no confirmation dialog is 
 - [x] Every navigation target is a Screen ID that exists in the Screen List.
 - [x] Every element that displays data names the field it displays.
 - [x] Every linked FR exists in the Function List, and every action of AD-UC-04 and AD-UC-05 is covered by an interaction row. *(AD-UC-04: record → 4; reject and show reason → Error; deduct and append → Success. AD-UC-05: select type → 9; enter details → 10; validate and save → 11 and Success; error and re-entry → Error)*
+
+## Changes in v2.1 (04/12/2026)
+
+- Tab "Số dư đầu kỳ / Kiểm kê": new section 3.9 (stock count with a reason, stored as an inventory adjustment), bag volume 76a, notes 90 and SR-003 updated (W1 FR-02-07, W0 Table 3).
+- Usage: reason chosen from the BR-12 list (22, question 1 closed); hint 23 and SR-001, SR-004: only NBC units, a Used record takes only lots not expired (BR-09).
+- Not drawn yet: section 3.9, element 76a and the reason list.
 
 ## Changes in v2.0 (21/11/2026)
 

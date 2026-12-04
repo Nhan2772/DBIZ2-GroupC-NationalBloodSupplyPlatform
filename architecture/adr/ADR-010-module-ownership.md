@@ -29,9 +29,9 @@ Architecture v2 left three responsibilities without a clear owner:
    check of role and data scope before a domain module runs (FR-04-03). Domain modules write audit
    records only through its interface (FR-04-04); audit records are append-only.
 2. **Inventory service owns all inventory.** It keeps the NBC snapshot (from the BMS) and the
-   hospital inventory lots (opening balance, receipts, deductions in FEFO order, BR-09). The Order
-   service calls "add received units"; the Clinical data service calls "deduct used units" and
-   "set opening balance". Only the Inventory service writes these tables.
+   hospital inventory lots (opening balance, receipts, deductions in FEFO order, BR-09, and
+   stock-count adjustments, FR-02-07). The Order service calls "add received units"; the Clinical
+   data service calls "deduct used units", "set opening balance" and "apply stock count". Only the Inventory service writes these tables.
 3. **Verification belongs to the Forecast service.** Validation status, verification requests and
    answers are forecasting data; the Forecast service reads usage and demand plans through the
    Clinical data service interface.
@@ -68,3 +68,4 @@ Architecture v2 left three responsibilities without a clear owner:
 | Rev | Date | Change |
 |---|---|---|
 | r1 | 2026-11-29 | **Proposed** in architecture v3. |
+| r1.1 | 2026-12-04 | Inventory service also owns the stock-count adjustments (FR-02-07). Status unchanged (Proposed). |

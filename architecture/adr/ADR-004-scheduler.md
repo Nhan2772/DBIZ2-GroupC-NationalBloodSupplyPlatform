@@ -4,9 +4,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted; r2 amendment **Proposed** |
+| Status | Accepted (r2 accepted 2026-12-04) |
 | Date | 2026-11-19 (architecture v1) |
-| Last revision | r2, 2026-11-29 |
+| Last revision | r2.2, 2026-12-04 |
 | Related | [ADR-003](ADR-003-bms-integration.md), [ADR-005](ADR-005-forecast-model-outside.md), [ADR-009](ADR-009-bms-failure-emergency-fallback.md); SyR-13, SyR-16 |
 
 ## Context
@@ -20,17 +20,17 @@ job that is not a use case (open point 7 in [Architecture](../architecture.md#6-
 
 ## Decision
 
-Add a Scheduler in the business layer. It starts the inventory sync through the BMS adapter, the
-threshold check in the Inventory service after each valid sync, and the forecast generation in the
-Forecast service.
+Add a Scheduler in the business layer. It starts the inventory sync through the BMS adapter, and
+the forecast generation in the Forecast service. The threshold check in the Inventory service is
+called by the sync itself, in the same run, after each valid sync (SD-UC-11, SD-UC-17); it is not
+a separate Scheduler job.
 
-**r2 amendment (Proposed).** The Scheduler also starts:
+**r2 amendment (Accepted 2026-12-04).** The Scheduler also starts:
 
 1. the **Overdue check** in the Forecast service at each verification deadline (FR-03-04);
 2. the **cut-off job** in the Forecast service at the forecast cut-off, which excludes unresolved
    records and marks the period Finalised (FR-03-08); the draft forecast (FR-03-05) runs after it;
-3. the **reservation reconciliation** in the Order service ([ADR-009](ADR-009-bms-failure-emergency-fallback.md));
-4. the **forecast review reminder** in the Forecast service: a reminder to the Analyst before the review deadline, and a notice to the Analyst and NBC Operations at the deadline if the batch is not published (FR-03-06, AD-UC-15). It never publishes.
+3. the **forecast review reminder** in the Forecast service: a reminder to the Analyst before the review deadline, and a notice to the Analyst and NBC Operations at the deadline if the batch is not published (FR-03-06, AD-UC-15). It never publishes.
 
 Every job is idempotent (running it twice gives the same result), records its start, end and
 outcome, and, when several instances of the deployable run, executes on one instance only (a lock
@@ -62,3 +62,4 @@ row in the database).
 | r1 | 2026-11-19 | Decision accepted: sync, threshold check, draft forecast. Overdue and cut-off named only as candidates. |
 | r2 | 2026-11-29 | **Proposed:** Overdue check, cut-off job and reservation reconciliation added as Scheduler jobs; job rules (idempotent, logged, single instance). Alternatives added. |
 | r2.1 | 2026-12-02 | **Proposed:** forecast review reminder added as a Scheduler job (item 4). |
+| r2.2 | 2026-12-04 | r2 **accepted** (the frozen SD-UC-13 and SD-UC-14 and W1 FR-03-04, FR-03-06, FR-03-08 rely on it). Reservation reconciliation withdrawn (ADR-003 r3, ADR-009 r2). Threshold check described as called by the sync in the same run. |

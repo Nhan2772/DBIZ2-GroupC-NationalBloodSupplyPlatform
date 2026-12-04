@@ -7,7 +7,7 @@
 |---|---|---|---|
 | Discount rate (hurdle rate) | 12.0% | % per year | Retained from the previous W6 version. Replace with the course / NBC hurdle rate if one is specified. |
 | Evaluation horizon | 5 | years (1 to 5) | Years beyond the horizon are switched off in section 2 (benefits and running cost become 0). |
-| Annual running cost as % of build cost | 12.0% | % of build / year | Retained from the previous W6. Hosting, support, maintenance. Starts in Year 1. Not a supplier quote. |
+| Annual running cost as % of build cost | 12.0% | % of build / year | Retained from the previous W6. Hosting, support, maintenance, and the external email service subscription (ADR-006; Architecture open point 10). Starts in Year 1. Not a supplier quote. |
 | Contingency rate on the Must set | 0.0% | % of Must cost | W5 section 2: 0%, because the Could pool is already the scope contingency (Parameters §8). No double count. |
 | Must-set cost (contingency base) | 45.160.000 | VND | Committed scenario cost from W2_Rollup (v2). |
 | Other one-time cost (rollout, migration, training) | - | VND | Not in W2/W5. Enter hospital onboarding, data migration, training, security audit if quoted. Added to Year 0. |

@@ -149,7 +149,7 @@
 | ID | Question | Blocking? | Status | Reviewed draft (v1.3, 29/11/2026, wireframe script for Figma added; PNGs in `img/` to be re-exported, see section 10; open questions in section 11) |
 |---|---|---|---|
 | OQ-10-01 | Exact near-expiry warning window per blood product and configuration payload? | Backend | **Open**, never hardcode from sample rows. |
-| OQ-10-02 | Definition of available unit when UC-08 reservations are in progress (exclude reserved and already dispatched?) | Backend | **Open**, source says only “available”; needs data-model rule. |
+| OQ-10-02 | Definition of available unit when UC-08 reservations are in progress (exclude reserved and already dispatched?) | Backend | **Closed 04/12/2026**: NBSP reserves nothing (ADR-003 r3). "Available" is the status given by the Blood Management Software in the last per-unit snapshot (FR-02-05); a unit issued in the BMS disappears at the next sync. |
 | OQ-10-03 | How are partial-day, zero-day and expired-unit cases calculated and labelled? | For calculation | **Open**; UI samples are day-level only. |
 | OQ-10-04 | Paging and tie-break for units with equal expiry, unit ID source/schema? | No | Pending backend/display decision. |
 | OQ-10-05 | Screen List `Could` vs W1 FR-02-03 `Should`: which controls deliverable scope? | Scope planning | **Open**; not silently changed. |

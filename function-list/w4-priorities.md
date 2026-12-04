@@ -23,9 +23,9 @@ Lesson 5 (block W4). Cut by lowering priority, never by lowering estimates. Ever
 | F-02 | FR-02-01 | Record blood usage | Must | Must |  | 10.8 | 2.840.000 |
 | F-02 | FR-02-02 | View role-scoped inventory dashboard | Must | Should | R2: stock figures can still be asked by phone as today; painful, not fatal. | 10.8 | 2.840.000 |
 | F-02 | FR-02-03 | View near-expiry blood units | Should | Could | R3: the Dept already sees expiry dates in the Blood Management Software, so nobody would notice its absence in the first month. | 11.8 | 3.240.000 |
-| F-02 | FR-02-04 | Receive below-threshold alert | Must | Could | R3: the Dept already sees NBC stock in the Blood Management Software; the alert only saves checking time. | 8.8 | 2.440.000 |
+| F-02 | FR-02-04 | Receive below-threshold alert | Must | Could | R3 (v3, 04/12/2026): release 1 already shows NBC stock in NBSP (FR-02-02) with the last sync time and a not-up-to-date label, and the Dept still follows its stock in the Blood Management Software every day. First Could item to build when Could hours are free (project brief). | 8.8 | 2.440.000 |
 | F-02 | FR-02-05 | Synchronise NBC inventory from Blood Management Software | Must | Must |  | 12.6 | 3.780.000 |
-| F-02 | FR-02-07 | Record hospital opening inventory balance | Should | Should | R2 (new in v2): workaround is an onboarding import script run by the project team. | 5.4 | 1.420.000 |
+| F-02 | FR-02-07 | Record opening balance and stock count | Should | Should | R2 (v3): the opening balance can be imported by the project team at go-live, but the stock count is the only way to correct hospital stock afterwards (W0 Table 3), so it stays Should. | 5.4 | 1.420.000 |
 | F-02 | FR-02-06 | Reject invalid or excessive blood usage record with reasons | Must | Should | R2: hospital staff check quantities before saving; the database also refuses a negative lot quantity, so inventory cannot go below zero. | 5.4 | 1.420.000 |
 | F-03 | FR-03-01 | Log scheduled or periodic blood demand | Must | Could | R3 (v2): the first forecast runs on usage records and dispatch history; scheduled demand improves it later. | 10.8 | 2.840.000 |
 | F-03 | FR-03-02 | Review clinical demand data and anomaly flags | Must | Should | R2: the analyst can review demand data in a spreadsheet outside the system in the first release. | 17.6 | 4.880.000 |
@@ -38,8 +38,10 @@ Lesson 5 (block W4). Cut by lowering priority, never by lowering estimates. Ever
 | F-04 | FR-04-01 | Sign in with hospital account | Must | Must |  | 8.8 | 2.440.000 |
 | F-04 | FR-04-02 | Sign in with NBC account | Must | Must |  | 5.4 | 1.420.000 |
 | F-04 | FR-04-03 | Enforce role-based authorisation | Must | Must |  | 6.8 | 2.040.000 |
-| F-04 | FR-04-04 | Maintain audit trail for validation and forecast decisions | Must | Could | R3: history stays in the database and application logs; no lookup screen is needed in the first month. | 6.8 | 2.040.000 |
+| F-04 | FR-04-04 | Maintain audit trail for validation and forecast decisions | Must | Could | R3: who decided and when is already stored by FR-03-03, FR-03-04 and FR-03-06; this function adds the append-only history of changed decisions, and no lookup screen is needed in the first month. NBSP holds no patient data (BR-11), so no legal duty depends on it (Architecture StR-09). | 6.8 | 2.040.000 |
 | F-04 | FR-04-05 | Operate deployment and regression-test gate | Should | Could | R3: release tests can be run by hand before each release. | 9.2 | 2.760.000 |
 
 v2 totals: Must 162.2 h (58.8%) · Should 55.4 h (20.1%) · Could 58.2 h (21.1%) · total 275.8 h, 76.240.000 VND.
 
+
+v3 (04/12/2026): justifications of FR-02-04, FR-02-07 and FR-04-04 rewritten after the document review; no priority changed, totals unchanged.

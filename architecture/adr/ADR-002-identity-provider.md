@@ -48,9 +48,10 @@ stays a later option.
 - The NBSP database keeps organisations, users and roles, and the password hashes, in the schema of
   the Access and Audit module.
 - Hospital and NBC accounts share the sign-in screen S-F04-01 (UC-06, UC-12).
-- Account administration, password reset and configuration values have **no W1 FR and no
-  estimate yet** ([Architecture §6](../architecture.md#6-open-points), point 8). Proposed:
-  FR-04-06 "Administer accounts and configuration values".
+- Account administration, password reset and configuration values have no W1 FR: they are
+  recorded as Won't-have screens in W0 Table 3 and done with the administrator tool
+  ([Architecture §6](../architecture.md#6-open-points), point 8, closed 2026-12-04). Administration
+  delegated to each hospital is left to a later release.
 - Moving to an external identity provider later needs a new ADR that supersedes this one. Keeping
   roles and data scope inside NBSP (not in the identity provider) makes that move smaller.
 
@@ -61,3 +62,4 @@ stays a later option.
 | r1 | 2026-11-19 | Decision taken with architecture v1. The original wording is not kept in the repository. |
 | r2 | before 2026-11-22 | Amended for release 1: NBSP signs users in itself; accounts are created by an NBSP administrator; external identity provider becomes a later option. |
 | r3 | 2026-11-29 | **Proposed:** module ownership, password and session rules, administrator tool for accounts and reset. Alternatives added. |
+| r3.1 | 2026-12-04 | Consequence on account administration updated: Won't-have screen, administrator tool (W0 Table 3). Status of r3 unchanged (Proposed). |

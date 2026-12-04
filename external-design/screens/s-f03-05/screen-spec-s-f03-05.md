@@ -73,7 +73,7 @@ Data groups (W0 Table 4): **Forecast, review & version history** (ILF) and **NBC
 |---|---|---|---|---|---|
 | 13 | Card title | Header | "Dự báo · [Phạm vi] · [Nhóm máu] · [Kỳ dự báo]" for the selection that was **loaded** (not the selects as changed since); "Dự báo" alone while loading and on error | Yes | read-only |
 | 14 | Read-only tag | Chip | static: "Chỉ xem" | Yes | none |
-| 15 | Forecast value | Row "Nhu cầu dự báo" | `forecast.value` + " đơn vị" (1 đơn vị = 1 túi 350 ml, BR-01) | Yes (when a forecast exists) | read-only; a missing value is "—", never 0 |
+| 15 | Forecast value | Row "Nhu cầu dự báo" | `forecast.value` + " đơn vị" (1 đơn vị = 1 túi, mọi thể tích, BR-01) | Yes (when a forecast exists) | read-only; a missing value is "—", never 0 |
 | 16 | Approval time | Row "Duyệt lúc" | `forecast.approved_at`, format dd/MM/yyyy HH:mm (see question 9) | Yes (when a forecast exists) | read-only |
 | 17 | Recent accuracy | Row "Độ chính xác gần đây" | `forecast.recent_accuracy`, format [TBD] (question 2) | Yes (when a forecast exists) | read-only; "—" when not yet measurable |
 | 18 | Empty message | Message block | static: "Chưa có dự báo được duyệt" + "Chưa có dự báo được duyệt cho kỳ đã chọn. Tồn kho NBC hiện tại vẫn được hiển thị bên cạnh." | No | shown only in the empty state |
@@ -152,7 +152,7 @@ Data groups (W0 Table 4): **Forecast, review & version history** (ILF) and **NBC
 | 5 | RESOLVED: Success is not applicable on this read-only screen (section 4); UI conventions §3.1 asks only for the states that carry a risk. | No | Closed |
 | 6 | [NEEDS CLARIFICATION: the Vietnamese text of the no-approved-forecast message is a proposal; FR-03-07 gives only the English meaning, and SD-UC-16 the sentence "No approved forecast is available for the selected period".] | No | Open |
 | 7 | RESOLVED: menu labels are the Vietnamese UI names of the screens in ui-conventions §3.2 ("Dự báo đã duyệt", "Tổng quan tồn kho"), as on the Dept screens. | No | Closed |
-| 8 | RESOLVED: the unit is "đơn vị", one bag of 350 ml, for every blood group (W0 BR-01); release 1 covers red blood cells only (BR-01). | No | Closed |
+| 8 | RESOLVED: the unit is "đơn vị", one bag of any volume (250, 350 or 450 ml), for every blood group (W0 BR-01, revised 04/12/2026); release 1 covers red blood cells only (BR-01). | No | Closed |
 | 9 | [NEEDS CLARIFICATION: FR-03-06 approves items one by one and then publishes a version. Is "Duyệt lúc" the time the item was approved or the time the version was published?] | No | Open. Default: the publication time of the version. |
 
 ---

@@ -2,7 +2,7 @@
 
 > DBIZ2 Group C. Function list and effective priorities exactly as in the team's costing sheet (29 L2, 54 L3). W1, W2 and W4 agree: same 29 L2 and 54 L3, same base hours, same effective priorities (checked 21/11/2026).
 
-Lesson 5 (block W2). Fully derived from [W1](w1-function-list-2.md), the effective priorities in [W4](w4-priorities-v1.md) and the class Parameters:
+Lesson 5 (block W2). Fully derived from [W1](w1-function-list.md), the effective priorities in [W4](w4-priorities.md) and the class Parameters:
 
 - Person-hours = base hours x AI leverage factor + base hours x verification factor.
 - AI leverage: FE 0.35, BE 0.7, INT 1.0. Verification factor: 0.15 when the EARS criterion is precise, 0.4 when it is vague.

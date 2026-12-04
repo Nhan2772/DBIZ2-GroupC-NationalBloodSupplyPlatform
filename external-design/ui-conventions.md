@@ -91,7 +91,7 @@ These conventions apply to the **13 screens** in `screen-list.md`, to the flows 
 | Time | `HH:mm` (24-hour) | `14:30` |
 | Date and time, ETA, needed-by | `dd/MM/yyyy HH:mm`, Vietnam time `UTC+07:00` where it needs stating | `18/11/2026 09:30` |
 | Blood type | ABO + Rh, medical notation kept | `O+`, `A−`, `AB+` |
-| Quantity | Non-negative whole number when **displayed**; input fields follow the business rules (BR-01: whole number ≥ 1, one unit = one 350 ml bag) and carry the unit label `đơn vị` | `4 đơn vị` |
+| Quantity | Non-negative whole number when **displayed**; input fields follow the business rules (BR-01: whole number ≥ 1, one unit = one bag of 250, 350 or 450 ml) and carry the unit label `đơn vị` | `4 đơn vị` |
 | Blood product | Name from the approved catalogue (release 1: red blood cells only, BR-01); never invent a list | `Hồng cầu lắng` |
 | Request / shipment / unit ID | Show **the code issued by NBSP** as is, copyable where useful; ID generation rules are not set in this document | `[Mã yêu cầu]`, `[Mã lô]`, `[Mã đơn vị]` |
 | Urgency | One of the three values of BR-01 with the labels in §1.2 | `Mức độ khẩn: Khẩn` |
