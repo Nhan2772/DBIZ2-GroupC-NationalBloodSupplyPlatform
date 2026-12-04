@@ -238,6 +238,3 @@ NBC Operations also receives the alert (UC-11, decided 2026-11-06). When the per
 | NBC Forecasting Analyst Flows 1 and 2 | Flag run at the plan deadline; demand data of a period; Finalised conditions; draft failure and retry; reminder and review-deadline notice; audit history is FR-04-04 (Could) | W0 BR-08, BR-11; W1 FR-03-02, FR-03-05, FR-03-06, FR-03-08; W4 |
 | NBC Operations Flow 1 | Previous-period forecast and review-deadline notice | W1 FR-03-06, FR-03-07 |
 | Sources, checks | AD versions; 12 screens; activity index checked | Repository of 04/12/2026 |
-
----
-Template source: DBIZ2, VJCBI College - FTU, Lesson 8 (2026).
