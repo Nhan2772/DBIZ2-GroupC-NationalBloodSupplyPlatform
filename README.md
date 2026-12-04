@@ -164,7 +164,7 @@ Stakeholder requirement (StR)
 
 ## 7. Repository state and known documentation gaps
 
-This section is an **audit snapshot of `main` on 22 November 2026**, not an approval that every file is complete or consistent. The source files and W4 priorities always take precedence.
+This section is an **audit snapshot of `main`**, updated on 4 December 2026 for the rows outside `external-design/` (the External design and Screen Spec rows come from the audit of 22 November 2026), not an approval that every file is complete or consistent. The source files and W4 priorities always take precedence.
 
 | Area | Files found | State / attention required |
 |---|---|---|
@@ -176,7 +176,7 @@ This section is an **audit snapshot of `main` on 22 November 2026**, not an appr
 | Activity diagrams | `activity-index.md` and **10 `AD-UC-xx.md` files** | Present. The Activity Index findings, priorities (initial and effective) and object states were brought in line with W0/W1/W4 on 2026-12-04. |
 | External design | `usage-flow.md`, `screen-list.md`, `screen-transition.md`, `ui-conventions.md` | Present; Screen List declares **13 screens**. |
 | Screen Specs | **12 screen folders** with Screen Specs and `img/` | Planned `S-F03-01` folder/spec is **absent**. Existing screens may be drafts and require final review. |
-| Screen Spec filenames | `s-f02-02/screen-specs-s-f02-02.md`, `s-f03-03/screen-spec-s-f03-03-2.md` | These two names **differ from** the canonical `screen-spec-s-fxx-nn.md` pattern; resolve references before renaming. |
+| Screen Spec filenames | `s-f03-03/screen-spec-s-f03-03-2.md` | This name **differs from** the canonical `screen-spec-s-fxx-nn.md` pattern; resolve references before renaming. (`s-f02-02/screen-spec-s-f02-02.md` now follows the pattern.) |
 | Development | No app source code / automated test suite at repository root | This is a **design handover**, not a working deployable application. |
 
 **Other consistency checkpoints:** the current Screen List marks `S-F03-02` as `Must`, while the associated W4 FR-03-02/FR-03-03 effective priorities are `Should`; the discrepancy should be reviewed in the *owning* sources. Do not silently upgrade an FR’s priority to match a screen. The original root README also linked several old paths (for example `function-list/w1-function-list-2.md` and nested `external-design/usage-flow/`); this replacement README uses the actual paths on `main`.
@@ -191,7 +191,7 @@ This section is an **audit snapshot of `main` on 22 November 2026**, not an appr
 | `S-F01-03` | [Request queue](external-design/screens/s-f01-03/screen-spec-s-f01-03.md) | NBC Dept |
 | `S-F01-04` | [Order review and dispatch](external-design/screens/s-f01-04/screen-spec-s-f01-04.md) | NBC Dept |
 | `S-F02-01` | [Blood usage record](external-design/screens/s-f02-01/screen-spec-s-f02-01.md) | Hospital Staff |
-| `S-F02-02` | [Inventory dashboard](external-design/screens/s-f02-02/screen-specs-s-f02-02.md) | Nonstandard filename; three roles |
+| `S-F02-02` | [Inventory dashboard](external-design/screens/s-f02-02/screen-spec-s-f02-02.md) | Three roles |
 | `S-F02-03` | [Near-expiry units](external-design/screens/s-f02-03/screen-spec-s-f02-03.md) | NBC Dept |
 | `S-F03-01` | **Not yet present** | Planned in Screen List; do not create an assumed spec |
 | `S-F03-02` | [Demand data review](external-design/screens/s-f03-02/screen-spec-s-f03-02.md) | NBC Forecasting Analyst |

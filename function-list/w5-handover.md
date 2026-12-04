@@ -72,7 +72,7 @@ Carry each question back into its owning feature specification.
 | # | Question | Blocking? | Owning feature | Default applied |
 |---|---|---|---|---|
 | 1 | Exactly how many days before expiry qualifies a unit as "near-expiry"? | No | F-02 | Keep the expiry window configurable; do not hard-code a day count until NBC confirms it. |
-| 2 | What response deadline should a hospital receive for a data-verification request? | No | F-03 | Use a configurable deadline; overdue logic is implemented without fixing the duration in code. |
+| 2 | What response deadline should a hospital receive for a data-verification request? | No | F-03 | Use a configurable deadline, at the latest the forecast cut-off of the period (BR-11); overdue logic is implemented without fixing the duration in code. |
 | 3 | What exact schedule/time defines the forecast cut-off for unresolved demand records? | Yes | F-03 | Configurable per blood product (BR-11). Example used until NBC answers (red blood cells): weekly period; plan deadline Wednesday 17:00, cut-off Friday 17:00, review deadline Saturday 12:00 of the week before. Unresolved records are excluded at the cut-off (FR-03-08). |
 | 4 | Which anomaly rules and thresholds are approved for clinical-demand validation? | Yes | F-03 | Implement the rule engine as configurable; business thresholds remain pending analyst/NBC confirmation. |
 | 5 | Which blood products can a hospital request (for example whole blood, red cells, platelets, plasma)? | No | F-01 | CLOSED 04/12/2026: release 1 enables red blood cells in every bag volume (BR-01); other products follow (W0 Table 3). See question 13. |

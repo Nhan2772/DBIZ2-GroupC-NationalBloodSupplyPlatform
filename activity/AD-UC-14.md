@@ -14,7 +14,7 @@
 | Failure end state(s) | (a) A correction or supplement has no value or note: nothing is saved, the entered data is kept on screen and the request stays Open. (b) The deadline passes without a response: the request is Overdue, the Analyst is notified that there is no response and the hospital can no longer respond. |
 | FRs covered | `FR-03-04` · `FR-04-04` |
 | Business rules applied | none with a BR ID (deadline is configuration, W0 Table 3) |
-| Version / status | v1.1 · Draft (29/11/2026: one end node; Analyst lane removed (the Analyst's decision is drawn in AD-UC-13); Responded and Overdue paths merged into one notification; trigger moved to the creation of the request) |
+| Version / status | v1.1.1 · Draft (04/12/2026, text only, no node or flow changed: open question 6 resolved, deadline at the latest the forecast cut-off (W0 BR-11). v1.1, 29/11/2026: one end node; Analyst lane removed (the Analyst's decision is drawn in AD-UC-13); Responded and Overdue paths merged into one notification; trigger moved to the creation of the request) |
 | Author | Phung Duc Minh (Project Brief) |
 
 ## 1. Diagram
@@ -118,7 +118,7 @@ Reading notes:
 | 3 | [NEEDS CLARIFICATION: can "supplement" be merged into the other two types: confirm (with an optional explanation) and correct (value and reason required)? This makes the screen simpler but changes the wording of FR-03-04] To: client and integrator | No | Three types, as in FR-03-04 |
 | 4 | [NEEDS CLARIFICATION: should NBSP remind Hospital Staff before the deadline (for example one day before) that a request is still Open?] To: client | No | No reminder |
 | 5 | [NEEDS CLARIFICATION: when the Analyst accepts a record that the hospital corrected, is the corrected value the one used for forecasting? (same as AD-UC-13 question 14)] To: client | No | Yes; the prior value stays in the change history |
-| 6 | [NEEDS CLARIFICATION: must the response deadline always end before the forecast cut-off? (same as AD-UC-13 question 15)] To: client and integrator | No | Deadline configured to end before the cut-off |
+| 6 | RESOLVED 04/12/2026 (team decision, W0 BR-11, W1 FR-03-04; same as AD-UC-13 question 15): the deadline is the configured duration or the forecast cut-off, whichever comes first. Original question: must the response deadline always end before the forecast cut-off? | No | Deadline at the latest the cut-off |
 
 ## 7. Verification log
 

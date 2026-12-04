@@ -13,8 +13,8 @@
 | Success end state | The NBSP inventory snapshot holds the latest NBC stock with its source timestamp, and the threshold check (AD-UC-11) has run |
 | Failure end state(s) | BMS returns an error, invalid data or no reply within the timeout: the previous snapshot stays unchanged, the failure is logged and the threshold check does not run |
 | FRs covered | `FR-02-05` · cross-reference `FR-02-04` (call step to AD-UC-11) |
-| Business rules applied | None with a BR ID. Assumption: UC-17 only reads from BMS and never writes back (reservations belong to UC-08) |
-| Version / status | v0.5.1 · Draft (04/12/2026, text only, no node or flow changed: open question 5 resolved by ADR-003 r3. v0.5, 02/12/2026: template format; primary actor is Time; short guards so labels do not overlap; stale-inventory label as default for open question 4) |
+| Business rules applied | None with a BR ID. Assumption: UC-17 only reads from BMS and never writes back; NBSP makes no write to the BMS in any use case, UC-08 included (ADR-003 r3) |
+| Version / status | v0.5.2 · Draft (04/12/2026, text only, no node or flow changed: "Business rules applied" no longer refers to reservations in UC-08. v0.5.1, 04/12/2026, text only, no node or flow changed: open question 5 resolved by ADR-003 r3. v0.5, 02/12/2026: template format; primary actor is Time; short guards so labels do not overlap; stale-inventory label as default for open question 4) |
 | Author | Lê Thanh Nga (Project Brief) |
 
 ## 1. Diagram
