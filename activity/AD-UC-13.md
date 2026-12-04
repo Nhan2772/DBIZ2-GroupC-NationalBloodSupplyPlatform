@@ -9,12 +9,12 @@
 | Lanes | NBC Forecasting Analyst · NBSP · Hospital Staff |
 | Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3) · Sequence: `SD-UC-13` v2 · `AD-UC-14` v1.1 · Initial anomaly detection rules (UC list assumption) · W1 rows FR-03-02, FR-03-03, FR-03-08, FR-04-04 (cross-reference: FR-03-04, FR-04-03) |
 | Trigger | The analyst selects a hospital, a date range and a blood group of a forecast period whose plan deadline has passed (BR-11). A second, time-based trigger is the forecast cut-off |
-| Preconditions | The analyst is signed in (UC-12) with analyst permissions (FR-04-03). Demand data (usage, transfusion-patient counts, scheduled demand) exists for the selected range, already aggregated by hospital, day and blood group. At the plan deadline NBSP applied the anomaly rules to every record of the period, for all hospitals, and stored the flags (FR-03-02, Scheduler job, ADR-004) |
+| Preconditions | The analyst is signed in (UC-12) with analyst permissions (FR-04-03). Demand data (usage, transfusion-patient counts, scheduled demand) exists for the selected range, already aggregated by hospital, day and blood group within the period (W0 BR-11). At the plan deadline NBSP applied the anomaly rules to every record of the period, for all hospitals, and stored the flags (FR-03-02, Scheduler job, ADR-004) |
 | Success end state | Every flagged record has a final status (Accepted or Excluded) and the demand period is Finalised, so only reviewed data goes on to forecasting. Model-specific preprocessing is not part of this use case (it belongs to the forecast generation, FR-03-05) |
 | Failure end state(s) | (a) No record of the period (all hospitals) is flagged: the period is Finalised at the plan deadline with nothing to decide. (b) A record is still unresolved at the forecast cut-off: it is excluded from forecasting and flagged, then the period is Finalised |
 | FRs covered | `FR-03-02` · `FR-03-03` · `FR-03-08` · `FR-04-04` · cross-reference `FR-03-04` (UC-14) · `FR-04-03` not drawn (precondition, non-countable) |
 | Business rules applied | Initial anomaly detection rules from the UC list: Missing Data, Invalid Value, Spike, Inconsistency, Duplicate, Late Entry (no BR IDs yet; final rules are open question 2). One verification request per record (proposed, open question 12) |
-| Version / status | v0.10.1 · Draft (04/12/2026, text only, no node or flow changed: open question 4 resolved as in W1 FR-03-03. v0.10, 04/12/2026, text only, no node or flow changed: flags of the whole period computed at the plan deadline; d1 "unresolved" counts the whole period; tests and questions 13 aligned with W1. v0.9, 29/11/2026: one end node, loop check merged into d1, Overdue branch removed, analyst no longer waits for the hospital) |
+| Version / status | v0.10.2 · Draft (04/12/2026, text only, no node or flow changed: precondition and the meaning of "record" follow the demand data of a period defined in W0 BR-11. v0.10.1, 04/12/2026, text only, no node or flow changed: open question 4 resolved as in W1 FR-03-03. v0.10, 04/12/2026, text only, no node or flow changed: flags of the whole period computed at the plan deadline; d1 "unresolved" counts the whole period; tests and questions 13 aligned with W1. v0.9, 29/11/2026: one end node, loop check merged into d1, Overdue branch removed, analyst no longer waits for the hospital) |
 | Author | Phung Duc Minh (Project Brief) |
 
 ## 1. Diagram
@@ -70,7 +70,7 @@ Reading notes:
 - **No separate Overdue branch.** For the analyst, the result is either "hospital responded" or "no response". The deadline and the Overdue state of the request belong to AD-UC-14. With no response the analyst accepts with a note (for example "no hospital response") or excludes.
 - **No repeated requests.** The `[request verification]` guard is offered only if the record has not been sent for verification before, so a record cannot loop between the analyst and the hospital (open question 12).
 - **Dashed arrows are signals, not control flow.** s5 sends the request that starts AD-UC-14; AD-UC-14 sends back the result that w1 (or the review list) receives. The hospital lane has no flow final because its activity is drawn and ended in AD-UC-14.
-- "Record" means one row of demand data per hospital, day and blood group.
+- "Record" means one row of demand data per hospital, day and blood group within one forecast period. Usage records belong to a period by the time they are saved, not by their usage date (W0 BR-11): a usage record saved late for a day already decided forms a new row in a later period and never changes a decided row. The date range offered to the analyst therefore starts at the earliest usage date of the period being reviewed.
 
 ## 2. Node trace
 

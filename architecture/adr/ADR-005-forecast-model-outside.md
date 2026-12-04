@@ -26,8 +26,9 @@ to review.
 **r2 amendment (Proposed): how the package runs.**
 
 1. The model package is delivered as a versioned container image with a fixed input and output
-   contract (input: the demand data of the Finalised period except Excluded records, and NBC
-   allocation history; output: one forecast value per hospital and NBC-wide, date, blood type and
+   contract (input: the demand data of the Finalised period as defined in W0 BR-11, that is the plan
+   lines of the period and the usage rows of this and earlier periods, except Excluded records, and NBC
+   allocation history; how far back the package reads the usage rows is decided inside the package; output: one forecast value per hospital and NBC-wide, date, blood type and
    product for the days of the period, with a "Normal" or "Needs Review" flag, and the hospitals
    skipped for insufficient data; FR-03-05). The period length is configured per blood product
    (BR-11), so a short-lived product such as platelets can later use a short period without a
@@ -68,3 +69,4 @@ to review.
 | r1 | 2026-11-19 | Decision accepted. |
 | r2 | 2026-11-29 | **Proposed:** package runs as a versioned batch container with a fixed contract, outside the deployable; activation rule. Alternatives added. |
 | r2.1 | 2026-12-04 | Package contract aligned with W1 FR-03-05 (period data except Excluded records, NBC-wide values, skipped hospitals); period length per blood product. Status of r2 unchanged (Proposed). |
+| r2.2 | 2026-12-04 | Input of the package contract refers to the definition of the demand data of a period in W0 BR-11; the look-back on usage history is decided inside the package. Status of r2 unchanged (Proposed). |
