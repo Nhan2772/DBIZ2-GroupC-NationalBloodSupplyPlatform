@@ -240,7 +240,7 @@ The messages below are **UI copy**. They add no behaviour or business branch bey
 
 The values below use a **green/white/grey palette** close to the "HuyếtMạch" wireframe the team used, replacing the blue palette of the old Flow 1 version. **These are proposed tokens, to be confirmed before the design system is frozen (OQ-08).** Tokens do not decide business flows.
 
-| Token | Proposed value | Use |
+| Token | Approved value | Use |
 |---|---|---|
 | `color/primary` | `#14633F` | Primary action, current menu item, focus ring |
 | `color/primary-dark` | `#0B5135` | Emphasis and headings on light backgrounds |
@@ -248,15 +248,15 @@ The values below use a **green/white/grey palette** close to the "HuyếtMạch"
 | `color/surface` | `#FFFFFF` | Cards, forms, modals |
 | `color/surface-subtle` | `#F8FAF9` | Sidebar, light information boxes |
 | `color/text-primary` | `#172A24` | Titles and main text |
-| `color/text-secondary` | `#566A60` | Captions, secondary labels. Changed from `#62756B`, which is only about 4.3:1 on `color/background`; `#566A60` is the value already used and measured in the S-F02-02 and S-F02-03 specs |
+| `color/text-secondary` | `#566A60` | Captions and secondary labels; retain this value because `#62756B` gives only about 4.3:1 on `color/background` |
 | `color/border` | `#DCE5DE` | Dividers and borders with no message meaning |
-| `color/border-strong` | *to define* | Input and chip borders (proposed in the S-F01-01 spec) |
+| `color/border-strong` | `#7A8C82` | Input and chip borders; matches the existing stroke color used in the S-F01-01 mockup and the existing Figma variable |
 | `color/success-bg` | `#E5F4E9` | Success state background |
 | `color/warning` | `#9A3412` | Warning text on a measured light background |
-| `color/warning-bg` | `#FDF3EC` | Warning banner and chip background (used in S-F02-03, 6.7:1 with `color/warning`) |
+| `color/warning-bg` | `#FDF3EC` | Warning banner and chip background (6.7:1 with `color/warning`) |
 | `color/error` | `#8A1C2D` | Error text on a measured light background |
-| `color/error-bg` | `#FBEFF1` | Error banner background (used in S-F02-03, 8.2:1 with `color/error`) |
-| `color/disabled-bg` | *to define* | Disabled fields and the "sending" banner (proposed in the S-F01-01 spec) |
+| `color/error-bg` | `#FBEFF1` | Error banner background (8.2:1 with `color/error`) |
+| `color/disabled-bg` | `#DCE5DE` | Disabled controls; taken from the disabled “Đang gửi yêu cầu…” button in the S-F01-01 loading mockup. The sending-status banner itself uses `color/background` (`#EEF1F0`), not this token |
 | `font/family` | `Inter`, fallback `Arial, sans-serif` | Font with Vietnamese support |
 | `font/page-title` | `28 px`, bold | Screen name |
 | `font/section-title` | `20 px`, bold | Card or group title |
