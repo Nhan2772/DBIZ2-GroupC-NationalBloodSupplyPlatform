@@ -14,7 +14,7 @@
 | Failure end state(s) | BMS returns an error, invalid data or no reply within the timeout: the previous snapshot stays unchanged, the failure is logged and the threshold check does not run |
 | FRs covered | `FR-02-05` · cross-reference `FR-02-04` (call step to AD-UC-11) |
 | Business rules applied | None with a BR ID. Assumption: UC-17 only reads from BMS and never writes back (reservations belong to UC-08) |
-| Version / status | v0.5 · Draft (02/12/2026: template format; primary actor is Time; short guards so labels do not overlap; stale-inventory label as default for open question 4) |
+| Version / status | v0.5.1 · Draft (04/12/2026, text only, no node or flow changed: open question 5 resolved by ADR-003 r3. v0.5, 02/12/2026: template format; primary actor is Time; short guards so labels do not overlap; stale-inventory label as default for open question 4) |
 | Author | Lê Thanh Nga (Project Brief) |
 
 ## 1. Diagram
@@ -93,7 +93,7 @@ Reading notes:
 | 2 | [NEEDS CLARIFICATION: what makes inventory data invalid (negative or non-integer units, unknown blood type)?] To: client | No | Negative or non-integer units and unknown blood types are invalid; one invalid row rejects the whole reply |
 | 3 | [NEEDS CLARIFICATION: how long does NBSP wait for BMS, and is a failed synchronisation retried before the next interval?] To: client | No | One attempt per interval with the configured BMS timeout; the next interval retries |
 | 4 | [NEEDS CLARIFICATION: is anyone notified after repeated failures? Risk: while syncs fail, the threshold check does not run, so no below-threshold alert can be raised and the Dept may read "no alert" as "stock is fine"] To: client | No | No email in release 1. S-F02-02 and S-F03-05 label the inventory "Dữ liệu chưa cập nhật" when the last valid sync is older than the stale limit (default 2 sync intervals, configurable, W0 Table 3) |
-| 5 | [NEEDS CLARIFICATION: the Context Diagram shows two-way API synchronisation, FR-02-05 says NBSP only reads. Confirm that UC-17 stays read-only and that reservations (UC-08) are the only write] To: team | No | UC-17 is read-only |
+| 5 | RESOLVED 04/12/2026 (ADR-003 r3, Context Diagram v4.2, W0 Table 3): NBSP never writes to the Blood Management Software. UC-17 is read-only and UC-08 makes no reservation either; the Dept issues the dispatched units in the BMS. Original question: the Context Diagram showed two-way API synchronisation while FR-02-05 says NBSP only reads; confirm that UC-17 stays read-only and that reservations (UC-08) are the only write | No | UC-17 is read-only; NBSP has no write to the BMS |
 | 6 | RESOLVED 2026-11-01: UC-17 approved as a new use case; AD-UC-11 starts from the call made by this diagram | No | UC-17 |
 | 7 | RESOLVED 2026-11-01: the IF clause for an error or invalid data is added to the EARS of FR-02-05 | No | FR-02-05 EARS v2 |
 

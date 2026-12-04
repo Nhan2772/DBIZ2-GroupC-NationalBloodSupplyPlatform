@@ -15,6 +15,8 @@
 
 ## Pessimistic: Must only
 
+Cost floor only: the Must set alone cannot close a request for a reason other than No eligible stock, nor run the outage procedure of ADR-009 (W5 section 1).
+
 | Line item | Year 0 | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |
 |---|---|---|---|---|---|---|
 | Benefits (v1, not yet recalculated) | 0 | 13.524.969 | 27.049.937 | 38.320.744 | 45.083.229 | 45.083.229 |
