@@ -30,8 +30,8 @@ stays a later option.
    repeated failed sign-ins, and a session ends after a period without activity. The limits are
    configuration values (NFR-05).
 3. Account administration and password reset are done by the NBSP administrator through an
-   administrator tool, with no NBSP screen in release 1. The tool writes to the same tables and
-   every change is audited (SyR-17). A self-service "forgot password" flow is not in release 1.
+   administrator script (W1 FR-04-02-BE), with no NBSP screen in release 1. The script writes to the
+   same tables and logs every change (who, when, what; SyR-17). A self-service "forgot password" flow is not in release 1.
 
 ## Alternatives considered
 

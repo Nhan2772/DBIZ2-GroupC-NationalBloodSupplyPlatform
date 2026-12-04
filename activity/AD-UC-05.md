@@ -8,13 +8,13 @@
 | Primary actor | Hospital Staff |
 | Lanes | Hospital Staff · NBSP |
 | Inputs (L3-L5) | Context Diagram · Use Case Diagram · Sequence: `SD-UC-05` (v3) · W1 row FR-03-01 · W0 BR-11, Table 3 |
-| Trigger | Hospital Staff has the planned blood demand of a coming day (scheduled surgeries) or a periodic transfusion plan, and logs it before the forecast cut-off of the forecast period that contains that day (BR-11) |
+| Trigger | Hospital Staff has the planned blood demand of a coming day (scheduled surgeries) or a periodic transfusion plan, and logs it before the plan deadline of the forecast period that contains that day (BR-11); the plan deadline comes before the forecast cut-off |
 | Preconditions | Hospital Staff is logged in with a hospital account (UC-06) |
 | Success end state | The daily total (or the periodic transfusion plan) is saved as an input for the blood forecast, and Hospital Staff has seen a confirmation |
 | Failure end state(s) | None in the current flow: invalid data loops back to re-entry until the data is valid (see Open question 2) |
 | FRs covered | `FR-03-01` |
-| Business rules applied | `BR-11` (daily total per hospital, date, blood type and blood product, not per surgery; date window; entry before the cut-off) |
-| Version / status | v0.3 · Draft (02/12/2026: a2 lists the periodic-transfusion fields, as in SD-UC-05 v3) |
+| Business rules applied | `BR-11` (daily total per hospital, date, blood type and blood product, not per surgery; date window; entry before the plan deadline) |
+| Version / status | v0.3.1 · Draft (04/12/2026, text only, no node or flow changed: entry limit is the plan deadline of BR-11, not the forecast cut-off; test values adjusted. v0.3, 02/12/2026: a2 lists the periodic-transfusion fields, as in SD-UC-05 v3) |
 | Author | Nguyen Minh Anh |
 
 ## 1. Diagram
@@ -49,7 +49,7 @@ Reading notes:
 
 - The decision question is a separate text node (`q1`) placed next to the empty diamond `d1`, as in the course worked example. If `q1` is drawn far from the diamond, move the `q1 ~~~ d1` line or put the question text on the flow into `d1`.
 - **One line per day, not per surgery (BR-11).** If three surgeries on 08/12/2026 each need 2 units of O+ red blood cells, Hospital Staff enter one line: 08/12/2026, O+, red blood cells, 6 units. NBSP stores no data about single surgeries or patients. This is the same level as the demand records the analyst reviews in UC-13 (one record per hospital, day and blood group).
-- **When to enter (BR-11).** The planned date must be after today and inside the forecast period that is open or the next one. The plan of a period must be entered, or changed, before the forecast cut-off of that period. The cut-off schedule is configurable (W0 Table 3; schedule still open, W5 question 3).
+- **When to enter (BR-11).** The planned date must be after today and inside the forecast period that is open or the next one. The plan of a period must be entered, or changed, before the plan deadline of that period; a second entry for the same date, blood type and product replaces the first. The plan deadline is fixed, known in advance and earlier than the forecast cut-off, so the analyst reviews the demand data after all plans are in (UC-13). The schedule is configurable per blood product (W0 Table 3; W5 question 3). "Period still open" in d1 means: its plan deadline has not passed.
 - Plan type is either **scheduled surgery** (date, blood type, blood product, total units of the day) or **periodic transfusion** (the same fields plus number of patients and cycle in days). Both follow the same flow, so they are one action "Enter plan details" and not two branches.
 - Emergency surgeries are not planned and are not entered here; actual use, including emergencies, is recorded in UC-04.
 - Hospital information systems (HIS) are not connected in release 1 (W0 Table 3): the hospital enters the daily total in NBSP.
@@ -68,7 +68,7 @@ Reading notes:
 
 ## 3. Branches and acceptance tests
 
-Values are examples. The forecast period is assumed weekly (Monday to Sunday) with the cut-off on the Friday before at 17:00; the real schedule is configurable.
+Values are examples (W0 BR-11). The forecast period is assumed weekly (Monday to Sunday), with the plan deadline on the Wednesday before at 17:00 and the forecast cut-off on the Friday before at 17:00; the real schedule is configurable.
 
 | Branch | Given | When | Then |
 |---|---|---|---|
@@ -77,7 +77,7 @@ Values are examples. The forecast period is assumed weekly (Monday to Sunday) wi
 | d1 [no] | Hospital Staff chose "scheduled surgery", left the date empty and entered 0 units | NBSP validates the plan | Nothing is saved, the reason is shown for each field, and Hospital Staff is asked to re-enter the details |
 | d1 [no] | Today is 01/12/2026. Hospital Staff entered 28/11/2026 (a past date) | NBSP validates the plan | Nothing is saved; the reason says that past use is recorded in blood usage (UC-04) |
 | d1 [no] | Today is 01/12/2026. Hospital Staff entered 20/01/2027 (beyond the next forecast period) | NBSP validates the plan | Nothing is saved; the reason gives the latest date that can be entered |
-| d1 [no] | Today is Saturday 05/12/2026; the cut-off for the week 07/12 to 13/12 was Friday 04/12/2026 17:00. Hospital Staff entered 08/12/2026 | NBSP validates the plan | Nothing is saved; the reason says the forecast period of that date is closed |
+| d1 [no] | Today is Thursday 03/12/2026; the plan deadline for the week 07/12 to 13/12 was Wednesday 02/12/2026 17:00. Hospital Staff entered 08/12/2026 | NBSP validates the plan | Nothing is saved; the reason says the plan deadline of that forecast period has passed |
 
 ## 4. Object states used
 
@@ -99,8 +99,8 @@ Values are examples. The forecast period is assumed weekly (Monday to Sunday) wi
 | 2 | [NEEDS CLARIFICATION: can Hospital Staff cancel instead of re-entering after an error? The sequence diagram has no cancel] | No | No cancel; loop until valid |
 | 3 | [NEEDS CLARIFICATION: is "Show updated plan list" part of the use case or a screen detail?] | No | Left out of the diagram |
 | 4 | [NEEDS CLARIFICATION: lane name. The sequence diagram uses "NBSP"; confirm it matches the system name on the Context Diagram] | No | Name from `SD-UC-05` |
-| 5 | RESOLVED 29/11/2026 (lecturer feedback): validation rules are BR-11 (daily total, whole number of 1 or more; date after today, within the open or the next forecast period; before the cut-off) | No | Closed |
-| 6 | [NEEDS CLARIFICATION: after the cut-off, may Hospital Staff still change the plan of a closed period (kept as a new version, not used by the forecast already run), or is it locked?] To: team | No | Locked: a closed period cannot be changed |
+| 5 | RESOLVED 29/11/2026 (lecturer feedback): validation rules are BR-11 (daily total, whole number of 1 or more; date after today, within the open or the next forecast period; before the plan deadline, revised 04/12/2026) | No | Closed |
+| 6 | [NEEDS CLARIFICATION: after the plan deadline, may Hospital Staff still change the plan of a closed period (kept as a new version, not used by the forecast already run), or is it locked?] To: team | No | Locked: a closed period cannot be changed |
 | 7 | [NEEDS CLARIFICATION: is a periodic transfusion plan spread into daily totals by NBSP (one total per session date of the cycle), or stored as one plan and read as such by the forecast?] To: team | No | Stored as one plan |
 | 8 | [NEEDS CLARIFICATION: cut-off schedule and how far ahead hospitals fix their elective surgery lists] To: client | No | Configurable cut-off (W5 questions 3 and 9) |
 

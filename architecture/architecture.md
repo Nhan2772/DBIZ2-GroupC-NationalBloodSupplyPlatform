@@ -9,7 +9,7 @@ functional design, physical design, three layers. Decisions are recorded as ADRs
 | Field | Value |
 |---|---|
 | Version | v4 (2026-12-04) |
-| Inputs | [CVCA](../context/cvca.md) (stakeholder requirements), [Context Diagram v4.1](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case-diagram.md) |
+| Inputs | [CVCA](../context/cvca.md) (stakeholder requirements), [Context Diagram v4.2](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case-diagram.md) |
 | Checked against | [W0 Scope](../function-list/w0-scope.md), [W1 Function List](../function-list/w1-function-list.md), [Screen List](../external-design/screen-list.md), [UI Conventions](../external-design/ui-conventions.md), sequence diagrams `SD-UC-01` to `SD-UC-17` |
 | Scope | NBC (National Blood Center) and its 180+ receiving hospitals. Provincial blood units and lower-tier hospitals are future scope (Module 3). |
 | Status of v4 | v4 aligns the architecture with the frozen use cases, sequence diagrams and activity diagrams (review of 2026-12-04): NBSP only reads the Blood Management Software. Items still marked **Proposed** (ADR amendments, NFR targets) become binding only when the team accepts them (section 6, point 15). |
@@ -40,7 +40,7 @@ Derived from the value flows of the CVCA and the data flows of the Context Diagr
 
 | ID | System requirement | From | Use case / FR |
 |---|---|---|---|
-| SyR-01 | The system shall let Hospital Staff submit a blood provision request with blood type, blood product, quantity, needed-by date and time, urgency and contact person. | StR-01 | UC-01 · FR-01-01, FR-01-06 |
+| SyR-01 | The system shall let Hospital Staff submit a blood provision request with blood type, blood product, bag volume, quantity, needed-by date and time, urgency and contact person. | StR-01 | UC-01 · FR-01-01, FR-01-06 |
 | SyR-02 | The system shall show Hospital Staff the status and shipment details of each of their requests, including the reason when a request is Not approved. | StR-01 | UC-02 · FR-01-04 |
 | SyR-03 | The system shall let Hospital Staff confirm that a Dispatched shipment was received, once, and add the units to the hospital inventory. | StR-01 | UC-03 · FR-01-05, FR-01-07 |
 | SyR-04 | The system shall let the NBC Blood Storage and Distribution Dept. view the queue of Pending requests, and approve and dispatch an order with units read from the Blood Management Software (read only, read again at submit), or record it as Not approved with a reason (No eligible stock, with the number of eligible units, when stock is short). | StR-01, StR-06 | UC-07, UC-08 · FR-01-02, FR-01-03, FR-01-08, FR-01-09 |
@@ -55,7 +55,7 @@ Derived from the value flows of the CVCA and the data flows of the Context Diagr
 | SyR-13 | The system shall synchronise NBC inventory from the Blood Management Software at a regular interval, read-only. | StR-06 | UC-17 · FR-02-05 |
 | SyR-14 | The system shall sign users in with a hospital or NBC account and limit each user to the functions and data of their role and organisation. | StR-07 | UC-06, UC-12 · FR-04-01, FR-04-02, FR-04-03 |
 | SyR-15 | The system shall keep an append-only audit record of every validation, verification and forecast decision (actor, time, prior value, final value, note). | StR-04, StR-09 | UC-13, UC-14, UC-15 · FR-04-04 |
-| SyR-16 | The system shall apply timed rules without a user action: mark verification requests Overdue at their deadline, close the validation period at the forecast cut-off, and remind the Analyst before the forecast review deadline. | StR-04 | UC-13, UC-14, UC-15 · FR-03-04, FR-03-08, FR-03-06 |
+| SyR-16 | The system shall apply timed rules without a user action: flag the demand data of a period at its plan deadline, mark verification requests Overdue at their deadline, close the validation period at the forecast cut-off, retry a failed draft forecast, and remind the Analyst before the forecast review deadline. | StR-04 | UC-13, UC-14, UC-15 · FR-03-02, FR-03-04, FR-03-08, FR-03-05, FR-03-06 |
 | SyR-17 | The system shall let an NBSP administrator create accounts, assign organisation and role, reset passwords and set configuration values (thresholds, anomaly rules, windows, deadlines, intervals, timeouts). | StR-07 | No use case and no NBSP screen in release 1: administrator script costed in W1 FR-04-02-BE (W0 Table 3, ADR-002) |
 
 ### 2.2 Non-functional requirements
@@ -72,7 +72,7 @@ supplier quotes and are not yet in W1.
 | NFR-05 | Security | TLS for all traffic; data encrypted at rest; passwords stored with an adaptive salted hash; account lock after repeated failed sign-ins; session timeout after inactivity. | StR-07, StR-09 | Proposed (ADR-002, ADR-008) |
 | NFR-06 | Data protection | Data stored and processed in Viet Nam; access to personal data logged; no patient-identifying data in NBSP (BR-11) or in emails. | StR-09 | Proposed (ADR-006, ADR-008) |
 | NFR-07 | Auditability | Audit records cannot be changed or deleted by users; retention period set with NBC (proposed at least 5 years). | StR-09 | Proposed |
-| NFR-08 | Maintainability | Each release passes automated unit, integration and smoke tests before promotion. | StR-06, StR-07 | Agreed (W1 FR-04-05) |
+| NFR-08 | Maintainability | Each release passes unit, integration and smoke tests before promotion: automated by FR-04-05 (Could), run by hand while FR-04-05 is not built (W4). | StR-06, StR-07 | Agreed (W1 FR-04-05, W4) |
 | NFR-09 | Usability | Desktop browser, frame 1440 px; application UI in Vietnamese; dates in Vietnam time (UTC+07:00). | StR-01 | Agreed (ADR-001, UI Conventions) |
 
 ## 3. Functional design
@@ -86,11 +86,11 @@ The system requirements divided into subordinate functions.
 | SF-03 | Create, list and track blood requests through their states (Pending, Dispatched, Received, Not approved) | SyR-01, SyR-02, SyR-04 | FR-01-01, FR-01-02, FR-01-04, FR-01-06, FR-01-08, FR-01-09 |
 | SF-04 | Read the available units from the Blood Management Software when an order is reviewed, and again when it is dispatched (read only) | SyR-04 | FR-01-03, FR-01-08 |
 | SF-05 | Record receipt of a shipment | SyR-03 | FR-01-05, FR-01-07 |
-| SF-06 | Keep hospital inventory: opening balance, units added on receipt, units deducted on usage (FEFO lots, Used only from lots not expired), stock-count adjustments | SyR-03, SyR-05, SyR-10 | FR-01-05, FR-02-01, FR-02-07 |
+| SF-06 | Keep hospital inventory: opening balance, units added on receipt, units deducted on usage (FEFO lots; Discarded-Expired from expired lots, every other record from lots not expired, BR-09), stock-count adjustments | SyR-03, SyR-05, SyR-10 | FR-01-05, FR-02-01, FR-02-07 |
 | SF-07 | Record blood usage, discard and expiry at the hospital | SyR-05 | FR-02-01, FR-02-06 |
 | SF-08 | Record planned demand as daily totals | SyR-06 | FR-03-01 |
 | SF-09 | Validate demand data, send verification requests and record the answers | SyR-07 | FR-03-02, FR-03-03, FR-03-04 |
-| SF-10 | Apply timed rules: mark verification requests Overdue, close the validation period at cut-off | SyR-16 | FR-03-04 (IF clause), FR-03-08 |
+| SF-10 | Apply timed rules: flag the period at its plan deadline, mark verification requests Overdue, close the validation period at cut-off, retry a failed draft, remind before the review deadline | SyR-16 | FR-03-02, FR-03-04 (IF clause), FR-03-08, FR-03-05 (IF clause), FR-03-06 |
 | SF-11 | Generate a draft forecast with the active model package | SyR-08 | FR-03-05 |
 | SF-12 | Approve, adjust or reject forecast items, keep reasons, publish immutable versions, show the approved forecast | SyR-08, SyR-09 | FR-03-06, FR-03-07 |
 | SF-13 | Synchronise NBC inventory from the Blood Management Software | SyR-13 | FR-02-05 |
@@ -144,8 +144,10 @@ flowchart TB
 Solid arrows run from layer to layer or between business elements; dotted arrows go to external
 systems. Inside the business layer, the Scheduler starts the inventory sync (through the BMS
 adapter), which calls the threshold check in the Inventory service in the same run after each
-valid sync (SD-UC-11, SD-UC-17), and in the Forecast service the cut-off, the draft forecast, the
-Overdue check and the review reminder. The Order service calls the BMS adapter directly to read
+valid sync (SD-UC-11, SD-UC-17), and in the Forecast service the flag run at the plan deadline,
+the cut-off, the Overdue check, the review reminder and the retry of a failed draft. The draft
+forecast itself is a background job of the Forecast service that starts when the period is
+Finalised, by the analyst's last decision or by the cut-off job. The Order service calls the BMS adapter directly to read
 the available units at dispatch. No element writes to the BMS.
 
 Not drawn, to keep the diagram readable (see the table below and ADR-010):
@@ -169,15 +171,15 @@ Not drawn, to keep the diagram readable (see the table below and ADR-010):
 | SF-07 Record usage, discard and expiry | Clinical data service, with Inventory service in one transaction | Business | ADR-010 |
 | SF-08 Record planned demand | Clinical data service | Business | — |
 | SF-09 Validate demand data and handle verification requests | Forecast service (validation status, verification requests), reading Clinical data service | Business | ADR-010 |
-| SF-10 Apply timed rules (Overdue, cut-off) | Scheduler starts Forecast service | Business | ADR-004 |
-| SF-11 Generate a draft forecast | Scheduler starts Forecast service, which runs the model package as a batch job | Business, external runtime | ADR-004, ADR-005 |
+| SF-10 Apply timed rules (plan-deadline flag run, Overdue, cut-off, draft retry, review reminder) | Scheduler starts Forecast service | Business | ADR-004 |
+| SF-11 Generate a draft forecast | Forecast service background job, started when the period is Finalised; it runs the model package as a batch job; the Scheduler retries it after a failure | Business, external runtime | ADR-004, ADR-005 |
 | SF-12 Review, publish and show forecasts | Forecast service | Business | ADR-005 |
 | SF-13 Synchronise NBC inventory | Scheduler starts BMS adapter; Inventory service stores the snapshot | Business, external | ADR-003, ADR-004 |
 | SF-14 Compute inventory views and near-expiry list | Inventory service | Business | — |
 | SF-15 Compare stock with thresholds, raise alerts | Inventory service, called by the sync (SF-13) in the same Scheduler run after each valid sync | Business | ADR-004 |
 | SF-16 Send notifications | Notification adapter with Email service | Business, external | ADR-006 |
 | SF-17 Keep the audit trail | Access and Audit module (append-only audit table) | Business, Data access | ADR-010 |
-| SF-18 Administer accounts and configuration | Access and Audit module; release 1 through an administrator tool, no NBSP screen | Business | ADR-002 |
+| SF-18 Administer accounts and configuration | Access and Audit module; release 1 through the administrator script (W1 FR-04-02-BE), no NBSP screen | Business | ADR-002 |
 | Keep organisations, users, roles, requests, shipments, hospital inventory lots, usage records, stock-count adjustments, demand plans, verification requests, forecasts and versions, NBC inventory snapshots, thresholds, alerts, audit records, configuration | NBSP database, one schema per module | Data access | ADR-007, ADR-010 |
 
 Actors and their workspace in the web app:
@@ -188,7 +190,7 @@ Actors and their workspace in the web app:
 | NBC Blood Storage and Distribution Dept. | NBC | UC-07 to UC-12 |
 | NBC Forecasting Analyst | NBC | UC-12, UC-13, UC-15 |
 | NBC Operations (read-only) | NBC | UC-09, UC-11, UC-12, UC-16 |
-| NBSP administrator (not a use case actor) | none in release 1: administrator tool | SyR-17 |
+| NBSP administrator (not a use case actor) | none in release 1: administrator script | SyR-17 |
 | Blood Management Software (external system) | none, reached through the BMS adapter | UC-08, UC-17 |
 
 **Sequence diagrams.** The sequence diagrams are at analysis level and draw the whole business
@@ -244,3 +246,4 @@ visible.
 | v2 | 2026-11-22 to 2026-11-29 | ADR files added under `adr/`; ADR-002 amended (NBSP signs users in itself); decision-log references (D-xx) replaced by ADR and W0 references; StR-08 removed | ADRs moved to their own files; decision log retired |
 | v3 | 2026-11-29 | Functions renamed `SF-xx` and traced to W1 FRs; StR-09, StR-10, SyR-15 to SyR-18 and NFR table added; Access and Audit module added; hospital inventory assigned to the Inventory service; Scheduler also runs Overdue and cut-off; Open points brought in line with Context v4.1 and given a status; ADR-008, ADR-009, ADR-010 added (Proposed); every ADR given alternatives and a revision history | Architecture review of 2026-11-29 |
 | v4 | 2026-12-04 | NBSP only reads the BMS (StR-06, SyR-04, NFR-03, SF-04; ADR-003 r3, ADR-009 r2); stock count added to SyR-05 and SF-06; StR-09 split into a legal part and an NBC traceability part; SyR-08 and SyR-16 completed; SyR-18 and SF-19 withdrawn; threshold check called by the sync (SF-15); ADR-004 r2 accepted; open points 1 and 8 to 13 closed | Review of all documents against the frozen use cases, SDs and ADs |
+| v4.1 | 2026-12-04 | Plan-deadline flag run and draft retry added to SyR-16, SF-10 and the Scheduler; SF-11 started by the Finalised period; NFR-08 by hand while FR-04-05 (Could) is not built; SyR-01 bag volume; administrator script in SF-18 | Logic review of the same day (W1 FR-03-02, FR-03-05, FR-03-08) |

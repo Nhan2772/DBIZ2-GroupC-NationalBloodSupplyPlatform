@@ -14,7 +14,7 @@
 | Failure end state(s) | (a) The model fails or no model is active: no draft is created, the failure is logged and the analyst is notified. (b) Every item is Rejected: Publish stays disabled and nothing is published. Both are not drawn (reading notes; SD-UC-15; S-F03-04 Publish rule) |
 | FRs covered | `FR-03-05` · `FR-03-06` · `FR-04-04` · `FR-04-03` not drawn (precondition, non-countable) |
 | Business rules applied | BR-07 (only approved items are published; each publication is a new version, earlier versions kept) |
-| Version / status | v1.4 · Draft (02/12/2026: redrawn to the agreed logic in the lecturer template: check of Needs Review items at the start and at the end of the loop, two choices (approve, reject), one store action, Normal approvals stored, explicit Publish; model error and all-rejected kept in the reading notes) |
+| Version / status | v1.4.1 · Draft (04/12/2026, text only: open question 3 resolved, draft retry after a model error. v1.4, 02/12/2026: redrawn to the agreed logic in the lecturer template: check of Needs Review items at the start and at the end of the loop, two choices (approve, reject), one store action, Normal approvals stored, explicit Publish; model error and all-rejected kept in the reading notes) |
 | Author | Đào Bích Hằng (Project Brief) |
 
 ## 1. Diagram
@@ -137,7 +137,7 @@ Reading notes:
 | :---- | :---- | :---- | :---- |
 | 1 | [NEEDS CLARIFICATION: can two analysts review the same batch at the same time?] To: client | No | Last saved decision per item wins; each decision is audited |
 | 2 | [NEEDS CLARIFICATION: what is the review deadline and when is the reminder sent?] To: client | No | Configurable (W0 Table 3); reminder before the deadline, notice to the analyst and NBC Operations at the deadline; never an automatic publication |
-| 3 | [NEEDS CLARIFICATION: after a model error, who starts the model again, and how?] To: client and NBSP Data/ML Team | No | The NBSP Data/ML Team fixes the model outside NBSP; the next run is started by the Scheduler job again (ADR-004) |
+| 3 | RESOLVED 04/12/2026 (W1 FR-03-05, ADR-004): the NBSP Data/ML Team fixes or activates the model outside NBSP; the Scheduler retries the draft run at a configured interval until the forecast review deadline, and the NBSP administrator can start it again with the administrator script | No | Scheduler retry; administrator re-run |
 | 4 | [NEEDS CLARIFICATION: can a published version be corrected?] To: client | No | No: decisions are locked after Publish; a correction comes with the next period's forecast |
 
 ## 7. Verification log

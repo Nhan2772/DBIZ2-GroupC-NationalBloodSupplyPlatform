@@ -9,12 +9,12 @@
 | Lanes | Hospital Staff · NBSP (names match Context Diagram v4.1) · no external systems |
 | Inputs (L3-L5) | Context Diagram v4.1 · Use Case Diagram · Sequence: `SD-UC-04` (v1) · Architecture/ADR: not used · W1 rows: FR-02-01, FR-02-06 · W0 BR-09 |
 | Trigger | Hospital Staff records blood type, blood product, unit quantity, usage date, used or discarded status and reason (FR-02-01). |
-| Preconditions | Hospital Staff is signed in (assumed; UC-06 / FR-04-01). The hospital holds an inventory of that blood type: its opening balance was entered once (FR-02-07, one lot per blood type with the earliest expiry date) and units were received (UC-03). |
+| Preconditions | Hospital Staff is signed in (assumed; UC-06 / FR-04-01). The hospital holds an inventory of that blood type: its opening balance was entered or imported at go-live (FR-02-07, one lot per blood type and product with the earliest expiry date; if FR-02-07 is not delivered, the stock starts at zero at go-live) and units were received (UC-03). |
 | Success end state | Units are deducted from the hospital inventory and the transaction is in the usage history. |
 | Failure end state(s) | None in this flow: a record that is invalid or exceeds the inventory is rejected with a reason and the flow returns to the check until the record is accepted. Abandoning the record is not modeled (no FR covers it). |
 | FRs covered | `FR-02-01` · `FR-02-06` |
-| Business rules applied | BR-09 (FEFO: deduct hospital lots earliest expiry first, for Used and Discarded) |
-| Version / status | v0.3 · Draft (02/12/2026: usage date and product in a1 as in FR-02-01 and SD-UC-04; Q1 closed by FR-02-06; Q3 by BR-09; screens and verification log filled) |
+| Business rules applied | BR-09 (FEFO: a Discarded record with reason Expired deducts expired lots, every other record deducts lots not expired on the usage date, earliest expiry first) · BR-12 (valid values) |
+| Version / status | v0.3.1 · Draft (04/12/2026, text only, no node or flow changed: Q2 resolved by BR-12; FEFO note and tests follow BR-09; precondition with go-live fallback. v0.3, 02/12/2026: usage date and product in a1 as in FR-02-01 and SD-UC-04; Q1 closed by FR-02-06; Q3 by BR-09; screens and verification log filled) |
 | Author | Nguyen Minh Anh |
 
 ## 1. Diagram
@@ -43,9 +43,9 @@ Reading notes:
 
 - The rejection branch is FR-02-06 (W1): a record that is incomplete or asks for more units than the hospital holds changes nothing; the reason is shown and Hospital Staff correct and resubmit.
 - `m1` is a merge. The first submission and every resubmission enter the check through it.
-- Deduction order is BR-09 (FEFO): the hospital lots with the earliest expiry date are deducted first, for Used and Discarded alike.
+- Deduction order is BR-09 (FEFO): a Discarded record with reason Expired deducts the lots already expired on the usage date; every other record (Used, or Discarded for another reason) deducts only lots not expired on the usage date. Within that set, the earliest expiry date goes first.
 - Used and discarded follow the same flow: both deduct units and append history; only the recorded status differs.
-- What counts as a valid record is not defined yet (Q2, blocking).
+- A valid record is defined by BR-12 (Q2 resolved): only units supplied by NBC are recorded.
 - Damaged or missing units found at receipt (UC-03) are recorded here as Discarded with reason "Damaged on arrival" or "Missing on arrival" (BR-03).
 
 ## 2. Node trace
@@ -64,8 +64,8 @@ Values in these rows are examples. Replace them when Q2 is answered.
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| d1 [accepted] | Hospital O- inventory is 6: 2 units expiring 5 Nov 2026 and 4 units expiring 20 Nov 2026 | Staff records O-, quantity 3, status Used, reason Surgery | O- inventory is 3, all of it from the 20 Nov lot (both 5 Nov units and 1 of the 20 Nov units were deducted), and the usage history has a new entry for O- x 3, Used, Surgery |
-| d1 [invalid or not enough units] | Hospital O- inventory is 1 | Staff records O-, quantity 2, status Discarded, reason Expired, then corrects quantity to 1 and resubmits | After the first submission nothing changes and the reason is shown (FR-02-06). After the resubmission O- inventory is 0 and the history has an entry for O- x 1, Discarded, Expired |
+| d1 [accepted] | Hospital O- inventory is 6: 2 units expiring 5 Nov 2026 and 4 units expiring 20 Nov 2026 | Staff records O-, quantity 3, usage date 03 Nov 2026, status Used, reason Surgery | O- inventory is 3, all of it from the 20 Nov lot (both 5 Nov units and 1 of the 20 Nov units were deducted), and the usage history has a new entry for O- x 3, Used, Surgery |
+| d1 [invalid or not enough units] | Hospital O- inventory is 1 unit, which expired on 01 Nov 2026 | Staff records O-, quantity 2, usage date 05 Nov 2026, status Discarded, reason Expired, then corrects quantity to 1 and resubmits | After the first submission nothing changes and the reason is shown (FR-02-06). After the resubmission O- inventory is 0 and the history has an entry for O- x 1, Discarded, Expired |
 
 ## 4. Object states used
 
@@ -85,8 +85,8 @@ Values in these rows are examples. Replace them when Q2 is answered.
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: Confirm the handling chosen by the team: when the recorded quantity exceeds the hospital inventory or a required field is missing, the system rejects with a reason and Hospital Staff can correct and resubmit.] RESOLVED: approved as FR-02-06 (W1) | No | Closed: reject with a reason, change nothing, correct and resubmit |
-| 2 | [NEEDS CLARIFICATION: Which values make a record valid? Allowed values of blood type, quantity (whole number, minimum 1?), status (Used, Discarded only?), and is the reason mandatory, free text or from a list?] | Yes | None. Test values in section 3 are examples only. |
-| 3 | [NEEDS CLARIFICATION: Confirm that units with the earliest expiry date are deducted first, and that this also applies to records with status Discarded.] | No | RESOLVED 18/11: BR-09, earliest expiry first for Used and Discarded; inventory is kept per lot. |
+| 2 | RESOLVED 04/12/2026 by W0 BR-12: blood type from the 8 types, product from the enabled list, whole quantity of 1 or more up to a configured maximum, usage date not in the future, status Used or Discarded, reason from a list per status (Other needs a note), NBC units only | No | BR-12 |
+| 3 | [NEEDS CLARIFICATION: Confirm that units with the earliest expiry date are deducted first, and that this also applies to records with status Discarded.] | No | RESOLVED 18/11, refined 04/12/2026: BR-09, earliest expiry first; Discarded with reason Expired takes expired lots, every other record takes lots not expired on the usage date; inventory is kept per lot. |
 
 ## 7. Verification log
 

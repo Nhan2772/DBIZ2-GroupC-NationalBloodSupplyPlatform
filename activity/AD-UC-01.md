@@ -7,14 +7,14 @@
 | Feature | `F-01 Blood Ordering & Fulfillment` (W0 Table 2) |
 | Primary actor | Hospital Staff |
 | Lanes | Hospital Staff · NBSP (name matches Context Diagram v4.1) · no external systems |
-| Inputs (L3-L5) | Context Diagram v4.1 · Use Case Diagram · Sequence: SD-UC-01 (v2) · Architecture/ADR: not used · W1 rows: FR-01-01, FR-01-06 · W0 BR-01, BR-10 |
-| Trigger | Hospital Staff submits a blood type, blood product, quantity, urgency, needed-by date and time and a contact person (name and phone), with an optional reason (FR-01-01; BR-01, BR-10). |
+| Inputs (L3-L5) | Context Diagram v4.2 · Use Case Diagram · Sequence: SD-UC-01 (v2.1) · Architecture/ADR: not used · W1 rows: FR-01-01, FR-01-06 · W0 BR-01, BR-10 |
+| Trigger | Hospital Staff submits a blood type, blood product, bag volume, quantity, urgency, needed-by date and time and a contact person (name and phone), with an optional reason (FR-01-01; BR-01, BR-10). |
 | Preconditions | Hospital Staff is signed in (assumed; sign-in is UC-06 / FR-04-01, not stated in FR-01-01). |
 | Success end state | A Pending blood request exists and is in the NBC request queue. |
 | Failure end state(s) | None in this flow: invalid input is rejected with reasons and the flow returns to validation until the input is valid. Abandoning the request is not modeled (no FR covers it). |
 | FRs covered | `FR-01-01` · `FR-01-06` |
-| Business rules applied | BR-01 (valid blood type, blood product, urgency, quantity), BR-10 (needed-by date and time, contact name and phone, optional reason) |
-| Version / status | v0.5 · Draft (02/12/2026: s3 note, the queue reads Pending requests) |
+| Business rules applied | BR-01 (valid blood type, blood product, bag volume, urgency, quantity), BR-10 (needed-by date and time, contact name and phone, optional reason, maximum quantity) |
+| Version / status | v0.5.1 · Draft (04/12/2026, text only, no node or flow changed: bag volume in a1 and the tests; open question 1 resolved by BR-10. v0.5, 02/12/2026: s3 note, the queue reads Pending requests) |
 | Author | Vu Thanh Nhan |
 
 ## 1. Diagram
@@ -23,7 +23,7 @@
 swimlane-beta TB
   subgraph HS["Hospital Staff"]
     start@{ shape: sm-circ }
-    a1("Submit blood request with blood type, product, quantity, urgency, needed-by time and contact")
+    a1("Submit blood request with blood type, product, bag volume, quantity, urgency, needed-by time and contact")
     a2("Correct the invalid fields and resubmit")
   end
   subgraph SYS["NBSP"]
@@ -45,7 +45,7 @@ Reading notes:
 
 - The invalid-input branch is FR-01-06 (W1): Hospital Staff correct and resubmit.
 - `m1` is a merge. The first submission and every resubmission enter validation through it, so the loop returns through a merge and `s1` has one incoming flow.
-- Valid values are defined by BR-01 (blood type, product, urgency, quantity) and BR-10 (needed-by, contact, reason), so `d1` traces to both.
+- Valid values are defined by BR-01 (blood type, product, bag volume, urgency, quantity) and BR-10 (needed-by, contact, reason, maximum quantity), so `d1` traces to both.
 - `s2` and `s3` are one save: the request enters the NBC request queue because it is stored with status Pending. There is no separate queue record; the queue (UC-07, FR-01-02) reads Pending requests (SD-UC-01).
 
 ## 2. Node trace
@@ -66,7 +66,7 @@ Values in these rows are examples that follow BR-01 and BR-10.
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| d1 [input valid] | Hospital Staff of one hospital is signed in | Staff submits blood type O-, product red blood cells, quantity 4, urgency Urgent, needed by 30/11/2026 12:00, contact Nguyễn Văn A, phone 0123 456 789 | One request with status Pending exists for O- x 4, Urgent, and it appears in the NBC request queue |
+| d1 [input valid] | Hospital Staff of one hospital is signed in | Staff submits blood type O-, product red blood cells, bag volume Any, quantity 4, urgency Urgent, needed by 30/11/2026 12:00, contact Nguyễn Văn A, phone 0123 456 789 | One request with status Pending exists for O- x 4, Urgent, and it appears in the NBC request queue |
 | d1 [input invalid] | Hospital Staff is signed in | Staff submits the same values with quantity 0 and an empty contact phone, then corrects the quantity to 4, enters the phone and resubmits | After the first submission no request exists and a reason is shown for the quantity field and for the phone field, with the other values kept (FR-01-06). After the resubmission one Pending request exists for O- x 4, Urgent |
 | d1 [input invalid] (BR-10) | Hospital Staff is signed in | Staff submits a needed-by date and time in the past, all other values valid | No request is created and the reason for the needed-by field is shown |
 
@@ -87,7 +87,7 @@ Values in these rows are examples that follow BR-01 and BR-10.
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: Is there a maximum quantity per request, and are duplicate requests blocked? SD-UC-01 v2 mentions a maximum under BR-10, but BR-10 in W0 has none (S-F01-01 open question 9)] To: client / integrator | No | No maximum and no duplicate check |
+| 1 | RESOLVED 04/12/2026 for the maximum: BR-10 has a configured maximum quantity per request (W0 Table 3). Duplicate requests are not blocked | No | Configured maximum; no duplicate check |
 
 ## 7. Verification log
 

@@ -7,14 +7,14 @@
 | Feature | F-01 Blood Ordering & Fulfillment (W0 Table 2) |
 | Primary actor | NBC Blood Storage and Distribution Department |
 | Lanes | Hospital Staff · NBC Blood Storage and Distribution Department · NBSP · Blood Management Software (external system, Context Diagram) |
-| Inputs (L3-L5) | Context Diagram (Fig. 2, API sync with the Blood Management Software) · Use Case Diagram (Fig. 3) · Sequence: SD-UC-08 (v3, to be updated) · Architecture/ADR: not used · Assumption "BMS API" · W1 row FR-01-03 |
+| Inputs (L3-L5) | Context Diagram (Fig. 2, API sync with the Blood Management Software) · Use Case Diagram (Fig. 3) · Sequence: SD-UC-08 v4.1 · Architecture/ADR: not used · Assumption "BMS API" · W1 row FR-01-03 |
 | Trigger | The hospital staff submits a blood request list; the request becomes Pending. The Dept staff then opens the pending request from the request queue (UC-07) and asks to view the available blood. |
-| Preconditions | The hospital staff and the Dept staff are signed in (UC-12). |
+| Preconditions | The hospital staff is signed in (UC-06) and the Dept staff is signed in (UC-12). |
 | Success end state | The request is `Dispatched` and the shipment details (units, expiry dates, ETA) exist for the hospital. |
-| Failure end state | The Blood Management Software reports fewer available units than requested: the request is `Not approved` with reason "No eligible stock". |
+| Failure end state | The Blood Management Software reports fewer available units than requested: the request is `Not approved` with reason "No eligible stock" and the number of eligible units (FR-01-08). |
 | FRs covered | FR-01-03, FR-01-08, FR-01-09 |
 | Business rules applied | BR-02 (Not approved with a reason), BR-04 (no partial dispatch), BR-09 |
-| Version / status | v0.7 · Draft (29/11/2026: short flow; Hospital Staff lane added; the stock is checked through the Blood Management Software before one single approval) |
+| Version / status | v0.7.1 · Draft (04/12/2026, text only, no node or flow changed: questions 1 to 3 resolved, reading notes on the second BMS read and on Not approved for other reasons. v0.7, 29/11/2026: short flow; Hospital Staff lane added; the stock is checked through the Blood Management Software before one single approval) |
 | Author | Dao Bich Hang |
 
 ## 1. Diagram
@@ -59,7 +59,14 @@ Reading notes:
 - **One approval only.** Approve, unit selection, ETA and dispatch are one action (a2), as in
   FR-01-03. There is no separate "Approved" state: the request goes from `Pending` to `Dispatched`.
 - If the blood is not enough, the Dept staff confirms Not approved with reason "No eligible stock"
-  (a3, BR-02). The hospital sees the reason on S-F01-02.
+  (a3, BR-02). NBSP stores the number of eligible units with the reason (FR-01-08), and the
+  hospital sees both on S-F01-02.
+- **Not approved for another reason** (Request data incorrect, Cancelled by hospital, Other with a
+  note) is a separate action on S-F01-04 for any Pending request, also when the blood is enough
+  (FR-01-09, BR-02, open question 2). It is not drawn here: this diagram covers the dispatch decision.
+- **Read only.** When the Dept submits a2, NBSP reads the Blood Management Software again and
+  refuses a unit that is no longer available (IF clause of FR-01-03, open question 1). NBSP never
+  writes to the Blood Management Software; the Dept issues the dispatched units there (ADR-003).
 - No partial dispatch (BR-04): the selected units must equal the requested quantity.
 - This is the short flow. The error cases of FR-01-03 (stock service unavailable, shipment not saved) are not drawn; see open question 1.
 
@@ -111,9 +118,9 @@ everywhere.
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: W1 FR-01-03 has IF clauses for the stock service unavailable, and the shipment not saved. Is the short flow accepted, with these cases left to SD-UC-08?] To: team | Yes | Not drawn |
-| 2 | [NEEDS CLARIFICATION: BR-02 also allows Not approved for other reasons (Request data incorrect, Cancelled by hospital, Other). Can the Dept not approve a request when the blood is enough?] To: team | No | Not drawn; Not approved only after a shortage |
-| 3 | [NEEDS CLARIFICATION: ETA rules (not in the past?)] To: client | No | ETA must be in the future |
+| 1 | RESOLVED 04/12/2026: the short flow is accepted. The IF clauses of W1 FR-01-03 (Blood Management Software unavailable, unit no longer available at the second read, ETA not in the future, shipment not saved) keep the request Pending; they are specified in FR-01-03 and in the error states of S-F01-04 | No | Not drawn |
+| 2 | RESOLVED 04/12/2026: yes. The Dept can record Not approved with reason Request data incorrect, Cancelled by hospital or Other (with a note) for any Pending request (W0 BR-02, W1 FR-01-09, W0 Table 3) | No | Not drawn: separate action on S-F01-04 |
+| 3 | RESOLVED 04/12/2026: the ETA must be in the future (W1 FR-01-03 IF clause) | No | ETA in the future |
 | 4 | [NEEDS CLARIFICATION: which use case and FR cover the hospital's submission of the blood request list (h1), and which screen ID?] To: team | No | Drawn as the starting point only; detailed in the hospital's use case |
 
 ## 7. Verification log
@@ -126,5 +133,5 @@ everywhere.
 | Every system action cites an FR | Pass | |  |
 | Every FR of UC-08 appears in the diagram | Pass (3 of 3: FR-01-03, FR-01-08, FR-01-09); the IF clauses of FR-01-03 are not drawn (open question 1) | | |
 | Lane names match the Context Diagram | Pass (Hospital Staff, Dept, NBSP, Blood Management Software) | |  |
-| Related sequence diagram uses the same names and FR IDs | To be redone: SD-UC-08 v3 has no stock check through the Blood Management Software before the approval | | |
+| Related sequence diagram uses the same names and FR IDs | Pass: SD-UC-08 v4.1 checks the stock through the Blood Management Software before the approval (checked 04/12/2026) | | 04/12/2026 |
 | AI critic prompt run, findings resolved or logged | Findings logged as open questions 1 to 4 | |  |

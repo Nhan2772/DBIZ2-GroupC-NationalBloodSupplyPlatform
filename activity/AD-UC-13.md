@@ -8,13 +8,13 @@
 | Primary actor | NBC Forecasting Analyst |
 | Lanes | NBC Forecasting Analyst · NBSP · Hospital Staff |
 | Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3) · Sequence: `SD-UC-13` v2 · `AD-UC-14` v1.1 · Initial anomaly detection rules (UC list assumption) · W1 rows FR-03-02, FR-03-03, FR-03-08, FR-04-04 (cross-reference: FR-03-04, FR-04-03) |
-| Trigger | The analyst selects a hospital, a date range and a blood group. A second, time-based trigger is the forecast cut-off |
-| Preconditions | The analyst is signed in (UC-12) with analyst permissions (FR-04-03). Demand data (usage, transfusion-patient counts, scheduled demand) exists for the selected range, already aggregated by hospital, day and blood group |
+| Trigger | The analyst selects a hospital, a date range and a blood group of a forecast period whose plan deadline has passed (BR-11). A second, time-based trigger is the forecast cut-off |
+| Preconditions | The analyst is signed in (UC-12) with analyst permissions (FR-04-03). Demand data (usage, transfusion-patient counts, scheduled demand) exists for the selected range, already aggregated by hospital, day and blood group. At the plan deadline NBSP applied the anomaly rules to every record of the period, for all hospitals, and stored the flags (FR-03-02, Scheduler job, ADR-004) |
 | Success end state | Every flagged record has a final status (Accepted or Excluded) and the demand period is Finalised, so only reviewed data goes on to forecasting. Model-specific preprocessing is not part of this use case (it belongs to the forecast generation, FR-03-05) |
-| Failure end state(s) | (a) No record is flagged: the period is Finalised with nothing to decide. (b) A record is still unresolved at the forecast cut-off: it is excluded from forecasting and flagged, then the period is Finalised |
+| Failure end state(s) | (a) No record of the period (all hospitals) is flagged: the period is Finalised at the plan deadline with nothing to decide. (b) A record is still unresolved at the forecast cut-off: it is excluded from forecasting and flagged, then the period is Finalised |
 | FRs covered | `FR-03-02` · `FR-03-03` · `FR-03-08` · `FR-04-04` · cross-reference `FR-03-04` (UC-14) · `FR-04-03` not drawn (precondition, non-countable) |
 | Business rules applied | Initial anomaly detection rules from the UC list: Missing Data, Invalid Value, Spike, Inconsistency, Duplicate, Late Entry (no BR IDs yet; final rules are open question 2). One verification request per record (proposed, open question 12) |
-| Version / status | v0.9 · Draft (29/11/2026: changes after lecturer review: one end node, loop check merged into d1, Overdue branch removed, analyst no longer waits for the hospital. FR-03-03 wording to be re-approved, open question 13) |
+| Version / status | v0.10 · Draft (04/12/2026, text only, no node or flow changed: flags of the whole period computed at the plan deadline; d1 "unresolved" counts the whole period; tests and questions 13 aligned with W1. v0.9, 29/11/2026: one end node, loop check merged into d1, Overdue branch removed, analyst no longer waits for the hospital) |
 | Author | Phung Duc Minh (Project Brief) |
 
 ## 1. Diagram
@@ -64,7 +64,7 @@ Reading notes:
 
 - **One end node.** Every path ends at the single activity final `stop`, after s8 marks the period Finalised. The analyst path reaches it through d1 `[no unresolved record]`; the cut-off path reaches it through s7. Both go through merge m5.
 - **Cut-off (t2).** The time event has no incoming flow, so it is enabled as soon as the activity starts. If it fires first, s7 excludes every record still without a final status (not yet reviewed or still Pending Verification), the period is Finalised and the activity final ends the analyst's review. If the analyst finishes first, the activity final ends the activity and t2 no longer matters.
-- **d1 is both the entry check and the loop exit.** On the first pass it answers "is any record flagged?"; after each decision it answers "is any record still unresolved?". A record is "awaiting decision" when it is flagged and has no final status and is not Pending Verification, or when its verification result has come back.
+- **d1 is both the entry check and the loop exit.** On the first pass it answers "is any record flagged?"; after each decision it answers "is any record still unresolved?". A record is "awaiting decision" when it is flagged and has no final status and is not Pending Verification, or when its verification result has come back. "Unresolved" counts every flagged record of the forecast period, for all hospitals and blood groups, not only the selection on screen: the period is Finalised only when the last of them is decided (FR-03-08). The flags were computed for the whole period at its plan deadline (FR-03-02), so NBSP knows them also for hospitals the analyst has not opened.
 - **The analyst does not wait for the hospital.** After s5 the flow goes back to m1 and the analyst carries on with the next record. When the result comes back, the record appears again in the review list with the hospital response (UC-14 notifies the analyst). The analyst decides on it at the same a2/d2 step.
 - **Waiting (w1)** happens only when every other record is decided and only Pending Verification records are left.
 - **No separate Overdue branch.** For the analyst, the result is either "hospital responded" or "no response". The deadline and the Overdue state of the request belong to AD-UC-14. With no response the analyst accepts with a note (for example "no hospital response") or excludes.
@@ -98,8 +98,8 @@ Reading notes:
 | d1 [record awaiting decision] (first pass) | Hospital A, 01-07 Oct 2026, blood group O+; the record of 03 Oct shows usage = -2 | The analyst selects the hospital, range and group | The record is flagged with reason "Invalid Value" and the analyst reviews it |
 | d1 [record awaiting decision] (result returned) | The record of 04 Oct was sent for verification; the hospital corrected 40 to 14 on 12 Oct | The analyst opens the review list | The record is shown again with the hospital response and the prior value; "request verification" is not offered |
 | d1 [only Pending Verification records left] | 3 flagged records: 2 decided, 1 Pending Verification | The second decision is stored | The system waits for the verification result; the analyst sees the record as waiting for the hospital |
-| d1 [no unresolved record] (first pass) | Hospital A, 01-07 Oct 2026, O+; all values are valid whole numbers | The analyst selects the hospital, range and group | No record is flagged; the period is marked Finalised and the activity ends |
-| d1 [no unresolved record] (after the last decision) | 3 flagged records, 2 already decided | The decision on the third record is stored | The period is marked Finalised and the activity ends |
+| d1 [no unresolved record] (first pass) | Period 01-07 Oct 2026; at its plan deadline no record of any hospital or blood group was flagged | The plan deadline passes (the analyst may still open Hospital A, O+, and sees no flag) | No record is flagged; the period is marked Finalised at the plan deadline and the activity ends |
+| d1 [no unresolved record] (after the last decision) | 3 flagged records in the whole period (all hospitals), 2 already decided | The decision on the third record is stored | The period is marked Finalised and the activity ends |
 | d2 [accept] | Record of 04 Oct flagged "Spike": usage 40 against a recent level of about 12 | The analyst accepts the record | Status Accepted is stored; an audit record holds actor, timestamp, prior value, final status and note |
 | d2 [accept] (no hospital response) | The verification request for the record of 04 Oct ended without a response | The analyst accepts it with the note "no hospital response" | Status Accepted is stored with the note; audit record appended |
 | d2 [exclude] | Record of 05 Oct flagged "Duplicate" | The analyst excludes the record | Status Excluded is stored and the record is left out of forecasting data; an audit record is appended |
@@ -140,7 +140,7 @@ Reading notes:
 | 10 | [NEEDS CLARIFICATION: should NBSP remind the analyst before the forecast cut-off that N flagged records are still unresolved? If yes, how long before the cut-off?] To: client | No | No reminder; unresolved records are excluded at the cut-off (FR-03-08) |
 | 11 | [NEEDS CLARIFICATION: when the hospital corrects a value, should NBSP re-run the anomaly rules on the new value and show the result to the analyst? Depends on question 2] To: integrator (check with the owner of UC-14) | No | Corrected value is shown with the prior value kept in audit; no automatic re-check |
 | 12 | [NEEDS CLARIFICATION: may a record be sent for verification only once? v0.9 assumes yes to avoid repeated requests. Confirm and add it to FR-03-03] To: client | No | Once per record, as drawn in the guard of d2 |
-| 13 | [NEEDS CLARIFICATION: re-approve FR-03-03 as EARS v4: "When a verification result is received (hospital response or no response by the deadline), the analyst shall accept or exclude the record", replacing the separate overdue decision of EARS v3] To: integrator | No | v0.9 drawn as EARS v4 |
+| 13 | RESOLVED 04/12/2026: W1 FR-03-03 uses EARS v4 (approved by the team): when a verification result is received (hospital response or no response by the deadline), the analyst accepts or excludes the record | No | EARS v4 |
 | 14 | [NEEDS CLARIFICATION: when the analyst accepts a record that the hospital corrected, is the corrected value the one used for forecasting?] To: client | No | Yes: the corrected value is used; the prior value stays in the audit record |
 | 15 | [NEEDS CLARIFICATION: must the hospital response deadline always end before the forecast cut-off? If the cut-off comes first, the record is excluded while the request is still Open] To: client and integrator | No | Deadline configured to end before the cut-off; s7 still excludes any record left Pending Verification |
 
@@ -155,5 +155,6 @@ Reading notes:
 | Every FR of UC-13 appears in the diagram | Pass (4 of 4: FR-03-02, FR-03-03, FR-03-08, FR-04-04) | | |
 | Lane names match the Context Diagram | Pass | | |
 | AI critic prompt run, findings resolved or logged | Pass, 4 findings: w1 had no FR → fixed (FR-03-04); one request per record, corrected value used, deadline after the cut-off → open questions 12, 14 and 15 | | |
+| Text aligned with W0 BR-08, BR-11 and W1 FR-03-02, FR-03-08 (whole-period flags at the plan deadline) | Pass, no node or flow changed | | 04/12/2026 |
 
 ---

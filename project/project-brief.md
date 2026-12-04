@@ -27,9 +27,10 @@ release 1, W4); warnings on hospital stock follow once
 hospital inventory data is reliable (W0 Table 3). Hospitals' demand data feeds a validated blood forecast that the
 Center uses to plan its supply, so less blood expires unused. Release 1 covers red blood cells in
 every bag volume; platelets and other products follow in a later release (W0 Table 3), so in
-release 1 the reduction of expired blood applies to red blood cells. Measures agreed with the client are
-in [the CVCA](../context/cvca.md) (stakeholder requirements) and, in money terms, in
-[W6 cash flow](../function-list/w6-cashflow.md).
+release 1 the reduction of expired blood applies to red blood cells. The stakeholder requirements are in
+[Architecture §1](../architecture/architecture.md), derived from [the CVCA](../context/cvca.md); the
+money view is in [W6 cash flow](../function-list/w6-cashflow.md), whose benefit side is still the v1
+estimate and must be recalculated with measures agreed with the client.
 
 Business decisions are recorded where they apply: business rules in W0, acceptance criteria in W1, technical decisions in the ADRs, and resolved questions in each document's open questions.
 

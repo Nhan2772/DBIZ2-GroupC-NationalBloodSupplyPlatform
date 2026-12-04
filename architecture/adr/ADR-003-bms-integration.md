@@ -26,8 +26,9 @@ All traffic with the BMS goes through one BMS adapter, and **NBSP only reads fro
 - The available units of an order are read directly from the BMS when the Dept opens the request
   and read again when it dispatches, so a unit issued in the meantime is refused (UC-08, FR-01-03).
 - NBSP never reserves, issues or changes units in the BMS. The Dept issues the dispatched units
-  in the BMS as today, using the unit IDs that NBSP shows (W0 Table 3). This matches the frozen
-  Use Case Diagram note on UC-08, AD-UC-08 and SD-UC-08.
+  in the BMS as today, using the unit IDs that NBSP shows (W0 Table 3). This keeps the read-only rule of
+  the Use Case Diagram note on UC-08, AD-UC-08 and SD-UC-08; the second read at submit is an IF
+  clause of FR-01-03 that the AD and SD do not draw (AD-UC-08 open question 1).
 
 **Target state (later release).** NBSP sends the order to the BMS, the BMS issues the units and
 returns the unit list, so the Dept enters each dispatch once. This needs a write API from the BMS

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Use case | UC-05 Log surgical schedules with blood demand |
-| Version | v3 (29/11/2026: daily total and date window of BR-11) |
+| Version | v3.1 (04/12/2026, text only: plan deadline of BR-11. v3, 29/11/2026: daily total and date window of BR-11) |
 | FRs | FR-03-01 |
 | Rules | BR-11 |
 
@@ -32,4 +32,4 @@ sequenceDiagram
 Notes:
 
 - One line per hospital, day, blood type and product, not per surgery (BR-11). No patient or single-surgery data is sent or stored.
-- The forecast period and its cut-off come from configuration (W0 Table 3).
+- The forecast period, its plan deadline (the entry limit for plans) and its forecast cut-off come from configuration (W0 BR-11, Table 3).
