@@ -84,3 +84,9 @@ Carry each question back into its owning feature specification.
 | 11 | Does the Dept accept issuing the dispatched units in the Blood Management Software after approving them in NBSP (NBSP never writes to the BMS)? | No | F-01 | Yes: the confirmation shows the unit IDs to scan or check in the BMS (W0 Table 3, ADR-003). |
 | 12 | Will the Dept phone the hospital when an Emergency or Urgent request is Not approved? | No | F-01 | Yes; Periodic requests are read on S-F01-02 (W0 Table 3). |
 | 13 | Over the last 12 months, how many red-cell bags of each volume (250, 350, 450 ml) and how many platelet units did NBC issue? (from the BMS) | No | F-01, F-03 | Release 1: red blood cells in every volume; platelets in a later release with their own forecast period (BR-11, W0 Table 3). |
+
+## 5. Before DBIZ3 starts
+
+- NBC has answered the blocking questions 3, 4, 9 and 10 above, and the answers are carried into their owning documents.
+- W6 is recalculated: benefits for red blood cells only (questions 5 and 13) and the one-time onboarding cost (question 7). Until then NPV, IRR and payback are provisional.
+- The Screen Specs follow W0 BR-04, BR-11 and FR-02-07 of 04/12/2026 (usage flow, UI conventions, screen list and screen transitions were aligned on 04/12/2026): S-F02-01 element 74 lets Hospital Staff correct the stock with a stock count instead of asking the NBSP administrator; S-F02-02 no longer links to the withdrawn S-F03-01; S-F03-02 shows the demand data of a period as BR-11 defines it. S-F01-04 already draws the "unit taken by another request" error of BR-04.
