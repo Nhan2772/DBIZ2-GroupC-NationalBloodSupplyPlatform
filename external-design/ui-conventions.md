@@ -286,7 +286,7 @@ The values below use a **green/white/grey palette** close to the "HuyếtMạch"
 
 ---
 
-## 8. Open questions for the team
+## 8. Open questions
 
 | ID | Finding | Impact | Where to decide / status |
 |---|---|---|---|
@@ -298,38 +298,4 @@ The values below use a **green/white/grey palette** close to the "HuyếtMạch"
 | **OQ-06** | `Dispatched` does not mean "delivered to the hospital"; physical receipt is the hospital's action in UC-03. | The receipt wireframe must not show delivery success from the ETA alone. | Decide a delivery-proof source only if a separate progress step is wanted. |
 | **OQ-07** | The usage flow says thresholds are configured at deployment, with no configuration screen; the Context Diagram needed a fix. | Avoid adding a screen or rights to manage thresholds outside the current scope. | **Done:** Context Diagram v4.1 has no "configure thresholds"; W0 Table 3 records threshold configuration as Won't-have. |
 | **OQ-08** | Colours, fonts and some component sizes are **proposed** from the HuyếtMạch wireframe; there is no approved design system. `color/border-strong` and `color/disabled-bg` have no value yet. | UI consistency once all screens are integrated. | The team approves the tokens once in Figma / this document, then everyone uses them. |
-
----
-
-## 9. Checklist before design handover / pushing to GitHub
-
-- [ ] All UI copy on the 12 screens is in Vietnamese (except codes, proper names or technical labels that must stay).
-- [ ] Main frames are **1440 px wide × 1024 px high**; the sign-in screen uses the same desktop ratio.
-- [ ] Screen ID, business name and actor match `screen-list.md`; any mismatch is logged as an open question.
-- [ ] No separate screen for success, error, modal, UC-11 or UC-17 unless approved.
-- [ ] Forms have labels, validation rules, specific errors and loading/disabled states.
-- [ ] System status and displayed label are never confused; nothing moves to `Received` automatically.
-- [ ] Every data-writing action reports success only after server confirmation; no repeated processing when the network is uncertain.
-- [ ] All screens share the palette, typography, spacing and button names; every colour used is a token.
-- [ ] Key branches are checked against the matching AD, SD and FR, especially UC-03, UC-04, UC-08, UC-13 and UC-15.
-- [ ] Contrast, keyboard navigation, focus, table readability, error messages and role-based access are checked.
-
-### Sources
-
-1. `screen-list.md` — Screen List, 12 screens (S-F03-01 withdrawn), draft.
-2. `usage-flow-total (1).md` — merged usage flow of the 4 actors, v2.2 of 07/11/2026 (current version: `usage-flow.md` v2.3, 20/11/2026).
-3. `NBSP_UI_Conventions_Hospital_Flow1(2).md` — earlier UI conventions, Hospital Staff Flow 1 only.
-4. HuyếtMạch illustrations and wireframes from the workshop — used only to **propose** colours and layout; they do not replace W0 or W1.
-5. Screen specs `S-F01-01`, `S-F02-02`, `S-F02-03` (tokens and measured contrast); W0 business rules BR-01, BR-02, BR-05, BR-07, BR-10.
-
-### Changes of 04/12/2026
-
-| Section | Change | Why |
-|---|---|---|
-| §0, §3.2, §7, §9 | 12 screens; `S-F03-01` withdrawn; `S-F02-01` renamed and covers usage, planned demand and opening balance / stock count | Team decision of 21/11/2026, S-F02-01 spec v2.0 open question 12 |
-| §1.2, §1.3 | Labels for verification request statuses, "Hết hạn, chưa hủy", "Dữ liệu chưa cập nhật", bag volume, stock count, plan deadline, late entry; Hospital Staff menu labels | W1 FR-02-02, FR-02-07, FR-03-04; AD-UC-17; W0 BR-01, BR-11; S-F01-01 and S-F03-03 specs |
-| §2.2, §3 | Bag volume format; period of a usage row; sync time and stale label split | W0 BR-01, BR-11; W1 FR-02-02, FR-03-07 |
-| §3.2 | Rows of S-F01-04, S-F02-01, S-F02-02, S-F03-02, S-F03-03, S-F03-04, S-F03-05 follow the current FRs | W0 BR-04, BR-09, BR-11, BR-12; W1 FR-01-03, FR-01-08, FR-02-02, FR-02-07, FR-03-03 to FR-03-07 |
-| §4.2 | New messages: unit taken by another dispatch, stock count saved, demand plan saved or invalid, plan deadline passed, sync time, inventory not up to date, verification request closed; number of eligible units with No eligible stock | Same sources; S-F01-04, S-F02-01, S-F03-03 specs |
-| §8 | OQ-05 updated | Repository of 04/12/2026 |
 
