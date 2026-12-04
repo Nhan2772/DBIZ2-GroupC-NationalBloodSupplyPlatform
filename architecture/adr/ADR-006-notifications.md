@@ -58,9 +58,8 @@ a sign-in. Failed sends are retried by the adapter and logged.
   send notifications ([Architecture §4](../architecture.md#4-physical-design)).
 - The email service is an external system, shown on Context Diagram v4.2
   ([Architecture §6](../architecture.md#6-open-points), point 9, closed).
-- Email integration (templates, retries, bounce handling) is hidden work in W1 FR-02-04-BE,
-  FR-03-03-BE and FR-03-04-BE, and the subscription sits inside the 12 % running cost of W6
-  (point 10, closed).
+- Email integration (templates, retries, send log) is the W1 row FR-03-06-INT (Must), used by
+  every notice, and the subscription sits inside the 12 % running cost of W6 (point 10, closed).
 - The email provider must meet the data rules of [ADR-008](ADR-008-hosting-data-protection.md);
   because emails hold no personal data beyond the recipient address, a provider outside Viet Nam
   is acceptable if NBC agrees.

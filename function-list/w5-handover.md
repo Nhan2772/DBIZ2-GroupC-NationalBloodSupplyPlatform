@@ -6,11 +6,11 @@ Lesson 5 (block W5). The baseline every later lesson and DBIZ3 refer to.
 
 | Scenario | Person-hours | Cost (VND) | Role in the cash-flow analysis (W6) |
 |---|---|---|---|
-| Pessimistic: Must only | 162.2 | 45.160.000 | Lowest investment; delivers only the committed operating spine |
-| Base: Must + Should | 217.6 | 60.080.000 | The client figure; base cash flow (Session 8 / NPV baseline) |
-| Optimistic: full scope | 275.8 | 76.240.000 | If the Could pool is never consumed as contingency |
+| Pessimistic: Must only | 170.2 | 47.460.000 | Lowest investment; delivers only the committed operating spine |
+| Base: Must + Should | 229.0 | 63.300.000 | The client figure; base cash flow (Session 8 / NPV baseline) |
+| Optimistic: full scope | 287.2 | 79.460.000 | If the Could pool is never consumed as contingency |
 
-The MoSCoW tiers are the three scenarios. No invented ±20% scenario is added. Figures are the W2 v2 roll-up; the v1 figures were 156.8 h / 43.740.000, 210.2 h / 58.160.000 and 270.4 h / 74.820.000 VND.
+The MoSCoW tiers are the three scenarios. No invented ±20% scenario is added. Figures are the W2 v3 roll-up (04/12/2026); the v2 figures were 162.2 h / 45.160.000, 217.6 h / 60.080.000 and 275.8 h / 76.240.000 VND, and the v1 figures 156.8 h / 43.740.000, 210.2 h / 58.160.000 and 270.4 h / 74.820.000 VND.
 
 ## 2. Assumptions
 
@@ -25,13 +25,14 @@ The MoSCoW tiers are the three scenarios. No invented ±20% scenario is added. F
 
 ## 3. tasks.md seed (effective priority Must)
 
-Risk order: 1 = INT (integration / external dependency), 2 = BE (backend / state logic), 3 = FE (frontend). DBIZ3 starts with the riskiest rows, so unknowns are touched early rather than left to the end. All 32 Must L3 items are listed (162.2 person-hours).
+Risk order: 1 = INT (integration / external dependency), 2 = BE (backend / state logic), 3 = FE (frontend). DBIZ3 starts with the riskiest rows, so unknowns are touched early rather than left to the end. All 33 Must L3 items are listed (170.2 person-hours).
 
 | L3 ID | Layer | Person-hours | Risk order |
 |---|---|---|---|
 | FR-01-03-INT | INT | 9.2 | 1 |
 | FR-02-05-INT | INT | 9.2 | 1 |
 | FR-03-05-INT | INT | 9.2 | 1 |
+| FR-03-06-INT | INT | 4.6 | 1 |
 | FR-01-01-BE | BE | 6.8 | 2 |
 | FR-01-02-BE | BE | 6.8 | 2 |
 | FR-01-03-BE | BE | 13.6 | 2 |
@@ -39,7 +40,7 @@ Risk order: 1 = INT (integration / external dependency), 2 = BE (backend / state
 | FR-01-05-BE | BE | 6.8 | 2 |
 | FR-01-06-BE | BE | 3.4 | 2 |
 | FR-01-07-BE | BE | 3.4 | 2 |
-| FR-01-08-BE | BE | 4.4 | 2 |
+| FR-01-08-BE | BE | 3.4 | 2 |
 | FR-02-01-BE | BE | 6.8 | 2 |
 | FR-02-05-BE | BE | 3.4 | 2 |
 | FR-03-05-BE | BE | 6.8 | 2 |
@@ -47,15 +48,15 @@ Risk order: 1 = INT (integration / external dependency), 2 = BE (backend / state
 | FR-03-07-BE | BE | 6.8 | 2 |
 | FR-03-08-BE | BE | 3.4 | 2 |
 | FR-04-01-BE | BE | 6.8 | 2 |
-| FR-04-02-BE | BE | 3.4 | 2 |
+| FR-04-02-BE | BE | 6.8 | 2 |
 | FR-04-03-BE | BE | 6.8 | 2 |
 | FR-01-01-FE | FE | 4.0 | 3 |
 | FR-01-02-FE | FE | 2.0 | 3 |
 | FR-01-03-FE | FE | 4.0 | 3 |
-| FR-01-04-FE | FE | 2.0 | 3 |
+| FR-01-04-FE | FE | 4.0 | 3 |
 | FR-01-05-FE | FE | 2.0 | 3 |
 | FR-01-06-FE | FE | 2.0 | 3 |
-| FR-01-08-FE | FE | 3.0 | 3 |
+| FR-01-08-FE | FE | 2.0 | 3 |
 | FR-02-01-FE | FE | 4.0 | 3 |
 | FR-03-06-FE | FE | 4.0 | 3 |
 | FR-03-07-FE | FE | 4.0 | 3 |
@@ -74,7 +75,7 @@ Carry each question back into its owning feature specification.
 | 4 | Which anomaly rules and thresholds are approved for clinical-demand validation? | Yes | F-03 | Implement the rule engine as configurable; business thresholds remain pending analyst/NBC confirmation. |
 | 5 | Which blood products can a hospital request (for example whole blood, red cells, platelets, plasma)? | No | F-01 | CLOSED 04/12/2026: release 1 enables red blood cells in every bag volume (BR-01); other products follow (W0 Table 3). See question 13. |
 | 6 | What stock threshold applies to each blood type for the below-threshold alert? | No | F-02 | Load NBC's current reorder levels at deployment (thresholds are not edited in NBSP, decided 06/11/2026). |
-| 7 | Who supplies each hospital's opening balance, and in what format? | No | F-02 | The project team imports it at go-live (stock count of NBC units); afterwards Hospital Staff correct stock with a stock count (FR-02-07). |
+| 7 | Who supplies each hospital's opening balance, and in what format? | No | F-02 | The project team imports it at go-live (stock count of NBC units) through the FR-02-07 service (costed in FR-02-07-BE); afterwards Hospital Staff correct stock with a stock count (FR-02-07). The onboarding effort itself (collecting the counts from 180+ hospitals, creating accounts, training) is not in W2; W6 "Other one-time cost". |
 | 8 | May the Dept override the FEFO unit proposal when dispatching? | No | F-01 | CLOSED 04/12/2026 (BR-09): NBSP proposes units in FEFO order and the Dept can change the selection; the chosen units are recorded. |
 | 9 | How far ahead do hospitals fix their elective surgery lists, and how many days does NBC need to act on a forecast? (sets the cut-off of question 3 and the date window of BR-11) | No | F-03 | Configurable cut-off; plans accepted for the open and the next forecast period (BR-11). |
 | 10 | Does the Blood Management Software API return data per unit (unit ID, blood type, product, bag volume, expiry date, storage location, status), how often may NBSP call it, and is it available 24/7? | Yes (before DBIZ3 starts) | F-01, F-02 | Assumed per unit, as in AD-UC-08 and SD-UC-10. If it returns totals only, the Dept scans or types the unit IDs when dispatching (same AD step) and FR-02-03 (Could) is dropped. Risk order 1 (FR-01-03-INT, FR-02-05-INT). |

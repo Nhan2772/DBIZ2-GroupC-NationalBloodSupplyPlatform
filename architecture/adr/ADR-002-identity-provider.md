@@ -48,8 +48,8 @@ stays a later option.
 - The NBSP database keeps organisations, users and roles, and the password hashes, in the schema of
   the Access and Audit module.
 - Hospital and NBC accounts share the sign-in screen S-F04-01 (UC-06, UC-12).
-- Account administration, password reset and configuration values have no W1 FR: they are
-  recorded as Won't-have screens in W0 Table 3 and done with the administrator tool
+- Account administration, password reset and configuration values have no screen in release 1
+  (W0 Table 3): they are done with an administrator script, costed in W1 FR-04-02-BE
   ([Architecture §6](../architecture.md#6-open-points), point 8, closed 2026-12-04). Administration
   delegated to each hospital is left to a later release.
 - Moving to an external identity provider later needs a new ADR that supersedes this one. Keeping

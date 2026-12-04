@@ -16,7 +16,7 @@ and Audit module ([ADR-010](ADR-010-module-ownership.md)), a Scheduler and two a
 Notification). Separate deployables would each need their own deployment, pipeline, monitoring and
 data store, and calls between them would cross the network. The delivery pipeline must run unit,
 integration and smoke tests before each release (FR-04-05). The team is small and release 1 has
-356 base hours (W1).
+376 base hours (W1 v3, 04/12/2026).
 
 ## Decision
 

@@ -56,7 +56,7 @@ Derived from the value flows of the CVCA and the data flows of the Context Diagr
 | SyR-14 | The system shall sign users in with a hospital or NBC account and limit each user to the functions and data of their role and organisation. | StR-07 | UC-06, UC-12 · FR-04-01, FR-04-02, FR-04-03 |
 | SyR-15 | The system shall keep an append-only audit record of every validation, verification and forecast decision (actor, time, prior value, final value, note). | StR-04, StR-09 | UC-13, UC-14, UC-15 · FR-04-04 |
 | SyR-16 | The system shall apply timed rules without a user action: mark verification requests Overdue at their deadline, close the validation period at the forecast cut-off, and remind the Analyst before the forecast review deadline. | StR-04 | UC-13, UC-14, UC-15 · FR-03-04, FR-03-08, FR-03-06 |
-| SyR-17 | The system shall let an NBSP administrator create accounts, assign organisation and role, reset passwords and set configuration values (thresholds, anomaly rules, windows, deadlines, intervals, timeouts). | StR-07 | No use case and no W1 FR: administrator tool, no NBSP screen in release 1 (W0 Table 3, ADR-002) |
+| SyR-17 | The system shall let an NBSP administrator create accounts, assign organisation and role, reset passwords and set configuration values (thresholds, anomaly rules, windows, deadlines, intervals, timeouts). | StR-07 | No use case and no NBSP screen in release 1: administrator script costed in W1 FR-04-02-BE (W0 Table 3, ADR-002) |
 
 ### 2.2 Non-functional requirements
 
@@ -98,7 +98,7 @@ The system requirements divided into subordinate functions.
 | SF-15 | Compare NBC stock with thresholds, open and resolve alerts | SyR-12 | FR-02-04 |
 | SF-16 | Send notifications (email, with in-app entry points) | SyR-07, SyR-08, SyR-12 | FR-02-04, FR-03-03, FR-03-04, FR-03-05, FR-03-06 |
 | SF-17 | Keep the append-only audit trail | SyR-15 | FR-04-04 |
-| SF-18 | Administer accounts and configuration values | SyR-17 | none (administrator tool, W0 Table 3) |
+| SF-18 | Administer accounts and configuration values | SyR-17 | FR-04-02 (administrator script in FR-04-02-BE; no screen, W0 Table 3) |
 
 FR-04-05 (deployment and regression-test gate) is not a runtime function; it serves NFR-08 and is
 part of the delivery pipeline (ADR-007).
@@ -227,9 +227,9 @@ visible.
 | 5 | Context / Use Case Diagram | "Real-time" versus "periodically synced" inventory. | ADR-003; Context v4.1 already says "scheduled API sync". | Closed |
 | 6 | Use Case Diagram | Stray "Hospital" actor and loose line to UC-09 in the old drawing. | The Mermaid diagram links Hospital Staff to UC-09 and has no stray actor. Fix any exported drawing the same way. | Closed |
 | 7 | Use Case Diagram | Draft forecast comes from a background job that is not a use case. | Scheduler (ADR-004). | Closed |
-| 8 | W1 | Account administration, password reset, configuration values (SyR-17) and manual dispatch record (SyR-18) have no FR or estimate. | Recorded as Won't-have in W0 Table 3 (2026-12-04): accounts and configuration through an administrator tool with no NBSP screen; a dispatch made during an outage is recorded with existing functions (Not approved "Other" and a hospital stock count, ADR-009 r2). SyR-18 and SF-19 withdrawn. No W1 row added, so W2 and W5 are unchanged. | Closed |
+| 8 | W1 | Account administration, password reset, configuration values (SyR-17) and manual dispatch record (SyR-18) have no FR or estimate. | Recorded as Won't-have in W0 Table 3 (2026-12-04): accounts and configuration through an administrator script with no NBSP screen, costed in W1 FR-04-02-BE (M, 8 h); a dispatch made during an outage is recorded with existing functions (Not approved "Other" and a hospital stock count, ADR-009 r2). SyR-18 and SF-19 withdrawn. W2 to W6 recalculated (W2 v3). | Closed |
 | 9 | Context Diagram | ADR-006 names an external Email service, but Context v4.1 shows only the BMS. | Added in Context Diagram v4.2 (2026-12-04). | Closed |
-| 10 | W1, W6 | ADR-006 promises email INT work and a running cost; W1 has no email INT row and W6 has only the general 12 % running cost. | Email integration recorded as hidden work in W1 FR-02-04-BE, FR-03-03-BE and FR-03-04-BE; the subscription sits inside the 12 % running cost of W6 (2026-12-04). | Closed |
+| 10 | W1, W6 | ADR-006 promises email INT work and a running cost; W1 has no email INT row and W6 has only the general 12 % running cost. | W1 row FR-03-06-INT (Must, S, 4 h) carries the email integration used by every notice; the subscription sits inside the 12 % running cost of W6 (2026-12-04). | Closed |
 | 11 | W0 | ADR-001 asks for "Native mobile app" as Won't-have; W0 Table 3 has no such row, and the row "Regenerating a rejected forecast item" appears twice. | W0 Table 3 has the native-app row and no duplicate. | Closed |
 | 12 | Use Case Diagram, SDs | `use-case-diagram.md` says SD lifelines are the elements of the physical design, but every SD uses one "NBSP Backend" lifeline. | The SDs are frozen. Section 4 states that the "NBSP Backend" lifeline stands for the business-layer elements and that the allocation table gives the module calls (2026-12-04). | Closed |
 | 13 | README | README says the `adr/` directory does not exist, and its numbering caution refers to the old `F-xx` functions. | README updated (2026-12-04). | Closed |
