@@ -89,4 +89,4 @@ Carry each question back into its owning feature specification.
 
 - NBC has answered the blocking questions 3, 4, 9 and 10 above, and the answers are carried into their owning documents.
 - W6 is recalculated: benefits for red blood cells only (questions 5 and 13) and the one-time onboarding cost (question 7). Until then NPV, IRR and payback are provisional.
-- `external-design` follows W0 BR-04 and BR-11 of 04/12/2026: S-F03-02 shows the demand data of a period as BR-11 defines it; S-F01-04 already draws the "unit taken by another request" error of BR-04.
+- The Screen Specs follow W0 BR-04, BR-11 and FR-02-07 of 04/12/2026 (usage flow, UI conventions, screen list and screen transitions were aligned on 04/12/2026): S-F02-01 element 74 lets Hospital Staff correct the stock with a stock count instead of asking the NBSP administrator; S-F02-02 no longer links to the withdrawn S-F03-01; S-F03-02 shows the demand data of a period as BR-11 defines it. S-F01-04 already draws the "unit taken by another request" error of BR-04.
