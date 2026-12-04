@@ -14,7 +14,7 @@
 | Failure end state | The Blood Management Software reports fewer available units than requested: the request is `Not approved` with reason "No eligible stock" and the number of eligible units (FR-01-08). |
 | FRs covered | FR-01-03, FR-01-08, FR-01-09 |
 | Business rules applied | BR-02 (Not approved with a reason), BR-04 (no partial dispatch), BR-09 |
-| Version / status | v0.7.1 · Draft (04/12/2026, text only, no node or flow changed: questions 1 to 3 resolved, reading notes on the second BMS read and on Not approved for other reasons. v0.7, 29/11/2026: short flow; Hospital Staff lane added; the stock is checked through the Blood Management Software before one single approval) |
+| Version / status | v0.7.2 · Draft (04/12/2026, text only, no node or flow changed: open question 4 resolved, h1 = UC-01 / FR-01-01 / S-F01-01. v0.7.1, 04/12/2026, text only, no node or flow changed: questions 1 to 3 resolved, reading notes on the second BMS read and on Not approved for other reasons. v0.7, 29/11/2026: short flow; Hospital Staff lane added; the stock is checked through the Blood Management Software before one single approval) |
 | Author | Dao Bich Hang |
 
 ## 1. Diagram
@@ -121,7 +121,7 @@ everywhere.
 | 1 | RESOLVED 04/12/2026: the short flow is accepted. The IF clauses of W1 FR-01-03 (Blood Management Software unavailable, unit no longer available at the second read, ETA not in the future, shipment not saved) keep the request Pending; they are specified in FR-01-03 and in the error states of S-F01-04 | No | Not drawn |
 | 2 | RESOLVED 04/12/2026: yes. The Dept can record Not approved with reason Request data incorrect, Cancelled by hospital or Other (with a note) for any Pending request (W0 BR-02, W1 FR-01-09, W0 Table 3) | No | Not drawn: separate action on S-F01-04 |
 | 3 | RESOLVED 04/12/2026: the ETA must be in the future (W1 FR-01-03 IF clause) | No | ETA in the future |
-| 4 | [NEEDS CLARIFICATION: which use case and FR cover the hospital's submission of the blood request list (h1), and which screen ID?] To: team | No | Drawn as the starting point only; detailed in the hospital's use case |
+| 4 | RESOLVED 04/12/2026: h1 is UC-01 Request Blood Provision (W0 Table 1), FR-01-01 with FR-01-06 (W1), screen S-F01-01, detailed in AD-UC-01 and SD-UC-01. Original question: which use case and FR cover the hospital's submission of the blood request list (h1), and which screen ID? | No | Drawn as the starting point only; detailed in AD-UC-01 |
 
 ## 7. Verification log
 

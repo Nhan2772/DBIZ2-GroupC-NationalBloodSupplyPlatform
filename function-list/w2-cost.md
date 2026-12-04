@@ -106,6 +106,8 @@ Three observations the team carries into W4:
 2. The Could pool is only 0.3 points above its 20% target. Raising any Could to Should breaks it: for example FR-03-04 (10.8 p-h) to Should lowers the Could share to 16.5%, as open question 4 of AD-UC-13 already warns.
 3. In-scope effort of 287.2 p-h leaves only 12.8 p-h (4.3%) of headroom against the 300 p-h capacity. The bottom-up total is the lower side of the range, so plan on the Expected scenario (229.0 p-h) and keep the Could items as the buffer.
 
+EARS precision, kept as in W1 (review of 04/12/2026): FR-03-02 stays precise because its criterion fixes the behaviour (rules applied to the whole period at the plan deadline, flag and reason stored, display filters) and the open thresholds (W5 question 4) are configuration values, not behaviour. FR-02-03 stays vague because "approaching expiry" and the storage location depend on the unit-level BMS data still open in W5 question 10. Changing either one would move the Could share off its 20% target (FR-03-02 vague: 19.9%; FR-02-03 precise: 19.4%).
+
 ## Changes in v3 (04/12/2026)
 
 | Row | Change | Effect |
