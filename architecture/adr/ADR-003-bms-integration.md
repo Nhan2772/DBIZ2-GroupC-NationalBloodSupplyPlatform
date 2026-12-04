@@ -6,7 +6,7 @@
 |---|---|
 | Status | Accepted |
 | Date | 2026-11-19 (architecture v1) |
-| Last revision | r3, 2026-12-04 (read only: no reservation; direct read at dispatch) |
+| Last revision | r3.1, 2026-12-04 (units already in an NBSP shipment are left out at dispatch) |
 | Related | [ADR-004](ADR-004-scheduler.md), [ADR-009](ADR-009-bms-failure-emergency-fallback.md); SyR-04, SyR-13; NFR-03 |
 
 ## Context
@@ -25,6 +25,8 @@ All traffic with the BMS goes through one BMS adapter, and **NBSP only reads fro
   inventory snapshot, per unit (UC-17, FR-02-05).
 - The available units of an order are read directly from the BMS when the Dept opens the request
   and read again when it dispatches, so a unit issued in the meantime is refused (UC-08, FR-01-03).
+  NBSP also leaves out the units already in one of its own shipments: the BMS still lists them as
+  available until the Dept issues them there, so only NBSP knows they are taken (W0 BR-04).
 - NBSP never reserves, issues or changes units in the BMS. The Dept issues the dispatched units
   in the BMS as today, using the unit IDs that NBSP shows (W0 Table 3). This keeps the read-only rule of
   the Use Case Diagram note on UC-08, AD-UC-08 and SD-UC-08; the second read at submit is an IF
@@ -56,6 +58,11 @@ supplier and a new revision of UC-08.
 - If the BMS is unavailable when an order is approved, approval is blocked and the request stays
   Pending (FR-01-03). What happens to an **Emergency** request during an outage is decided in
   [ADR-009](ADR-009-bms-failure-emergency-fallback.md).
+- Known limitation: until the Dept issues the dispatched units in the BMS, the inventory snapshot
+  still counts them, so the dashboard, the near-expiry list and the threshold check can show slightly
+  more NBC stock than there is; the next sync after the issue corrects it. Dispatch itself is safe
+  (BR-04). A check of units dispatched in NBSP but still available in the BMS after a set time is
+  left to a later release.
 - The Dept enters each dispatch twice, in NBSP and in the BMS, until the target state is built
   (W0 Table 3; W5 question 11).
 - The BMS API must return data per unit (W5 question 10). If it returns totals only, the Dept
@@ -70,3 +77,4 @@ supplier and a new revision of UC-08.
 | r1 | 2026-11-19 | Decision accepted; timeout, idempotency key and release rule added before 2026-11-22. |
 | r2 | 2026-11-29 | Alternatives added. The note "Context Diagram wording to be corrected" removed: Context v4.1 is corrected. Failure cases handed to ADR-009. Decision unchanged. |
 | r3 | 2026-12-04 | **Accepted:** reservation removed; NBSP only reads the BMS (sync, and direct read at dispatch and at submit), as in the frozen Use Case Diagram, AD-UC-08 and SD-UC-08. Target state recorded. |
+| r3.1 | 2026-12-04 | Clarification, decision unchanged: NBSP leaves out the units already in one of its own shipments, because the BMS lists them as available until the Dept issues them (W0 BR-04, W1 FR-01-03); snapshot lag recorded as a known limitation. |
