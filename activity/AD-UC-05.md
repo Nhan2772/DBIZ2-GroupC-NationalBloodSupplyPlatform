@@ -14,7 +14,7 @@
 | Failure end state(s) | None in the current flow: invalid data loops back to re-entry until the data is valid (see Open question 2) |
 | FRs covered | `FR-03-01` |
 | Business rules applied | `BR-11` (daily total per hospital, date, blood type and blood product, not per surgery; date window; entry before the plan deadline) |
-| Version / status | v0.3.1 · Draft (04/12/2026, text only, no node or flow changed: entry limit is the plan deadline of BR-11, not the forecast cut-off; test values adjusted. v0.3, 02/12/2026: a2 lists the periodic-transfusion fields, as in SD-UC-05 v3) |
+| Version / status | v0.3.2 · Draft (04/12/2026, text only, no node or flow changed: screen is S-F02-01, S-F03-01 withdrawn. v0.3.1, 04/12/2026, text only, no node or flow changed: entry limit is the plan deadline of BR-11, not the forecast cut-off; test values adjusted. v0.3, 02/12/2026: a2 lists the periodic-transfusion fields, as in SD-UC-05 v3) |
 | Author | Nguyen Minh Anh |
 
 ## 1. Diagram
@@ -89,7 +89,7 @@ Values are examples (W0 BR-11). The forecast period is assumed weekly (Monday to
 
 | Actor action | Screen ID |
 |---|---|
-| Select plan type, enter and correct plan details, see confirmation | S-F03-01 (screen spec not written yet) |
+| Select plan type, enter and correct plan details, see confirmation | S-F02-01, tab "Nhu cầu theo kế hoạch" (S-F03-01 withdrawn and merged into S-F02-01, Screen List of 04/12/2026) |
 
 ## 6. Open questions
 

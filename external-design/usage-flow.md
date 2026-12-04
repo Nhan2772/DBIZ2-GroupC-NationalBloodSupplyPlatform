@@ -5,15 +5,15 @@
 | Field | Value |
 |---|---|
 | Product | NBSP (National Blood Supply Chain Platform) |
-| Version | v2.3 (merged draft, screen IDs as in screen-list.md; Hospital Staff flows 2 and 3 merged) |
-| Date | 20/11/2026 |
-| Sources | W0 Table 1 (use case inventory); Use Case Diagram; W1 Function List; W4 effective priorities; AD-UC-08 (v0.5), AD-UC-11 (v1.0), AD-UC-17; NBC Forecasting Operations usage flow v0.3 (UC-13, UC-15); draft `screen-list.md`; `docs/activity/activity-index.md` |
+| Version | v2.4 (aligned with the documents of 04/12/2026; S-F03-01 merged into S-F02-01; changes at the end of this file). v2.3: merged draft, screen IDs as in screen-list.md; Hospital Staff flows 2 and 3 merged |
+| Date | 04/12/2026 (v2.3: 20/11/2026) |
+| Sources | W0 Table 1 (use case inventory); Use Case Diagram; W1 Function List; W4 effective priorities; AD-UC-01, AD-UC-04, AD-UC-05, AD-UC-08 (v0.7.2), AD-UC-11 (v1.1), AD-UC-13 (v0.10.3), AD-UC-14 (v1.1.1), AD-UC-15 (v1.4.1), AD-UC-17 (v0.5.2); W0 BR-04, BR-11, BR-12 and Table 3; ADR-003, ADR-009; NBC Forecasting Operations usage flow v0.3 (UC-13, UC-15); `screen-list.md` (12 screens); `activity/activity-index.md` |
 
 Actor names, decided 2026-11-06: "NBC Staff" is split into the **NBC Blood Storage and Distribution Department** (short name "the Dept") and the **Operations (Forecast) side**: NBC Forecasting Analyst and NBC Operations. The Forecasting Analyst flows come from the Forecasting workstream file (v0.3). Sign in (UC-06 for Hospital Staff, UC-12 for NBC users) is one shared screen, `S-F04-01`. NBC Operations also uses UC-09 and UC-11 (decided 2026-11-06), so the screen S-F02-02 is shared: it is owned in the Dept flows and the Operations flows refer to it. The below-threshold alert (UC-11) has no screen of its own: it is sent by email to the Dept and NBC Operations, and S-F02-02 shows a banner and a below-threshold label on the affected blood types (see `screen-list.md`). Hospital Staff also uses UC-09 (S-F02-02).
 
 ## Before you draw: is Lesson 4 still true?
 
-- [ ] Every row of the Inputs check table has Status "Done", or is logged as an open question. *(activity-index.md not available: tick after checking.)*
+- [x] Every row of the Inputs check table has Status "Done", or is logged as an open question. *(checked against `activity/activity-index.md` on 04/12/2026)*
 
 | # | Finding | Fix in | Status |
 |---|---|---|---|
@@ -42,7 +42,7 @@ flowchart LR
 | 3 | UC-02 View Shipment Details | not needed | S-F01-02 |
 | 4 | UC-03 Confirm Blood Received | `AD-UC-03.md` | S-F01-02 |
 
-Shipment details (UC-02) and receipt confirmation (UC-03) are only available once NBC has approved and dispatched the request (the NBC steps are in the NBC flow). S-F01-02 lists all the hospital's requests with their status: a Pending request has no shipment yet, and a Not approved request shows the reason chosen by the Dept (FR-01-09). No message is sent to the hospital in either case; if blood is still needed, Hospital Staff submit a new request in UC-01. If the request is invalid, Hospital Staff correct it and resubmit inside UC-01; that loop is drawn in `AD-UC-01.md`, not here.
+Shipment details (UC-02) and receipt confirmation (UC-03) are only available once NBC has approved and dispatched the request (the NBC steps are in the NBC flow). S-F01-02 lists all the hospital's requests with their status: a Pending request has no shipment yet, and a Not approved request shows the reason chosen by the Dept: No eligible stock with the number of eligible units available at that moment (FR-01-08), or Request data incorrect, Cancelled by hospital or Other (FR-01-09). No message is sent to the hospital in either case; when an Emergency or Urgent request is Not approved, the Dept phones the hospital (procedure outside NBSP, W0 Table 3). If blood is still needed, Hospital Staff submit a new request in UC-01, for example for the number of eligible units. If the request is invalid, Hospital Staff correct it and resubmit inside UC-01; that loop is drawn in `AD-UC-01.md`, not here.
 
 ## Hospital Staff: Flow 2 — Record blood usage and planned blood demand
 
@@ -61,14 +61,14 @@ flowchart LR
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 | UC-06 Sign in with Hospital account | not needed (as in Hospital Staff Flow 1) | S-F04-01 |
-| 2a (if usage) | UC-04 Record Blood Usage | `AD-UC-04.md` | S-F02-01 |
-| 2b (if planned demand) | UC-05 Log Surgical Schedules with Blood Demand | `AD-UC-05.md` | S-F03-01 |
+| 2a (if usage) | UC-04 Record Blood Usage | `AD-UC-04.md` | S-F02-01 (tab "Sử dụng máu") |
+| 2b (if planned demand) | UC-05 Log Surgical Schedules with Blood Demand | `AD-UC-05.md` | S-F02-01 (tab "Nhu cầu theo kế hoạch") |
 
-Hospital Staff may record usage only, the plan only, or both in one session, in either order.
+Hospital Staff may record usage only, the plan only, or both in one session, in either order. Both are tabs of one screen, S-F02-01 (S-F03-01 was merged into it on 21/11/2026): the decision "What to record?" is the choice of tab.
 
-- **Opening balance (FR-02-07):** before the first usage record, Hospital Staff enter the hospital's opening balance once, on a tab of S-F02-01: per blood type, the quantity and the earliest expiry date at a cut-off date. NBSP stores each blood type as one lot with that expiry date, so FEFO (BR-09) applies from the start. A later change is made by the NBSP administrator, not by Hospital Staff.
-- **UC-04:** if the usage record is incomplete or the quantity exceeds the hospital inventory, nothing is changed, the reason is shown, and Hospital Staff correct and resubmit inside UC-04 (FR-02-06); that loop is drawn in `AD-UC-04.md`, not here. The updated inventory can then be seen in UC-09 View Inventory Dashboard (S-F02-02), which is drawn in the NBC Dept Flow 2; Hospital Staff has no dashboard flow of its own yet.
-- **UC-05:** Hospital Staff enter one total per day, blood type and blood product, not one line per surgery, for a date in the open or the next forecast period and before its cut-off (BR-11). If the plan data is invalid or the period is closed, nothing is saved, the reason is shown, and Hospital Staff correct and resubmit inside UC-05 (FR-03-01, IF clause); that loop is drawn in `AD-UC-05.md`, not here. How the forecast uses the saved plan belongs to the forecasting use cases (NBC Forecasting Analyst flows below).
+- **Opening balance and stock count (FR-02-07, Should):** before the first usage record, the hospital's opening balance is entered once on the tab "Số dư đầu kỳ / Kiểm kê" of S-F02-01, or imported by the project team at go-live (W5 question 7): per blood type and product, the quantity and the earliest expiry date at a cut-off date. NBSP stores each line as one lot with that expiry date, so FEFO (BR-09) applies from the start. Later, Hospital Staff correct the stock themselves with a stock count on the same tab, with a reason (BR-12); the difference is stored as an inventory adjustment, not as usage. Only units supplied by NBC are counted.
+- **UC-04:** only units supplied by NBC are recorded (BR-12); if the usage record is incomplete, the quantity is above the configured maximum or exceeds the lots that the record may use (BR-09), nothing is changed, the reason is shown, and Hospital Staff correct and resubmit inside UC-04 (FR-02-06); that loop is drawn in `AD-UC-04.md`, not here. The updated inventory can then be seen in UC-09 View Inventory Dashboard (S-F02-02), which is drawn in the NBC Dept Flow 2; Hospital Staff has no dashboard flow of its own yet.
+- **UC-05 (FR-03-01, Could):** Hospital Staff enter one total per day, blood type and blood product, not one line per surgery, for a date in the open or the next forecast period and before the **plan deadline** of that period (BR-11); a second entry for the same day, blood type and product replaces the first. If the plan data is invalid or the plan deadline has passed, nothing is saved, the reason is shown, and Hospital Staff correct and resubmit inside UC-05 (FR-03-01, IF clause); that loop is drawn in `AD-UC-05.md`, not here. How the forecast uses the saved plan belongs to the forecasting use cases (NBC Forecasting Analyst flows below).
 
 ## Hospital Staff: Flow 3 — Respond to a data verification request
 
@@ -84,7 +84,7 @@ flowchart LR
 | 1 | UC-06 Sign in with Hospital account | not needed (as in Hospital Staff Flow 1) | S-F04-01 |
 | 2 | UC-14 Respond to Data Verification Request | `AD-UC-14.md` (v1.1) | S-F03-03 |
 
-NBC checks the blood usage (UC-04) and the blood demand (UC-05) that the hospital submitted. When it finds a problem (for example an unusually high usage, a missing value or an invalid value), it flags the data and sends it back, and the hospital gets an email. UC-04, UC-05 and the NBC check itself are not boxes here: the first two happened earlier in Hospital Staff Flow 2, and the check is done by NBC. The hospital answers on its own screen (S-F03-03), inside UC-14, so it does not go back to UC-04 or UC-05; how it answers each kind of problem is drawn in `AD-UC-14.md`. The response does not decide the record: the NBC Analyst still accepts or excludes it in UC-13. If the hospital does not answer before the deadline, the request becomes Overdue, the hospital can no longer answer, and the Analyst is told there was no response (AD-UC-14 v1.1, SD-UC-14 v2).
+NBC checks the blood usage (UC-04) and the blood demand (UC-05) that the hospital submitted. When it finds a problem (for example an unusually high usage, a missing value or an invalid value), it flags the data and sends it back, and the hospital gets an email. UC-04, UC-05 and the NBC check itself are not boxes here: the first two happened earlier in Hospital Staff Flow 2, and the check is done by NBC. The hospital answers on its own screen (S-F03-03), inside UC-14, so it does not go back to UC-04 or UC-05; how it answers each kind of problem is drawn in `AD-UC-14.md`. The response does not decide the record: the NBC Analyst still accepts or excludes it in UC-13. If the hospital does not answer before the deadline, the request becomes Overdue, the hospital can no longer answer, and the Analyst is told there was no response (AD-UC-14 v1.1.1, SD-UC-14 v2). The deadline is the configured duration or the forecast cut-off of the period, whichever comes first (BR-11). This flow exists only when FR-03-04 (Could) is delivered; until then the Analyst cannot send a verification request and phones the hospital instead (W1 FR-03-03, W4).
 
 ## NBC Blood Storage and Distribution Department: Flow 1 — Fulfil hospital blood requests
 
@@ -98,17 +98,19 @@ flowchart LR
   U09 --> U08
   U08 --> D2{"More pending requests?"}
   D2 -->|"yes"| U07
-  D2 -->|"no"| Z(["Requests dispatched, not approved with a reason, or left Pending with the reason shown"])
+  D2 -->|"no"| Z(["Requests dispatched (units then issued in the BMS, outside NBSP), not approved with a reason, or left Pending with the reason shown"])
 ```
 
-A request that cannot be dispatched (stock shortage, or the stock service is unavailable) stays Pending and the reason is shown. The Dept can also close a Pending request as Not approved with a reason (No eligible stock, Request data incorrect, Cancelled by hospital, Other), for example after a shortage or when the hospital phones to cancel (FR-01-09, AD-UC-08 v0.5).
+A request that cannot be dispatched (stock shortage, the Blood Management Software unavailable, or a selected unit taken by another dispatch in the meantime) stays Pending and the reason is shown. NBSP proposes only eligible units: units already in an NBSP shipment are left out even while the BMS still lists them, and a unit taken at submit is refused (BR-04, FR-01-03). The Dept closes a Pending request as Not approved with a reason: No eligible stock with the number of eligible units after a shortage (FR-01-08), or Request data incorrect, Cancelled by hospital or Other, for example when the hospital phones to cancel (FR-01-09, Should; AD-UC-08 v0.7.2).
+
+After each dispatch the Dept issues the units in the Blood Management Software, outside NBSP, using the unit IDs that NBSP shows (ADR-003, W0 Table 3); this is not a box because it is not done in NBSP. During an outage of NBSP or the BMS, an Emergency request is handled by phone and the BMS or by the NBC paper procedure, then recorded as Not approved "Other" with a note, and the hospital adds the units with a stock count (ADR-009).
 
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 | UC-12 Sign in with NBC account | "not needed": the same sign-in for every user in every flow; other ADs only state "signed in" as a precondition (lecturer's guidance) | S-F04-01 |
 | 2 | UC-07 View Request Queue | "not needed" (suggested: one display step, no decision; confirm in activity-index) | S-F01-03 |
 | 3 (optional) | UC-09 View Inventory Dashboard | "later" (Should) | S-F02-02 |
-| 4 | UC-08 Approve & Dispatch Blood Order | `AD-UC-08.md` (v0.5) | S-F01-04 |
+| 4 | UC-08 Approve & Dispatch Blood Order | `AD-UC-08.md` (v0.7.2) | S-F01-04 |
 
 ## NBC Blood Storage and Distribution Department: Flow 2 — Monitor stock and near-expiry units
 
@@ -145,11 +147,13 @@ flowchart LR
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 (if no active session) | UC-12 Sign in with NBC account | "not needed" (as in the Dept Flow 1) | S-F04-01 |
-| 2 | UC-13 Validate Clinical Demand Data | `AD-UC-13.md` (v0.9) | S-F03-02 |
+| 2 | UC-13 Validate Clinical Demand Data | `AD-UC-13.md` (v0.10.3) | S-F03-02 |
 
-Inside UC-13, not separate boxes: the Analyst selects hospital, date range and blood group, and NBSP shows blood usage, transfusion-patient counts, scheduled demand and anomaly reasons (FR-03-02). For a flagged record the Analyst can Accept, Exclude or Request Verification (FR-03-03). A verification request becomes Pending Verification and goes to Hospital Staff, who answer in UC-14 (see "Hospital Staff: Flow 3 — Respond to a data verification request"). The Analyst does not wait: the record shows "Đang chờ bệnh viện phản hồi" and the Analyst goes on with other records. When the result comes back (a response, or no response when the request is Overdue), the record returns to the review with the hospital response and the Analyst accepts it (a note is required after no response) or excludes it. A record is sent for verification only once (AD-UC-13 v0.9, SD-UC-13 v2).
+The flow starts after the plan deadline of a forecast period: at that moment NBSP applies the anomaly rules to every demand record of the period, for all hospitals (FR-03-02, BR-11). The demand data of a period are the plans dated in the period and the usage records saved since the previous plan deadline, whatever their usage date, so a usage record entered late appears as a new row in a later period (BR-11).
 
-A recorded decision does not finalise the whole forecasting period. The period becomes Finalised only under FR-03-08 (no unresolved flagged record, or the cut-off is reached).
+Inside UC-13, not separate boxes: the Analyst selects hospital, date range and blood group, and NBSP shows blood usage, transfusion-patient counts, scheduled demand and anomaly reasons (FR-03-02). For a flagged record the Analyst can Accept, Exclude or Request Verification (FR-03-03; Request Verification only when FR-03-04 is delivered). A verification request becomes Pending Verification and goes to Hospital Staff, who answer in UC-14 (see "Hospital Staff: Flow 3 — Respond to a data verification request"). The Analyst does not wait: the record shows "Đang chờ bệnh viện phản hồi" and the Analyst goes on with other records. When the result comes back (a response, or no response when the request is Overdue), the record returns to the review with the hospital response and the Analyst accepts it (a note is required after no response) or excludes it. A record is sent for verification only once (AD-UC-13 v0.10.3, SD-UC-13 v2).
+
+A recorded decision does not finalise the whole forecasting period. The period becomes Finalised only under FR-03-08: at the plan deadline when no record of the period is flagged, when the last flagged record of the period (all hospitals and blood groups) is decided, or at the forecast cut-off, when any record still unresolved is excluded (BR-08).
 
 ## NBC Forecasting Analyst: Flow 2 — Review a draft forecast (UC-15)
 
@@ -163,9 +167,9 @@ flowchart LR
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
 | 1 (if no active session) | UC-12 Sign in with NBC account | "not needed" (as in the Dept Flow 1) | S-F04-01 |
-| 2 | UC-15 Review and Approve Blood Forecast | `AD-UC-15.md` (v1.0) | S-F03-04 |
+| 2 | UC-15 Review and Approve Blood Forecast | `AD-UC-15.md` (v1.4.1) | S-F03-04 |
 
-Inside UC-15, not separate boxes: the system produces the draft batch after the data is finalised (FR-03-05). The Analyst reviews it item by item: each Needs Review item is approved as is, adjusted with a reason and approved, or rejected with a reason; the Normal group is then approved in one action, and the Analyst publishes. NBSP records each decision and the audit history, and publishes only the approved items as a new version; rejected and undecided (Draft) items are not published, and earlier versions are kept (FR-03-06, FR-04-04, `AD-UC-15.md` v1.0).
+Inside UC-15, not separate boxes: the system produces the draft batch as a background job after the data is finalised and emails the Analyst; if no draft can be generated, the Analyst is emailed and the run is retried until the review deadline (FR-03-05). The Analyst reviews it item by item: each Needs Review item is approved as is, adjusted with a reason and approved, or rejected with a reason (also several selected items at once); the Normal group is then approved in one action, and the Analyst publishes. Publish is enabled only when no item is Draft and at least one is Approved. NBSP stores each decision with the reviewer and the time (FR-03-06; the append-only history of changed decisions is FR-04-04, Could), and publishes only the approved items as a new version; rejected and undecided (Draft) items are not published, and earlier versions are kept. NBSP reminds the Analyst before the review deadline; at the deadline, if nothing is published, it notifies the Analyst and NBC Operations and never publishes by itself (FR-03-06, `AD-UC-15.md` v1.4.1).
 
 Goal A and Goal B are not joined by an arrow. The Analyst may wait for the hospital's verification (UC-14), for the cut-off rule (FR-03-08) and for the automatic draft generation (FR-03-05), so an arrow UC-13 → UC-15 would suggest an instant transition. Once a version is published, NBC Operations reads it in UC-16 (flow below).
 
@@ -183,7 +187,7 @@ flowchart LR
 | 1 | UC-12 Sign in with NBC account | "not needed" (as in the Dept Flow 1) | S-F04-01 |
 | 2 | UC-16 View Validated Blood Forecast | "not needed" (a display step, no decision) | S-F03-05 |
 
-The planning of mobilisation projects is outside NBSP, so it is only the end of the flow and not a box.
+The planning of mobilisation projects is outside NBSP, so it is only the end of the flow and not a box. When no forecast is approved for the selected period, NBSP shows the last approved forecast of an earlier period, labelled as such (FR-03-07); NBC Operations is also emailed when the review deadline passes without a publication (FR-03-06).
 
 ## NBC Operations: Flow 2 — Check the stock position
 
@@ -207,8 +211,9 @@ NBC Operations also receives the alert (UC-11, decided 2026-11-06). When the per
 |---|---|---|
 | UC-17 Synchronise NBC Inventory | Time (every N minutes) / Blood Management Software | `AD-UC-17.md` |
 | UC-11 Receive Below-Threshold Alert | Called at the end of UC-17 after a valid synchronisation; the Dept and NBC Operations receive it by email; S-F02-02 shows a banner (no screen of its own) | `AD-UC-11.md` |
-| FR-03-08 Close validation period at forecast cut-off | NBSP rule or configured cut-off | Automated function, not a box in the UC-13 or UC-15 flows |
-| FR-03-05 Generate draft blood-demand forecast | NBSP, when the period data is Finalised | Automated function that comes before UC-15 |
+| FR-03-02 flag run at the plan deadline | Scheduler, at the plan deadline of each period (ADR-004) | Automated part of FR-03-02 that comes before UC-13; not a box |
+| FR-03-08 Close validation period | NBSP: at the plan deadline when nothing is flagged, at the last decision on a flagged record, or at the forecast cut-off (Scheduler) | Automated function, not a box in the UC-13 or UC-15 flows |
+| FR-03-05 Generate draft blood-demand forecast | NBSP background job, when the period data is Finalised; retried by the Scheduler after a failure until the review deadline | Automated function that comes before UC-15 |
 
 ## Checks before you save
 
@@ -219,7 +224,17 @@ NBC Operations also receives the alert (UC-11, decided 2026-11-06). When the per
 - [x] No box is a click or a screen; no box tells two use cases.
 - [x] Every flow renders in Mermaid.
 - [x] Every step has at least one screen.
-- [x] Every screen in `screen-list.md` appears in some step (13 of 13).
+- [x] Every screen in `screen-list.md` appears in some step (12 of 12; S-F03-01 withdrawn, merged into S-F02-01).
 
----
-Template source: DBIZ2, VJCBI College - FTU, Lesson 8 (2026).
+## Changes in v2.4 (04/12/2026)
+
+| Where | Change | Why |
+|---|---|---|
+| Hospital Staff Flow 2 | Step 2b screen S-F02-01 (tab "Nhu cầu theo kế hoạch"); S-F03-01 withdrawn | Team decision of 21/11/2026, S-F02-01 spec v2.0 open question 12 |
+| Hospital Staff Flow 2 | Plan before the **plan deadline**, not the cut-off; second entry replaces the first | W0 BR-11 |
+| Hospital Staff Flow 2 | Opening balance also imported at go-live; later corrections by a Hospital Staff stock count with a reason | W1 FR-02-07, W5 question 7 |
+| Hospital Staff Flows 1 and 3 | No eligible stock with the number of eligible units; phone call for Emergency and Urgent; verification deadline at the latest the cut-off; Flow 3 only with FR-03-04 | W1 FR-01-08, FR-03-03, FR-03-04; W0 BR-11, Table 3 |
+| NBC Dept Flow 1 | Units already in an NBSP shipment left out; units issued in the BMS outside NBSP; outage procedure | W0 BR-04; ADR-003, ADR-009 |
+| NBC Forecasting Analyst Flows 1 and 2 | Flag run at the plan deadline; demand data of a period; Finalised conditions; draft failure and retry; reminder and review-deadline notice; audit history is FR-04-04 (Could) | W0 BR-08, BR-11; W1 FR-03-02, FR-03-05, FR-03-06, FR-03-08; W4 |
+| NBC Operations Flow 1 | Previous-period forecast and review-deadline notice | W1 FR-03-06, FR-03-07 |
+| Sources, checks | AD versions; 12 screens; activity index checked | Repository of 04/12/2026 |
