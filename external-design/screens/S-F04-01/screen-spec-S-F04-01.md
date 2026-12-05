@@ -167,8 +167,8 @@ Leaving the page before submitting discards the typed values; no confirmation is
 | 2 | [NEEDS CLARIFICATION: does an account lock after repeated failed sign-ins, after how many attempts and for how long? ADR-002 r3 (Proposed) and NFR-05 say yes, with the limits as configuration values; no FR has it yet.] | No | Open. Default: a locked account gets the same message as any failure (SR-003); no attempt counter or timer on the screen. |
 | 3 | [NEEDS CLARIFICATION: after a session expires, does the application still know the account category and account name, so that it can prefill them as the session-expired mockup shows ("Bệnh viện", `benhvien@abc.com`)?] | No | Open. Default: prefill only when the expired session still identifies the account; otherwise show the empty state with banner 16. |
 | 4 | [NEEDS CLARIFICATION: add this screen's texts to the message library in ui-conventions §4.2: the two field errors (element 14), the result-unknown banner (6 variant B) and the session-expired banner (16). §4.2 has only "sign-in failed" and the general "Chưa xác định được kết quả thao tác…".] | No | Open. Default: use the texts of this spec. |
-| 5 | Mockup correction: the input borders (elements 8 and 9) are `#BCC5C0`, which is `color/border-strong` at 50% opacity: 1.8:1 against white, below the 3:1 of ui-conventions §5. Use `color/border-strong` `#7A8C82` at full opacity (3.6:1), as the unselected category cards already do, in all eight frames. | Yes | Open |
-| 6 | Mockup correction: the banner borders are tokens at 50% opacity (`#C2858F` on banner 6, `#89B19F` on banner 16), and banner 16 uses `color/success-bg` for an information message. None of these is a token of ui-conventions §6. Either use full tokens, or add `color/error-border`, `color/info-bg` and `color/info-border` to §6 (OQ-08). | No | Open |
+| 5 | Mockup correction: the input borders (elements 8 and 9) are `#BCC5C0`, which is `color/border-strong` at 50% opacity: 1.8:1 against white, below the 3:1 of ui-conventions §5. Use `color/border-strong` `#7A8C82` at full opacity (3.6:1), as the unselected category cards already do, in all eight frames. | Yes | Closed 06/12/2026: the Figma frames already use `color/border-strong` `#7A8C82` at full opacity. |
+| 6 | Mockup correction: the banner borders are tokens at 50% opacity (`#C2858F` on banner 6, `#89B19F` on banner 16), and banner 16 uses `color/success-bg` for an information message. None of these is a token of ui-conventions §6. Either use full tokens, or add `color/error-border`, `color/info-bg` and `color/info-border` to §6 (OQ-08). | No | Closed 06/12/2026: banner 16 uses `color/background` with a `color/border-strong` border and `color/text-primary` text (ui-conventions §6 token rules, OQ-08); the error banners are bound to `color/error-bg`. |
 | 7 | File: `img/S-F04-01-default-hospital-selected-numbered.png` is a byte-identical copy of `img/S-F04-01-default-nbc-filled-numbered.png` (it shows "Trung tâm Máu QG" and `tran.thi.b`). Delete it, or export a numbered version of frame 41:197. Until then this spec uses the NBC numbered image for the default state. | No | Open |
  
 ---
@@ -180,8 +180,7 @@ Leaving the page before submitting discards the typed values; no confirmation is
 - [x] The numbered image exists, and its numbers match the # column of the element inventory.
       *(seven numbered images, 16 elements)*
 - [x] Every visible element in the mockup appears in the element inventory.
-- [ ] Every colour in the mockup is a design token from ui-conventions.md. *(input and banner
-      borders are not: open questions 5 and 6)*
+- [x] Every colour in the mockup is a design token from ui-conventions.md.
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in. *(success has no image: the screen is replaced by the
       destination)*
