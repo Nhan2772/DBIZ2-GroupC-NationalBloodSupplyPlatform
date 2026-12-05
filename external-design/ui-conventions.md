@@ -236,9 +236,9 @@ The messages below are **UI copy**. They add no behaviour or business branch bey
 
 ---
 
-## 6. Design tokens and visual conventions — proposed for Figma
+## 6. Design tokens and visual conventions
 
-The values below use a **green/white/grey palette** close to the "HuyếtMạch" wireframe the team used, replacing the blue palette of the old Flow 1 version. **These are proposed tokens, to be confirmed before the design system is frozen (OQ-08).** Tokens do not decide business flows.
+The values below use a **green/white/grey palette** close to the "HuyếtMạch" wireframe the team used, replacing the blue palette of the old Flow 1 version. **These are the approved tokens (OQ-08, decided 05/12/2026); they match the colour variables of the Figma file.** Tokens do not decide business flows.
 
 | Token | Approved value | Use |
 |---|---|---|
@@ -268,7 +268,7 @@ The values below use a **green/white/grey palette** close to the "HuyếtMạch"
 | `radius/control` | `8–12 px` | Buttons, inputs, selects |
 | `height/button-primary` | `44–48 px` | Primary action |
 
-**Token rules:** use them consistently on all 12 screens; status colours only support a text label; do not flatten a mockup into a single image layer if it still needs editing in Figma; a colour that is not a token is either added here or replaced by an existing token.
+**Token rules:** use them consistently on all 12 screens; status colours only support a text label; do not flatten a mockup into a single image layer if it still needs editing in Figma; a colour that is not a token is either added here or replaced by an existing token. Information banners use `color/background` with a `color/border-strong` border; there is no separate information colour. A token with changed opacity is not a token: use the token at full opacity.
 
 ---
 
@@ -297,4 +297,5 @@ The values below use a **green/white/grey palette** close to the "HuyếtMạch"
 | **OQ-05** | All 12 screens of the Screen List now have a spec (`S-F03-01` was withdrawn and merged into `S-F02-01`). Earlier finding: only five specs existed. | The specs written before 04/12/2026 may not yet follow W0 BR-04 and BR-11 or this version. | Check every spec against this document before handover to development, starting with `S-F02-01` (element 74 still says the opening balance is changed by the administrator) and `S-F03-02`. Updated 04/12/2026. |
 | **OQ-06** | `Dispatched` does not mean "delivered to the hospital"; physical receipt is the hospital's action in UC-03. | The receipt wireframe must not show delivery success from the ETA alone. | Decide a delivery-proof source only if a separate progress step is wanted. |
 | **OQ-07** | The usage flow says thresholds are configured at deployment, with no configuration screen; the Context Diagram needed a fix. | Avoid adding a screen or rights to manage thresholds outside the current scope. | **Done:** Context Diagram v4.1 has no "configure thresholds"; W0 Table 3 records threshold configuration as Won't-have. |
+| **OQ-08** | The tokens of §6 were proposed and not yet confirmed. | Screen specs could not tick "every colour is a design token". | **Decided 05/12/2026:** tokens approved as listed in §6; the Figma colour variables match. Banners follow the token rules of §6. |
 
