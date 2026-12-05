@@ -1,215 +1,192 @@
-# Screen Spec: S-F04-01 — Đăng nhập
-
+# Screen Spec: S-F04-01 Sign in
+ 
 | Field | Value |
 |---|---|
 | Screen ID | S-F04-01 |
-| Screen name | Đăng nhập (Sign in) |
-| Actors | Hospital Staff; NBC Blood Storage and Distribution Department; NBC Forecasting Analyst; NBC Operations |
+| Screen name | Sign in (Vietnamese UI title: "Đăng nhập") |
+| Actor | Hospital Staff; NBC Blood Storage and Distribution Department; NBC Forecasting Analyst; NBC Operations |
 | Priority | Must |
-| Feature | F-04 — Access & Authorization |
-| Use cases / requirements | UC-06, UC-12 · FR-04-01, FR-04-02; related FR-04-03 and BR-06 |
-| Sequence diagrams | SD-UC-06 v2.1; SD-UC-12 (reconstructed draft — confirm against the original if it is recovered) |
-| Activity diagrams | Not needed for UC-06 and UC-12: sign-in is the same shared step in every usage flow and contains no business decision (`activity-index.md`) |
-| Usage flow | First authentication step for the four actors; UC-06 for Hospital Staff and UC-12 for NBC users (`usage-flow.md` v2.3) |
-| Figma file | [NBSP — Hospital Staff screens](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=41-168) |
-| Figma frames | 8 states: `41:168`, `41:197`, `41:225`, `41:253`, `41:281`, `41:310`, `41:338`, `141:252`; numbered references: `141:320`, `141:402`, `141:486`, `141:571`, `141:667`, `141:759`, `141:851` |
-| Frame size | 1440 × 1024 px, desktop, 1× (`ui-conventions.md` §2.1) |
-| Version | v1.1 — 05/12/2026 |
-| Status | Revised draft — business-flow alignment complete; design-token and copy decisions remain open |
-
-## 1. Purpose and entry conditions
-
-**Purpose.** Authenticate a Hospital Staff or NBC user and establish a session with the correct organisation, role and data scope. This is one shared screen for all four actors; the account category determines which sign-in use case is invoked.
-
-**Shown when:**
-- A user opens NBSP without an authenticated session.
-- An existing session has expired.
-- A signed-out user follows an email or alert link to a protected NBSP screen.
-
-**Account categories:**
-- **Bệnh viện** — invokes UC-06 / FR-04-01.
-- **Trung tâm Máu QG** — invokes UC-12 / FR-04-02. This is the NBC organisation category, not a separate role selector. The authenticated account determines whether the user is in the NBC Blood Storage and Distribution Department, NBC Forecasting Analyst or NBC Operations.
-
-**Exit condition.** Leave this screen only after the backend confirms authentication and creates the session. Open the requested internal screen when the sign-in originated from a supported email/alert link; otherwise open the home screen assigned to the authenticated role (section 5). Never display protected workspace data before authentication.
-
-**Out of scope for release 1.** No self-registration or self-service password-recovery screen. Accounts and password resets are administered by the NBSP administrator through the administrator script (ADR-002 r3 is Proposed; W1 FR-04-02-BE). No MFA flow is specified in the current release-1 requirements. Do not add controls for these flows to this screen.
-
-## 2. Figma mockup and states
-
-The current Figma file contains eight S-F04-01 state frames. All eight are 1440 × 1024 px. The Figma frame IDs below are the current design references; the older PNGs in the repository represent the earlier five-state draft and must be re-exported before handover.
-
-| # | State | Figma frame | Numbered reference | Description |
-|---|---|---|---|---|
-| 1 | Empty — no account category selected | [41:168](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=41-168) | [141:402](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=141-402) | Both categories unselected; fields empty; submit disabled with the hint "Chọn loại tài khoản để tiếp tục." |
-| 2 | Hospital selected — entering credentials | [41:197](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=41-197) | Reuse inventory numbering in 141:320 | Hospital category selected; hospital-style username shown; password partially entered/masked. |
-| 3 | NBC selected — credentials filled | [41:225](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=41-225) | [141:320](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=141-320) | NBC category selected; NBC-style username and masked password filled; submit enabled. |
-| 4 | Validation error — required fields missing | [41:253](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=41-253) | [141:571](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=141-571) | Hospital selected; both required fields empty; inline field errors and invalid borders. |
-| 5 | Sign-in failed | [41:281](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=41-281) | [141:667](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=141-667) | Generic authentication-failure banner; category and username retained; password cleared. |
-| 6 | Loading | [41:310](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=41-310) | [141:486](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=141-486) | Controls disabled while the backend verifies credentials; submit shows "Đang đăng nhập…". |
-| 7 | Session expired — verification email deep link | [41:338](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=41-338) | [141:759](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=141-759) | Context banner says the session expired and explains that re-authentication will reopen the NBC verification request. |
-| 8 | Connection unavailable | [141:252](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=141-252) | [141:851](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=141-851) | Connection/status banner; do not claim that sign-in succeeded or failed until the server result is known. The current Figma copy needs revision (section 9). |
-
-**Layout.** Two-part composition: a dark-green brand panel on the left and a white sign-in card on the right over the page background. No sidebar or top bar. Use the project font, colour, input and message conventions. The brand subtitle in the current Figma is "Chuỗi cung ứng máu", consistent with `ui-conventions.md` §1.1.
-
-**Numbering.** The numbered Figma references map to the element inventory in section 3. The Hospital-selected entry state (frame `41:197`) has the same element structure as the data-filled numbered reference `141:320`; reuse that numbering rather than creating a different inventory. The status banner uses element 6 for its authentication-failure and connection-error variants; the session-expired context banner is element 16.
-
-## 3. Element inventory
-
-Vietnamese copy is written as it appears in the current Figma unless a correction is explicitly proposed in section 9.
-
-### 3.1 Brand panel
-
-| # | Element | Type | Content / data source | Required | Validation / behaviour |
-|---|---|---|---|---|---|
-| 1 | Brand | Logo and text | Static: "NBSP"; subtitle "Chuỗi cung ứng máu" | Yes | No input |
-| 2 | Headline | Header | Static: "Nền tảng Chuỗi cung ứng Máu Quốc gia" | Yes | No input |
-| 3 | Introduction | Text | Static: "Kết nối bệnh viện và Trung tâm Máu Quốc gia (NBC) trong yêu cầu cấp máu, theo dõi tồn kho và dự báo nhu cầu máu." | Yes | No input |
-
-### 3.2 Sign-in card
-
-| # | Element | Type | Content / data source | Required | Validation / behaviour |
-|---|---|---|---|---|---|
-| 4 | Card title | Header | "Đăng nhập" | Yes | No input |
-| 5 | Subtitle | Text | "Chọn loại tài khoản, sau đó nhập thông tin đăng nhập." | Yes | No input |
-| 6 | Status banner | Banner with icon; `role="alert"` | Variant A: title "Không thể đăng nhập"; body "Vui lòng kiểm tra thông tin tài khoản và thử lại." Variant B: connection-status copy (replace current Figma wording per section 9). | Conditional | Show after an authentication rejection or a connection outcome that cannot be confirmed. The connection variant must not imply authentication failure. |
-| 7 | Account category | Label and two-card radio group | Label "Loại tài khoản *"; options: "Bệnh viện" / "Nhân viên bệnh viện" and "Trung tâm Máu QG" / "Trung tâm Máu Quốc gia: phân phối, dự báo, vận hành". Selected card has a check mark, stronger border and light-green background. | Yes | Exactly one selection. This selects UC-06 or UC-12; it does not select an individual NBC role. |
-| 8 | Account name | Label and text input | Label "Email hoặc tên đăng nhập *"; field `signin.username`; placeholder "Nhập email hoặc tên đăng nhập". | Yes | Must not be empty. Trimming surrounding whitespace before validation is a proposed input rule; confirm consistently with the authentication implementation. |
-| 9 | Password | Label and masked input | Label "Mật khẩu *"; field `signin.password`; placeholder "Nhập mật khẩu". | Yes | Must not be empty. Preserve the entered password exactly; do not trim or otherwise transform it. |
-| 10 | Show / hide password | Icon button inside password field | Eye control; accessible name "Hiện mật khẩu" / "Ẩn mật khẩu"; `aria-pressed`. | No | Toggles masking. Disabled while sign-in is in progress. |
-| 11 | Sign-in button | Primary button | "Đăng nhập"; loading label "Đang đăng nhập…" with spinner. | Yes | Disabled until an account category is selected and while a request is in progress. It remains actionable when a category is selected but required fields are empty, so the user can receive inline validation. |
-| 12 | Disabled-button hint | Helper text | "Chọn loại tài khoản để tiếp tục." | Conditional | Show only while no account category is selected and the button is disabled for that reason. |
-| 13 | Role note | Helper text | "Sau khi đăng nhập, NBSP mở màn hình theo vai trò của tài khoản." | Yes | Static |
-| 14 | Field error messages | Inline text with error icon | Username: "Vui lòng nhập email hoặc tên đăng nhập." Password: "Vui lòng nhập mật khẩu." | Conditional | Show under the corresponding empty field after the user submits the form. Link each message to its field. |
-| 15 | Invalid field marker | Input border / invalid state | Error border on the corresponding empty required field. | Conditional | Shown together with element 14; never rely on red colour alone. |
-| 16 | Session-expired context banner | Informational banner with icon | Current Figma: title "Phiên làm việc đã hết hạn"; body "Đăng nhập lại để mở yêu cầu xác minh dữ liệu từ NBC." | Conditional | Show only when an existing session expired while the user was following a protected deep link. Keep the requested internal destination through re-authentication. Do not show this banner merely because a user is opening NBSP for the first time. |
-
-## 4. States and triggers
-
-| State | What the user sees | Trigger and system behaviour |
+| Feature | F-04 Access & Authorization |
+| Activity diagrams | None: UC-06 and UC-12 are "not needed" in `activity-index.md` (the same sign-in in every flow, with no business decision). Sequence diagrams: SD-UC-06 v2.1, SD-UC-12 (reconstructed draft) |
+| Mockup images | `img/S-F04-01-empty-no-account-selected.png` (opening state), two default images, one loading image, four error images and seven `-numbered` images (section 2) |
+| Frame width | 1440px desktop, height 1024px (exported at 1x, 1440 pixels; `ui-conventions.md` §2.1) |
+| Figma frame | [NBSP — Hospital Staff screens](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=41-168), 8 state frames and 7 numbered frames |
+| Status | Draft v2.0, 05/12/2026 |
+ 
+## 1. Purpose
+ 
+**Shown when:** a user opens NBSP without a session (first visit or after signing out), their
+session has expired, or a signed-out user follows an email or alert link to an NBSP screen. One
+shared screen for all four actors: the account category "Bệnh viện" runs UC-06 (FR-04-01) and
+"Trung tâm Máu QG" runs UC-12 (FR-04-02). An NBC user does not pick their role here; the role comes
+from the account.
+ 
+**The user leaves this screen when:** the server confirms the sign-in and creates the session. NBSP
+then opens the screen the email or alert link asked for, or the screen the user was on when the
+session expired; otherwise the home screen of the role (section 5, interactions 5 to 9). There is
+no other way out: release 1 has no registration or password-recovery screen (SR-006).
+ 
+## 2. Mockup
+ 
+![S-F04-01 empty](img/S-F04-01-empty-no-account-selected.png)
+ 
+**Layout (all states):** dark-green brand panel on the left (560 px, elements 1 to 3); white
+sign-in card (520 px wide) centred on the page background on the right (elements 4 to 16). No
+sidebar and no top bar (`ui-conventions.md` §2.1).
+ 
+**Numbered:** each number is the # of the element inventory in section 3, placed at the top-right
+corner of its element. Element 6 (status banner) appears only in the "sign-in failed" and "result
+unknown" error states, element 12 only in the empty state, elements 14 and 15 only in the
+validation error and element 16 only in the session-expired state. Elements 14 and 15 are numbered
+once, on the account-name field; the password field shows the same two elements.
+ 
+| State | Numbered image | Numbers shown |
 |---|---|---|
-| Empty | No category selected; username and password empty; button disabled; element 12 visible. | Initial entry with no category selected. |
-| Hospital selected / entering credentials | Hospital category selected; username/password can be entered; button enabled once a category is selected. | User selects "Bệnh viện". |
-| NBC selected / credentials filled | NBC category selected; username and masked password filled; button enabled. | User selects "Trung tâm Máu QG" and enters credentials. The backend determines the specific NBC role from the account. |
-| Validation error | No failure banner. Each empty required field has its own message and invalid border; selected category and non-empty field values are retained. | User submits after selecting a category but leaving username or password empty. No authentication request is sent. |
-| Loading | Category cards, fields and eye control disabled; values retained; button shows spinner and "Đang đăng nhập…". | Client sends the credentials and waits for the backend. Prevent duplicate submissions. Announce the change to assistive technology. |
-| Sign-in failed | Element 6 authentication variant; category and username retained; password cleared; user can retry. | Backend rejects invalid credentials, an account that is not Active, or an account that does not belong to the selected category / has no required NBC role. No session is created. |
-| Connection unavailable / unknown result | Element 6 connection variant; do not show a success state or an authentication-failure state. | The client cannot determine the result because the connection fails or times out. Follow `ui-conventions.md` §4.1: ask the user to reload/check the current session state before trying again. |
-| Session expired with deep link | Element 16 explains the expired session and the target task; account category/username may be prefilled as shown in Figma; password is blank. | User follows a protected link with an expired session. After successful authentication, return to the requested internal screen. The current prefilled username is a Figma example; confirm whether the application will reliably have this value. |
-| Success | No separate success screen. Replace the sign-in screen with the appropriate home screen or the requested deep-link destination. | Only after the backend confirms the session and its role/scope. |
-
-## 5. Interactions and navigation
-
-### 5.1 Form interactions
-
-| # | Element | User action | System response |
-|---|---|---|---|
-| 1 | Account category (7) | Click a card, or use radio-group keyboard controls. | Select exactly one category; clear the other selection; show the check mark and selected styling; enable the button; hide hint 12. |
-| 2 | Account name (8) / password (9) | Enter text. | Update the corresponding field. Clear that field's validation message and invalid border when corrected. |
-| 3 | Show / hide password (10) | Click. | Toggle masking without changing the password value. |
-| 4 | Sign-in button (11) / Enter | Submit the form. | If username or password is empty, show elements 14–15 and send nothing. Otherwise enter Loading and send the credentials with the selected category / sign-in route. |
-| 5 | Backend accepts credentials | Automatic. | Establish authenticated session with organisation, role and permitted data scope; open the requested internal destination if present, otherwise the role home screen in §5.2. |
-| 6 | Backend rejects credentials | Automatic. | Create no session; show the generic authentication-failure banner; retain category and username; clear password; allow retry. |
-| 7 | Connection result is unknown | Automatic. | Do not assume success or failure. Show the connection-status variant and instruct the user to reload/check the current session before retrying. |
-
-### 5.2 Default home screen after successful sign-in
-
-The role home screens below follow FR-04-01, FR-04-02 and the 04/12/2026 update in `screen-transition.md` (one home screen per role).
-
-| Authenticated actor / role | Default destination | Reason |
-|---|---|---|
-| Hospital Staff | `S-F01-01` — Yêu cầu cấp máu | FR-04-01 explicitly names the blood request form as the default when no email link destination is present. |
-| NBC Blood Storage and Distribution Department | `S-F01-03` — Hàng đợi yêu cầu | Dept home screen in `screen-transition.md`; inventory is reached through the menu or an alert link. |
-| NBC Forecasting Analyst | `S-F03-02` — Rà soát dữ liệu nhu cầu | Analyst home screen in `screen-transition.md`. |
-| NBC Operations | `S-F03-05` — Dự báo đã duyệt | Operations home screen in `screen-transition.md`. |
-
-### 5.3 Return to a screen requested by an email / alert link
-
-A valid internal destination takes precedence over the role home screen. The destination is retained through sign-in and opened only after the session is confirmed.
-
-| Entry point | Actor / role | Destination after successful sign-in | Source |
-|---|---|---|---|
-| Verification request email from NBC | Hospital Staff | `S-F03-03` — Phản hồi yêu cầu xác minh | `usage-flow.md`; `screen-transition.md` |
-| Verification result email (response or overdue result) | NBC Forecasting Analyst | `S-F03-02` — Rà soát dữ liệu nhu cầu, with the relevant record opened | `screen-transition.md`; AD-UC-14 |
-| Draft-ready, draft-generation-failed or review-deadline reminder email | NBC Forecasting Analyst | `S-F03-04` — Xem xét & duyệt dự báo | `screen-transition.md`; FR-03-05, FR-03-06 |
-| Forecast not published by review deadline email | NBC Operations | `S-F03-05` — Dự báo đã duyệt | `screen-transition.md`; FR-03-06, FR-03-07 |
-| Below-threshold alert email | NBC Blood Storage and Distribution Department or NBC Operations | `S-F02-02` — Tổng quan tồn kho | `screen-transition.md`; FR-02-04 (Could) |
-
-**Deep-link handling.** The destination must be a supported internal screen associated with the email/alert type and must still be authorised for the authenticated role. If the user is not authorised for that destination, do not expose its data; apply the role-authorisation behaviour in FR-04-03. Do not treat an arbitrary external URL as a post-login destination. This is an implementation safeguard, not a new business requirement.
-
-Leaving the screen before submitting discards the locally entered values. No confirmation dialog is specified for this screen.
-
-## 6. Screen-level rules
-
-| Rule ID | Rule | Trace |
-|---|---|---|
-| SR-001 | Account category selects the authentication path: Hospital → UC-06 / FR-04-01; NBC → UC-12 / FR-04-02. | UC-06, UC-12; FR-04-01, FR-04-02 |
-| SR-002 | A valid hospital sign-in creates a session scoped to that hospital. A valid NBC sign-in creates a session carrying the user's NBC role and department permissions. | FR-04-01, FR-04-02, FR-04-03, BR-06 |
-| SR-003 | Invalid credentials, a non-Active account, or a mismatch between account category and account type / NBC role must not create a session. Show the same generic sign-in failure message for all these causes. | FR-04-01, FR-04-02; SD-UC-06 v2.1; SD-UC-12 |
-| SR-004 | Do not show a signed-in state or protected data until the backend confirms the session. Disable controls during the pending request to prevent duplicate submissions. | FR-04-01, FR-04-02; UI conventions §4.1 |
-| SR-005 | Password is masked by default. The password is cleared after a rejected sign-in; it is never repopulated from a previous attempt. | SD-UC-06; shared-screen behaviour |
-| SR-006 | Release 1 has no self-registration or self-service password reset screen. Account creation, deactivation and password reset are performed by the NBSP administrator script. MFA is not specified by the current release-1 sources. | ADR-002 r3 (Proposed); W1 FR-04-02-BE; W0 Table 3 |
-| SR-007 | Never communicate a state by colour alone. A selected category has a check mark and border; field errors have text and an icon; status banners have text and an icon. | UI conventions §5 |
-| SR-008 | After authentication initiated by a supported email/alert link, return to that internal destination rather than the role home screen. | FR-04-01, FR-04-02; `screen-transition.md` |
-| SR-009 | Enforce role and organisation scope on every protected screen and data request after sign-in; the sign-in screen itself does not grant permissions based solely on the selected category. | FR-04-03 |
-
-## 7. Linked requirements
-
-| Requirement | Responsibility of S-F04-01 |
+| Empty | ![S-F04-01 empty numbered](img/S-F04-01-empty-no-account-selected-numbered.png) | 1–5, 7–13 |
+| Default (NBC filled) | ![S-F04-01 default numbered](img/S-F04-01-default-nbc-filled-numbered.png) | 1–5, 7–11, 13 |
+| Loading | ![S-F04-01 loading numbered](img/S-F04-01-loading-submitting-numbered.png) | 1–5, 7–11, 13 |
+| Error: validation | ![S-F04-01 validation numbered](img/S-F04-01-error-validation-numbered.png) | 1–5, 7–11, 13–15 |
+| Error: sign-in failed | ![S-F04-01 sign-in failed numbered](img/S-F04-01-error-sign-in-failed-numbered.png) | 1–11, 13 |
+| Error: result unknown | ![S-F04-01 result unknown numbered](img/S-F04-01-error-connection-unknown-numbered.png) | 1–11, 13 |
+| Error: session expired | ![S-F04-01 session expired numbered](img/S-F04-01-error-session-expired-numbered.png) | 1–5, 7–11, 13, 16 |
+ 
+The default state with "Bệnh viện" selected has the same elements as the NBC image, so it uses the
+same numbering (open question 7).
+ 
+| State | Image |
 |---|---|
-| FR-04-01 | Collect hospital credentials; authenticate only an Active hospital account; create a hospital-scoped session; show one generic failure message on rejection; open the requested email destination or default `S-F01-01`. |
-| FR-04-02 | Collect NBC credentials; authenticate only an Active account with an NBC role; create a session with role and department permissions; show one generic failure message on rejection; open the requested email destination or the role home screen. The administrator script has no screen in release 1. |
-| FR-04-03 | Related enforcement requirement: after sign-in, permit only actions and data scopes authorised for the user's role and organisation. This is enforced across protected functions, not by the sign-in UI alone. |
-| BR-06 | Hospital data is scoped to the authenticated hospital; the session must carry the correct hospital identity. |
-
+| Default, Hospital selected | `img/S-F04-01-default-hospital-selected.png` |
+| Default, NBC filled | `img/S-F04-01-default-nbc-filled.png` |
+| Empty | `img/S-F04-01-empty-no-account-selected.png` |
+| Loading | `img/S-F04-01-loading-submitting.png` |
+| Error: validation | `img/S-F04-01-error-validation.png` |
+| Error: sign-in failed (FR-04-01, FR-04-02) | `img/S-F04-01-error-sign-in-failed.png` |
+| Error: result unknown | `img/S-F04-01-error-connection-unknown.png` |
+| Error: session expired | `img/S-F04-01-error-session-expired.png` |
+| Success | no image: the screen is replaced by the destination screen (section 4) |
+ 
+All colours, fonts and corners come from the design tokens in
+[ui-conventions.md](../../ui-conventions.md#6-design-tokens-and-visual-conventions--proposed-for-figma),
+except the borders listed in open questions 5 and 6.
+ 
+## 3. Element inventory
+ 
+Vietnamese texts are written as they appear in the mockup.
+ 
+| # | Element | Type | Content / data source | Required | Validation |
+|---|---|---|---|---|---|
+| 1 | Brand | Logo and text | static: "NBSP", "Chuỗi cung ứng máu" | Yes | none |
+| 2 | Headline | Header | static: "Nền tảng Chuỗi cung ứng Máu Quốc gia" | Yes | none |
+| 3 | Introduction | Text | static: "Kết nối bệnh viện và Trung tâm Máu Quốc gia (NBC) trong yêu cầu cấp máu, theo dõi tồn kho và dự báo nhu cầu máu." | Yes | none |
+| 4 | Card title | Header | static: "Đăng nhập" | Yes | none |
+| 5 | Subtitle | Text | static: "Chọn loại tài khoản, sau đó nhập thông tin đăng nhập." | Yes | none |
+| 6 | Status banner | Banner (`role="alert"`) with warning icon | two variants. A, sign-in failed: "Không thể đăng nhập" / "Vui lòng kiểm tra thông tin tài khoản và thử lại." (ui-conventions §4.2). B, result unknown: "Chưa rõ kết quả đăng nhập" / "Vui lòng tải lại trang để kiểm tra phiên rồi thử lại." (ui-conventions §4.1) | No | A only after the server rejects the sign-in; B only when no answer arrives. Never both; hidden when the user submits again |
+| 7 | Account category | Radio group of two cards, label "Loại tài khoản *" | `signin.account_type`: "Bệnh viện" / "Nhân viên bệnh viện" (Hospital, UC-06) or "Trung tâm Máu QG" / "Trung tâm Máu Quốc gia: phân phối, dự báo, vận hành" (NBC, UC-12). Selected card: check mark, green border and light-green fill | Yes | exactly one selected; none selected when the screen opens. Not a role selector (SR-001) |
+| 8 | Account name | Text input, label "Email hoặc tên đăng nhập *" | `signin.username`; placeholder "Nhập email hoặc tên đăng nhập"; kept after a rejected sign-in | Yes | not empty (spaces only count as empty), otherwise elements 14 and 15 |
+| 9 | Password | Password input, label "Mật khẩu *" | `signin.password`; placeholder "Nhập mật khẩu"; masked | Yes | not empty, otherwise elements 14 and 15; sent exactly as typed, never trimmed; cleared after a rejected sign-in (SR-005) |
+| 10 | Show / hide password | Icon button (eye) inside element 9 | static; accessible name "Hiện mật khẩu" / "Ẩn mật khẩu" | No | none; disabled while loading |
+| 11 | Sign-in button | Primary button | label "Đăng nhập"; while loading "Đang đăng nhập…" with a spinner | Yes | disabled until a category is selected, and while loading. Enabled with empty fields, so that pressing it shows the field errors |
+| 12 | Disabled-button hint | Helper text | static: "Chọn loại tài khoản để tiếp tục." | No | shown only while no category is selected |
+| 13 | Role note | Helper text | static: "Sau khi đăng nhập, NBSP mở màn hình theo vai trò của tài khoản." | Yes | none |
+| 14 | Field error message | Inline text with error icon, under the field | static: "Vui lòng nhập email hoặc tên đăng nhập." (element 8); "Vui lòng nhập mật khẩu." (element 9) | No | shown under each empty required field after a submit; removed when the field gets a value |
+| 15 | Invalid field border | Field state | `color/error` border on element 8 or 9 | No | shown together with element 14, never alone |
+| 16 | Session-expired banner | Banner (`role="status"`) with information icon | static: "Phiên làm việc đã hết hạn" / "Đăng nhập lại để tiếp tục tới nội dung bạn đã mở." | No | shown only when the user arrives here because their session expired; not on a first visit |
+ 
+## 4. States
+ 
+| State | What the user sees | Trigger |
+|---|---|---|
+| Default | Two images. Hospital: "Bệnh viện" selected, `benhvien@abc.com` entered, password being typed (focus border), Đăng nhập enabled. NBC: "Trung tâm Máu QG" selected, `tran.thi.b` and a masked password entered, Đăng nhập enabled. No banner | The user has selected an account category and is entering, or has entered, the credentials |
+| Empty (no data) | No category selected; both fields empty with placeholders; Đăng nhập disabled (`color/disabled-bg`) with hint 12 under it | The screen opens without a session (first visit, after signing out, or from an email or alert link while signed out) |
+| Loading | Category cards, fields and eye button disabled and dimmed, values kept; Đăng nhập shows a spinner and "Đang đăng nhập…"; a second submit is not possible | The user submitted with both fields filled and the server has not answered |
+| Error | **Validation:** no banner; under each empty field, message 14 and border 15; the category and any typed value kept; nothing sent. **Sign-in failed:** banner 6 variant A; category and account name kept; password cleared; the user can try again; no session created. **Result unknown:** banner 6 variant B; values kept; neither success nor failure is claimed; the user reloads the page to check the session. **Session expired:** banner 16 (information, not an error); category and account name prefilled as in the mockup (open question 3); password empty; Đăng nhập enabled | Validation: submit with an empty required field. Failed: the server rejects (wrong credentials, account not Active, or account not of the selected category / no NBC role; FR-04-01, FR-04-02). Unknown: timeout or connection lost before the answer. Session expired: an open session ended, or the user opened a link with an expired session |
+| Success / confirmation | No success state on this screen. The sign-in screen is replaced by the destination: the requested screen, or the home screen of the role (interactions 5 to 9). Nothing is shown as signed in before the server answers (SR-004) | The server accepted the credentials and created the session (FR-04-01, FR-04-02) |
+ 
+## 5. Interactions and navigation
+ 
+| # | Element | User action | System response | Goes to screen |
+|---|---|---|---|---|
+| 1 | Account category (7) | click a card, or arrow keys | Selects it and clears the other; enables Đăng nhập; hides hint 12 | stays |
+| 2 | Account name (8), Password (9) | type | Updates the value; removes elements 14 and 15 of that field | stays |
+| 3 | Show / hide password (10) | click | Shows or masks the password without changing it; the accessible name changes | stays |
+| 4 | Đăng nhập (11), or Enter | press | An empty required field: elements 14 and 15, nothing sent (error state). Otherwise: loading state; sends `signin.account_type`, `signin.username`, `signin.password` | stays (error or loading state) |
+| 5 | Đăng nhập (11) | — (server accepts; Hospital Staff; no requested screen) | Creates a session scoped to the user's hospital (BR-06); opens the home screen | S-F01-01 |
+| 6 | Đăng nhập (11) | — (server accepts; NBC Blood Storage and Distribution Department; no requested screen) | Creates a session with role and department permissions; opens the home screen | S-F01-03 |
+| 7 | Đăng nhập (11) | — (server accepts; NBC Forecasting Analyst; no requested screen) | As interaction 6 | S-F03-02 |
+| 8 | Đăng nhập (11) | — (server accepts; NBC Operations; no requested screen) | As interaction 6 | S-F03-05 |
+| 9 | Đăng nhập (11) | — (server accepts; the sign-in started from an email or alert link, or from an expired session) | Opens the requested screen instead of the home screen, if the role may open it (SR-008, SR-009): verification request email → S-F03-03 (Hospital Staff); verification result email → S-F03-02 with the record opened (Analyst); draft ready, draft could not be generated, or review reminder email → S-F03-04 (Analyst); forecast not published by the deadline → S-F03-05 (Operations); below-threshold alert → S-F02-02 (Dept, Operations); expired session → the screen the user was on | S-F03-03, S-F03-02, S-F03-04, S-F03-05 or S-F02-02 |
+| 10 | Đăng nhập (11) | — (server rejects) | Banner 6 variant A; category and account name kept; password cleared; no session | stays (error state) |
+| 11 | Đăng nhập (11) | — (no answer: timeout or connection lost) | Banner 6 variant B; nothing shown as signed in or as rejected | stays (error state) |
+ 
+Leaving the page before submitting discards the typed values; no confirmation is asked.
+ 
+## 6. Screen-level rules
+ 
+| Rule ID | Rule | Source |
+|---|---|---|
+| SR-001 | The account category chooses the sign-in path: "Bệnh viện" → UC-06, "Trung tâm Máu QG" → UC-12. It does not choose an NBC role; the role comes from the account. | FR-04-01, FR-04-02 |
+| SR-002 | A valid hospital sign-in creates a session scoped to that hospital; a valid NBC sign-in creates a session with the user's role and department permissions. | FR-04-01, FR-04-02, BR-06 |
+| SR-003 | Wrong credentials, an account that is not Active (including a locked one), or an account that is not of the selected category or has no NBC role create no session and all show the same message (banner 6 variant A), which never says which cause applies. | FR-04-01, FR-04-02; SD-UC-06 v2.1, SD-UC-12 |
+| SR-004 | Nothing is shown as signed in and no protected data is shown until the server confirms the session; controls are disabled while waiting; a missing answer is shown as unknown, not as a failure. | ui-conventions §3 (server confirmation), §4.1 |
+| SR-005 | The password is masked by default, never trimmed, cleared after a rejected sign-in and never filled in again from an earlier attempt. | SD-UC-06 v2.1 |
+| SR-006 | No registration, forgot-password or MFA control on this screen in release 1. The NBSP administrator creates accounts and resets passwords with the administrator script. | FR-04-02; W0 Table 3; ADR-002 |
+| SR-007 | A state is never shown by colour alone: the selected card has a check mark; field errors have an icon and text; banners have an icon and a title. | ui-conventions §5 |
+| SR-008 | A sign-in started by an email or alert link, or by an expired session, returns to the requested screen instead of the home screen. Only the NBSP screens of interaction 9 are accepted as a destination, never an external address. | FR-04-01, FR-04-02; screen-transition.md |
+| SR-009 | The selected category grants nothing: after sign-in every screen and query checks the role and scope. A requested screen the role may not open shows "Tài khoản không có quyền truy cập nội dung này." and no data. | FR-04-03; ui-conventions §4.2 |
+ 
+## 7. Linked requirements
+ 
+| FR ID | What this screen does for it |
+|---|---|
+| FR-04-01 | Collects the credentials of a hospital account (category "Bệnh viện"), shows one failure message on rejection, and opens the screen requested by an email link, otherwise S-F01-01 |
+| FR-04-02 | Collects the credentials of an NBC account (category "Trung tâm Máu QG"), shows one failure message on rejection, and opens the screen requested by an email link, otherwise the home screen of the role (S-F01-03, S-F03-02, S-F03-05). The administrator-script part of this FR has no screen |
+| FR-04-03 | Related: the screen hands the role and scope over to the session and grants nothing by itself (SR-009) |
+ 
 ## 8. Responsive and accessibility notes
-
-- Standard frame: 1440 × 1024 px desktop. Mobile/narrow layouts are outside release 1 (`ui-conventions.md` §2.1).
-- Every field has a persistent visible label; placeholders do not replace labels. Required fields use `*`.
-- Account category is a single `radiogroup`; keyboard users can move between the two options with arrow keys. Use native radio semantics where possible.
-- Tab order: account category → account name → password → show/hide password → sign-in button.
-- Enter submits the form. Space/Enter activate the focused radio/button as appropriate. Show a visible focus indicator.
-- Use `autocomplete="username"` and `autocomplete="current-password"`.
-- Associate inline errors with their inputs (`aria-invalid`, `aria-describedby`). The status banner uses `role="alert"`; loading updates are announced with `aria-live="polite"`.
-- The password toggle has a changing accessible name ("Hiện mật khẩu" / "Ẩn mật khẩu") and `aria-pressed`.
-- Do not rely on colour alone for selected, disabled, error or status states.
-- Contrast: normal text ≥ 4.5:1; icons and component boundaries ≥ 3:1 against adjacent backgrounds (`ui-conventions.md` §5). Current `color/border-strong` is not yet defined, so the final input/card border values cannot be approved until OQ-08 is resolved.
-- Body text should remain approximately 14–16 px; helper text may use 12–13 px (`ui-conventions.md` §6). Do not shrink text to force content into the frame.
-
-## 9. Corrections required in Figma / design system
-
-| Priority | Figma item | Finding | Required correction |
+ 
+- Smallest supported width: 1440px (desktop only, `ui-conventions.md` §2.1); no mobile design in
+  release 1. In a window lower than 1024px the page scrolls vertically; text is never shrunk.
+- Every field has a visible label with * for required; placeholders never replace labels.
+- The account category is one `radiogroup`: arrow keys move between the two cards. Tab order:
+  account category → account name → password → show / hide → Đăng nhập. Enter submits. The focus
+  ring uses `color/primary`.
+- `autocomplete="username"` on element 8 and `autocomplete="current-password"` on element 9.
+- Element 14 is linked to its field with `aria-describedby`, and the field gets `aria-invalid`.
+  Banner 6 uses `role="alert"`; banner 16 and the loading text use `role="status"`.
+- The show / hide button has `aria-pressed` and a name that changes with its state.
+- Inputs and the primary button are 48px high (at least 44px, ui-conventions §5).
+- Contrast measured on the mockups: secondary text `#566A60` on white 5.8:1; white on the primary
+  button 7.3:1; error text on `color/error-bg` 8.2:1; unselected card border `#7A8C82` 3.6:1. The
+  input border `#BCC5C0` is only 1.8:1 and must be fixed (open question 5).
+ 
+## 9. Open questions
+ 
+| # | Question | Blocking? | Status |
 |---|---|---|---|
-| High | State 08 — connection unavailable (`141:252`) | Current copy "Chưa thể kết nối tới hệ thống / Vui lòng thử lại sau." does not follow the unknown-result rule in `ui-conventions.md` §4.1, which says not to claim success/failure and to reload/check current status before retrying. | Replace with: **"Chưa thể xác định kết quả đăng nhập. Vui lòng tải lại trang để kiểm tra trạng thái phiên trước khi thử lại."** Keep it distinct from the authentication-failure copy. |
-| High | Element numbering in state 08 (`141:851`) | The banner is numbered 6, which is also used for authentication failure. | This is acceptable only if inventory element 6 is explicitly a shared status-banner component with separate variants, as defined in this revision. Keep the same number only if the Figma component is genuinely shared; otherwise introduce a separate number and renumber all affected references. |
-| High | Session-expired state (`41:338`, `141:759`) | This state is absent from the old Markdown spec. The current banner names a verification request from NBC. | Keep element 16 in the inventory and specify that the return destination survives re-authentication. Show the banner only for an actually expired session, not every first-time signed-out visit. Confirm whether pre-filling the username is supported by the application. |
-| High | Numbered references and exported PNGs | The repository still has the previous five-state image set. It does not represent all eight current Figma states. | Re-export all eight current states and their numbered references. Ensure state 02 is covered by the common inventory numbering or add a numbered variant if the reviewer requires one per state. Update the `img/` links only after the files are committed. |
-| High | Input and unselected-category borders | `color/border` (`#DCE5DE`) is too light for a component boundary under the 3:1 requirement in `ui-conventions.md` §5. `color/border-strong` remains undefined. | Use a measured ≥3:1 border colour for input and unselected-card boundaries, then approve it as `color/border-strong` in the shared UI conventions. Do not silently treat the proposed `#7F9387` as an approved token. |
-| Medium | Disabled button and disabled controls | `color/disabled-bg` remains undefined in `ui-conventions.md` §6. | Agree and define the disabled-state token centrally; apply it consistently to the button and loading/disabled controls. |
-| Medium | Error message library | `ui-conventions.md` §4.2 contains the generic failed-sign-in copy but not the two inline required-field messages or the connection-unknown message. | Add the two inline validation strings and the revised connection-unknown string to the shared message library. |
-| Resolved | Brand subtitle | Earlier PNGs showed "National Blood Supply Chain Platform"; current Figma uses "Chuỗi cung ứng máu", matching `ui-conventions.md` §1.1. | No change required in current Figma. |
-| Resolved | Example credentials | The old spec mixed the NBC category with a hospital-looking email. Current Figma separates a hospital example (`benhvien@abc.com`) and an NBC example (`tran.thi.b`). | Keep the two examples in their corresponding states. Use obviously fictitious demo values only. |
-
-## 10. Open questions and decisions
-
-| # | Question / issue | Status | Required owner / next step |
-|---|---|---|---|
-| 1 | Which home screen opens after sign-in for each NBC role? | **Resolved 04/12/2026** in `screen-transition.md`: Dept → `S-F01-03`; Forecasting Analyst → `S-F03-02`; NBC Operations → `S-F03-05`. Hospital Staff → `S-F01-01` under FR-04-01. | No longer an open question in this spec. Keep the role-home table in §5.2 aligned with `screen-transition.md`. |
-| 2 | Does the account lock after repeated failures, and what are the limits? | **Partially open.** ADR-002 r3 proposes account locking after repeated failures, with limits as configuration values (NFR-05); r3 is marked Proposed. `activity-index.md` lists Locked as Proposed. FR-04-01/02 require the account to be Active. | Do not invent a retry count, duration or lockout UI. Confirm the ADR/NFR decision with the architecture owner. Until then, a non-Active/Locked account receives the same generic failure message. |
-| 3 | Which messages are missing from the shared message library? | **Open.** Inline required-field messages and the connection-unknown message are not in `ui-conventions.md` §4.2. | Add and approve the copy in the shared UI conventions, then keep this screen spec consistent with it. |
-| 4 | What are the approved values for `color/border-strong` and `color/disabled-bg`? | **Open — OQ-08** in `ui-conventions.md`. | Approve measured values centrally before visual handover. |
-
-## 11. Completion checklist
-
-- [x] Screen ID, actor list, use cases and linked FRs match the current project sources.
-- [x] The shared screen distinguishes the Hospital and NBC authentication paths without asking NBC users to select an individual role.
-- [x] Eight current Figma states are identified and linked.
-- [x] Every current visible state has a corresponding behaviour description; success has no separate screen.
-- [x] Role-home destinations follow the 04/12/2026 `screen-transition.md` update.
-- [x] Email/alert deep-link destinations are listed and return after successful authentication.
-- [x] Active-account requirements and generic failure behaviour are aligned with FR-04-01, FR-04-02 and the sequence diagrams.
-- [x] Each input has a validation rule; the submit-button behaviour distinguishes category selection from required-field validation.
-- [ ] All eight state images and numbered references are exported from current Figma and committed to the repository.
-- [ ] `color/border-strong` and `color/disabled-bg` are approved and applied consistently.
-- [ ] Inline validation and connection-unknown messages are added to `ui-conventions.md` §4.2.
-- [ ] The account-locking proposal in ADR-002 r3 / NFR-05 is confirmed by the architecture owner.
-- [ ] Contrast, focus, keyboard interaction and assistive-technology announcements are checked against the final Figma export.
+| 1 | RESOLVED: which screen opens after sign-in for each role: Hospital Staff S-F01-01, Dept S-F01-03, Forecasting Analyst S-F03-02, Operations S-F03-05 (`screen-transition.md`, 04/12/2026; interactions 5 to 8). | No | Closed |
+| 2 | [NEEDS CLARIFICATION: does an account lock after repeated failed sign-ins, after how many attempts and for how long? ADR-002 r3 (Proposed) and NFR-05 say yes, with the limits as configuration values; no FR has it yet.] | No | Open. Default: a locked account gets the same message as any failure (SR-003); no attempt counter or timer on the screen. |
+| 3 | [NEEDS CLARIFICATION: after a session expires, does the application still know the account category and account name, so that it can prefill them as the session-expired mockup shows ("Bệnh viện", `benhvien@abc.com`)?] | No | Open. Default: prefill only when the expired session still identifies the account; otherwise show the empty state with banner 16. |
+| 4 | [NEEDS CLARIFICATION: add this screen's texts to the message library in ui-conventions §4.2: the two field errors (element 14), the result-unknown banner (6 variant B) and the session-expired banner (16). §4.2 has only "sign-in failed" and the general "Chưa xác định được kết quả thao tác…".] | No | Open. Default: use the texts of this spec. |
+| 5 | Mockup correction: the input borders (elements 8 and 9) are `#BCC5C0`, which is `color/border-strong` at 50% opacity: 1.8:1 against white, below the 3:1 of ui-conventions §5. Use `color/border-strong` `#7A8C82` at full opacity (3.6:1), as the unselected category cards already do, in all eight frames. | Yes | Open |
+| 6 | Mockup correction: the banner borders are tokens at 50% opacity (`#C2858F` on banner 6, `#89B19F` on banner 16), and banner 16 uses `color/success-bg` for an information message. None of these is a token of ui-conventions §6. Either use full tokens, or add `color/error-border`, `color/info-bg` and `color/info-border` to §6 (OQ-08). | No | Open |
+| 7 | File: `img/S-F04-01-default-hospital-selected-numbered.png` is a byte-identical copy of `img/S-F04-01-default-nbc-filled-numbered.png` (it shows "Trung tâm Máu QG" and `tran.thi.b`). Delete it, or export a numbered version of frame 41:197. Until then this spec uses the NBC numbered image for the default state. | No | Open |
+ 
+---
+ 
+## Completion checklist
+ 
+- [x] The mockup is a separate cropped image file, named with the Screen ID, at the frame width.
+      *(eight state images at 1440 × 1024; one duplicate numbered file, open question 7)*
+- [x] The numbered image exists, and its numbers match the # column of the element inventory.
+      *(seven numbered images, 16 elements)*
+- [x] Every visible element in the mockup appears in the element inventory.
+- [ ] Every colour in the mockup is a design token from ui-conventions.md. *(input and banner
+      borders are not: open questions 5 and 6)*
+- [x] Every input element has a validation rule or an explicit "none".
+- [x] All five states are filled in. *(success has no image: the screen is replaced by the
+      destination)*
+- [x] Every navigation target is a Screen ID that exists in the Screen List.
+- [x] Every element that displays data names the field it displays.
+- [x] Every linked FR exists in the Function List. UC-06 and UC-12 have no activity diagram ("not
+      needed"), so there is no action to cover.
+ 
