@@ -8,10 +8,10 @@
 | Priority | Must |
 | Feature | F-01 Blood Ordering & Fulfillment (UC-02, UC-03) |
 | Activity diagrams | AD-UC-03 v0.2 (action "Confirm arrival of dispatched shipment" (a1)); UC-02 has no activity diagram ("not needed", `activity-index.md`). Sequence diagrams: SD-UC-02 v1.1, SD-UC-03 v1.1 |
-| Mockup images | Figma frames only, no exported images (team decision 05/12/2026): seven state frames, linked in section 2 |
-| Frame width | 1440px desktop (`ui-conventions.md` §2.1). Height grows with the content: 1024 to 1185px (section 2); the page scrolls vertically |
-| Figma frame | [NBSP — Hospital Staff screens](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=169-747), page "Hospital Flow 1", frames "S-F01-02 · Chi tiết lô hàng · 1a" to "· 5" (row y = 4400); shared components in "Components – S-F01-02" |
-| Status | Draft v2.0, 05/12/2026 |
+| Mockup images | `img/S-F01-02-default-dispatched.png`, `img/S-F01-02-default-pending.png`, `img/S-F01-02-default-not-approved.png`, `img/S-F01-02-empty.png`, `img/S-F01-02-loading.png`, `img/S-F01-02-error.png`, `img/S-F01-02-success.png`; numbered: the same seven names ending in `-numbered.png` (section 2) |
+| Frame width | 1440px desktop (exported at 1x, 1440 pixels; `ui-conventions.md` §2.1). Height grows with the content: 1024px (Pending, Empty), 1104px (Not approved), 1181px (Error, Success), 1185px (Dispatched, Loading); the page scrolls vertically |
+| Figma frame | [NBSP — Hospital Staff screens](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=169-747), page "Hospital Flow 1", frames "S-F01-02 · Chi tiết lô hàng · 1a" to "· 5" (row y = 4400; the numbered images are the exported frames with number badges drawn on top, not separate Figma frames); shared components in "Components – S-F01-02" |
+| Status | Draft v2.1, 06/12/2026 (mockup and numbered images added) |
 
 ## 1. Purpose
 
@@ -39,28 +39,39 @@ approved request) or the breadcrumb "Yêu cầu cấp máu", opens another menu 
 
 ## 2. Mockup
 
-[Open frame 1a in Figma](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=169-747)
+![S-F01-02 default, Dispatched selected](img/S-F01-02-default-dispatched.png)
 
 **Layout (all states):** sidebar on the left (brand, role group, Hospital Staff menu with "Chi tiết
 lô hàng" current); top bar (hospital name, role, Sign out); breadcrumb, title and subtitle; card
 "Yêu cầu của bệnh viện" on the left (status filter, request list, details of the selected request);
 card "Xác nhận đã nhận máu" on the right (receipt guidance, check box, confirm button, result).
 
-**Elements shown:** each number is the # of the element inventory in section 3. Elements 15 and 22
-appear only when a Pending or Not approved request is selected (or, for 22, when nothing is
-selected); 23 only in the empty state and with a Not approved request; 24 only in the empty state;
-25 only in the loading state; 26 only in the error state; 27 only in the success state; 28 to 30
-only when the selected request is Received. No numbered frames are drawn (team decision 05/12/2026).
+**Numbered:** each number is the # of the element inventory in section 3, placed at the top-right
+corner of the element (moved slightly outward where it would cover text). Elements 15 and 22 appear
+only when a Pending or Not approved request is selected (or, for 22, when nothing is selected); 23
+only in the empty state and with a Not approved request; 24 only in the empty state; 25 only in the
+loading state; 26 only in the error state; 27 only in the success state; 28 to 30 only when the
+selected request is Received. A repeated element (a row of the list, a chip) is numbered once.
 
-| Frame | State | Height | Elements shown |
-|---|---|---|---|
-| 1a | [Default, Dispatched selected](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=169-747) | 1185px | 1–14, 16–21 |
-| 1b | [Default, Pending selected](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=172-741) | 1024px | 1–12, 15, 16, 22 |
-| 1c | [Default, Not approved selected](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=172-928) | 1104px | 1–12, 15, 16, 22, 23 |
-| 2 | [Empty](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=172-1125) | 1024px | 1–9, 16, 22–24 |
-| 3 | [Loading](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=172-1311) | 1185px | 1–14, 16, 17, 19–21, 25 |
-| 4 | [Error (repeated confirmation)](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=172-1497) | 1181px | 1–14, 16, 26, 28, 29 |
-| 5 | [Success](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=172-1703) | 1181px | 1–14, 16, 27–30 |
+| Frame | State | Height | Numbered image | Numbers shown |
+|---|---|---|---|---|
+| 1a | Default, Dispatched selected | 1185px | ![Default, Dispatched selected, numbered](img/S-F01-02-default-dispatched-numbered.png) | 1–14, 16–21 |
+| 1b | Default, Pending selected | 1024px | ![Default, Pending selected, numbered](img/S-F01-02-default-pending-numbered.png) | 1–12, 15, 16, 22 |
+| 1c | Default, Not approved selected | 1104px | ![Default, Not approved selected, numbered](img/S-F01-02-default-not-approved-numbered.png) | 1–12, 15, 16, 22, 23 |
+| 2 | Empty | 1024px | ![Empty, numbered](img/S-F01-02-empty-numbered.png) | 1–9, 16, 22–24 |
+| 3 | Loading | 1185px | ![Loading, numbered](img/S-F01-02-loading-numbered.png) | 1–14, 16, 17, 19–21, 25 |
+| 4 | Error (repeated confirmation) | 1181px | ![Error (repeated confirmation), numbered](img/S-F01-02-error-numbered.png) | 1–14, 16, 26, 28, 29 |
+| 5 | Success | 1181px | ![Success, numbered](img/S-F01-02-success-numbered.png) | 1–14, 16, 27–30 |
+
+| Frame | State | Image |
+|---|---|---|
+| 1a | Default, Dispatched selected | `img/S-F01-02-default-dispatched.png` |
+| 1b | Default, Pending selected | `img/S-F01-02-default-pending.png` |
+| 1c | Default, Not approved selected | `img/S-F01-02-default-not-approved.png` |
+| 2 | Empty | `img/S-F01-02-empty.png` |
+| 3 | Loading | `img/S-F01-02-loading.png` |
+| 4 | Error (repeated confirmation) | `img/S-F01-02-error.png` |
+| 5 | Success | `img/S-F01-02-success.png` |
 
 Sample data in every frame: YC-2026-017 Pending (A+, 4 đơn vị, Bất kỳ), YC-2026-018 Dispatched
 (O−, 2 đơn vị, 350 ml, ETA 22/11/2026 10:00), YC-2026-016 Not approved ("Không còn đủ tồn kho hợp
@@ -209,10 +220,10 @@ Vietnamese labels are written as they appear in the mockup.
 
 ## Completion checklist
 
-- [ ] The mockup is a separate cropped image file, named with the Screen ID, at the frame width.
-      *(not exported: the mockups are the seven Figma frames of section 2, team decision 05/12/2026)*
-- [ ] The numbered image exists, and its numbers match the # column of the element inventory.
-      *(not drawn, same decision; the elements shown in each frame are listed in section 2)*
+- [x] The mockup is a separate cropped image file, named with the Screen ID, at the frame width.
+      *(seven state images, exported 06/12/2026)*
+- [x] The numbered image exists, and its numbers match the # column of the element inventory.
+      *(seven numbered images, 30 elements; numbers per image in section 2)*
 - [x] Every visible element in the mockup appears in the element inventory.
 - [x] Every colour in the mockup is a design token from ui-conventions.md.
 - [x] Every input element has a validation rule or an explicit "none". *(elements 9, 19, 20)*
