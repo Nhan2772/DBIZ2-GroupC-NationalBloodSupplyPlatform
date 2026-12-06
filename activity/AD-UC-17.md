@@ -7,7 +7,7 @@
 | Feature | `F-02 Inventory Monitoring & Usage` |
 | Primary actor | Time (the scheduled inventory synchronisation starts the flow). Secondary actor: Blood Management Software (external system), which answers the request |
 | Lanes | NBSP · Blood Management Software |
-| Inputs (L3-L5) | Context Diagram (Fig. 2, API synchronisation with the Blood Management Software) · Use Case Diagram (Fig. 3, UC-17 approved 2026-11-01) · Sequence: `SD-UC-17` · ADR-003, ADR-004 · Assumption "NBC inventory is synchronised periodically" · W1 row FR-02-05 |
+| Inputs (L3-L5) | Context Diagram (Fig. 2, API synchronisation with the Blood Management Software) · Use Case Diagram (Fig. 3, UC-17 approved 01/11/2026) · Sequence: `SD-UC-17` · ADR-003, ADR-004 · Assumption "NBC inventory is synchronised periodically" · W1 row FR-02-05 |
 | Trigger | The scheduled inventory synchronisation runs (every N minutes, configurable) |
 | Preconditions | The connection to the Blood Management Software (BMS) API is configured; the synchronisation interval and the BMS timeout are configured (W0 Table 3) |
 | Success end state | The NBSP inventory snapshot holds the latest NBC stock with its source timestamp, and the threshold check (AD-UC-11) has run |
@@ -68,7 +68,7 @@ Reading notes:
 
 | Branch | Given | When | Then |
 | :---- | :---- | :---- | :---- |
-| d0 [yes] | BMS returns O- = 45 units with source timestamp 2026-10-31 08:00 | The scheduled sync runs | The snapshot is updated with timestamp 08:00 and the threshold check starts (AD-UC-11) |
+| d0 [yes] | BMS returns O- = 45 units with source timestamp 31/10/2026 08:00 | The scheduled sync runs | The snapshot is updated with timestamp 08:00 and the threshold check starts (AD-UC-11) |
 | d0 [no] (invalid data) | The snapshot holds O- = 45 units from 07:45; BMS returns O- = -5 units | The scheduled sync runs | The snapshot still shows O- = 45 units at 07:45, the failure is logged and no threshold check runs |
 | d0 [no] (error) | The snapshot holds O- = 45 units from 07:45; BMS returns an error | The scheduled sync runs | The snapshot is unchanged, the failure is logged and no threshold check runs |
 | d0 [no] (timeout) | The snapshot holds O- = 45 units from 07:45; BMS does not answer within the configured timeout | The scheduled sync runs | The snapshot is unchanged, the failure is logged and no threshold check runs; after the stale limit S-F02-02 shows "Dữ liệu chưa cập nhật" |
@@ -94,8 +94,8 @@ Reading notes:
 | 3 | [NEEDS CLARIFICATION: how long does NBSP wait for BMS, and is a failed synchronisation retried before the next interval?] To: client | No | One attempt per interval with the configured BMS timeout; the next interval retries |
 | 4 | [NEEDS CLARIFICATION: is anyone notified after repeated failures? Risk: while syncs fail, the threshold check does not run, so no below-threshold alert can be raised and the Dept may read "no alert" as "stock is fine"] To: client | No | No email in release 1. S-F02-02 and S-F03-05 label the inventory "Dữ liệu chưa cập nhật" when the last valid sync is older than the stale limit (default 2 sync intervals, configurable, W0 Table 3) |
 | 5 | RESOLVED 04/12/2026 (ADR-003 r3, Context Diagram v4.2, W0 Table 3): NBSP never writes to the Blood Management Software. UC-17 is read-only and UC-08 makes no reservation either; the Dept issues the dispatched units in the BMS. Original question: the Context Diagram showed two-way API synchronisation while FR-02-05 says NBSP only reads; confirm that UC-17 stays read-only and that reservations (UC-08) are the only write | No | UC-17 is read-only; NBSP has no write to the BMS |
-| 6 | RESOLVED 2026-11-01: UC-17 approved as a new use case; AD-UC-11 starts from the call made by this diagram | No | UC-17 |
-| 7 | RESOLVED 2026-11-01: the IF clause for an error or invalid data is added to the EARS of FR-02-05 | No | FR-02-05 EARS v2 |
+| 6 | RESOLVED 01/11/2026: UC-17 approved as a new use case; AD-UC-11 starts from the call made by this diagram | No | UC-17 |
+| 7 | RESOLVED 01/11/2026: the IF clause for an error or invalid data is added to the EARS of FR-02-05 | No | FR-02-05 EARS v2 |
 
 ## 7. Verification log
 

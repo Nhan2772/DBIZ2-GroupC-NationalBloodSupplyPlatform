@@ -7,9 +7,9 @@
 | Feature | `F-02 Inventory Monitoring & Usage` |
 | Primary actor | NBC Blood Storage and Distribution Department and NBC Operations (receive the alert, FR-02-04) |
 | Lanes | NBSP · NBC Blood Storage and Distribution Department · NBC Operations |
-| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3, UC-11 follows UC-17) · Sequence: `SD-UC-11` v2.2 · W1 row FR-02-04 · Decisions of 2026-11-06 |
+| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3, UC-11 follows UC-17) · Sequence: `SD-UC-11` v2.2 · W1 row FR-02-04 · Decisions of 06/11/2026 |
 | Trigger | A synchronisation has just updated the NBC inventory snapshot (end of AD-UC-17) |
-| Preconditions | The snapshot is updated. A threshold exists for each blood type: the values are loaded when the system is deployed and are not changed in release 1 (decided 2026-11-06) |
+| Preconditions | The snapshot is updated. A threshold exists for each blood type: the values are loaded when the system is deployed and are not changed in release 1 (decided 06/11/2026) |
 | Success end state | For every blood type that has just fallen below its threshold, an Open alert exists and the Dept and NBC Operations are notified (in-app badge and email, FR-02-04); alerts whose stock is back at or above the threshold are Resolved |
 | Failure end state(s) | No blood type is newly below its threshold (none below, or an alert is already Open): no new alert is created |
 | FRs covered | `FR-02-04` |
@@ -55,7 +55,7 @@ Reading notes:
 - The Dept and NBC Operations both receive the alert (FR-02-04): Operations plans donor mobilisation when stock is low. The fork `f1` sends the alert to both recipients and the join `j1` waits for both before the single end node, so neither recipient is cut off.
 - `s1` runs before `s0`: the comparison tells which Open alerts are back at or above the threshold. Merge `m1` joins the alert path and the `[else]` path before the one activity final `stop`.
 - One alert per episode (FR-02-04): no new alert while one is Open for the blood type; the alert is Resolved at the first sync where stock is back at or above the threshold.
-- Thresholds are not changed by anyone in release 1; they are values loaded at deployment (decision 2026-11-06).
+- Thresholds are not changed by anyone in release 1; they are values loaded at deployment (decision 06/11/2026).
 - Alerts are informational only; allocation is done manually in UC-07 and UC-08.
 - `a1` and `a2` mean the alert has been delivered to the recipient, not read, so the join `j1` does not wait for a person to open the email.
 - When a synchronisation fails, AD-UC-17 does not call this activity, so no alert is created or resolved from stale stock.
@@ -103,10 +103,10 @@ Reading notes:
 | 1 | \[NEEDS CLARIFICATION: is a new alert created at every sync while a blood type stays below threshold?\] To: client | No | RESOLVED 18/11 (FR-02-04): one alert per episode |
 | 2 | SUPERSEDED 18/11 (FR-02-04): the Dept and NBC Operations both receive the alert | No | Both, as drawn |
 | 3 | RESOLVED 18/11 (activity-index): states Open, Resolved | No | Open, Resolved |
-| 4 | RESOLVED 2026-11-01: UC-17 approved; the synchronisation steps live in AD-UC-17 | No | AD-UC-17 |
-| 5 | RESOLVED 2026-11-01: EARS of FR-02-04 approved (per blood type, after a synchronisation) | No | FR-02-04 EARS v2 |
-| 6 | SUPERSEDED 2026-11-06: "NBC Staff" is split into the NBC Blood Storage and Distribution Department and the Operations (Forecast) side | No | NBC Blood Storage and Distribution Department, NBC Operations |
-| 7 | RESOLVED 2026-11-06: thresholds are loaded at deployment and are not changed; there is no use case to configure them. The Context Diagram flow "NBC Operations configure thresholds" must be removed or reworded | No | Fixed values loaded at deployment |
+| 4 | RESOLVED 01/11/2026: UC-17 approved; the synchronisation steps live in AD-UC-17 | No | AD-UC-17 |
+| 5 | RESOLVED 01/11/2026: EARS of FR-02-04 approved (per blood type, after a synchronisation) | No | FR-02-04 EARS v2 |
+| 6 | SUPERSEDED 06/11/2026: "NBC Staff" is split into the NBC Blood Storage and Distribution Department and the Operations (Forecast) side | No | NBC Blood Storage and Distribution Department, NBC Operations |
+| 7 | RESOLVED 06/11/2026: thresholds are loaded at deployment and are not changed; there is no use case to configure them. The Context Diagram flow "NBC Operations configure thresholds" must be removed or reworded | No | Fixed values loaded at deployment |
 
 ## 7. Verification log
 
