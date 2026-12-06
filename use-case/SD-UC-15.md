@@ -3,8 +3,9 @@
 | Field | Value |
 |---|---|
 | Use case | UC-15 Review and Approve Blood Forecast |
-| Version | v2.2 (02/12/2026: trigger follows FR-03-08, Finalised early or at the cut-off; v2.1: explicit Publish step, each decision saved when made, multi-select, model-error branch, review deadline; two decision branches as in AD-UC-15 v1.4) |
+| Version | v2.2 (02/12/2026: trigger follows FR-03-08, Finalised early or at the cut-off) |
 | FRs | FR-03-05, FR-03-06; supporting: FR-04-04 (audit of review decisions); trigger comes from FR-03-08 (period Finalised) |
+| Business rules | BR-07 |
 
 ```mermaid
 sequenceDiagram
@@ -54,3 +55,9 @@ sequenceDiagram
 - A rejected item and a hospital skipped for insufficient data get no value in this version; UC-16 shows the last approved value of an earlier period with a "previous period" label (SD-UC-16).
 - Review deadline (configurable, W0 Table 3): before the deadline the Scheduler reminds the Analyst; if the batch is still not published at the deadline, the Analyst and NBC Operations are notified. NBSP never publishes on its own (BR-07). These timed notices are not drawn here (ADR-004).
 - A rejected item is not regenerated in release 1; its reason goes to the NBSP Data/ML Team outside NBSP (W0 Table 3).
+
+## Change log
+
+Earlier versions, moved from the header on 06/12/2026 (wording unchanged):
+
+- v2.1: explicit Publish step, each decision saved when made, multi-select, model-error branch, review deadline; two decision branches as in AD-UC-15 v1.4

@@ -8,10 +8,10 @@
 | Priority | Must (screen-list.md; FR-03-07 is Must in W4) |
 | Feature | F-03 Clinical Demand & Forecasting |
 | Use cases / FRs | UC-16 · FR-03-07 (data: FR-02-05) |
-| Activity diagrams | none: UC-16 is "not needed", a display step with no decision (`usage-flow.md` v2.3). Sequence: SD-UC-16 |
-| Usage flow | NBC Operations Flow 1 "View the validated forecast" (`usage-flow.md` v2.3): S-F04-01 → **S-F03-05**; menu to S-F02-02 (Flow 2) |
+| Activity diagrams | none: UC-16 is "not needed", a display step with no decision (`usage-flow.md` v2.4). Sequence: SD-UC-16 |
+| Usage flow | NBC Operations Flow 1 "View the validated forecast" (`usage-flow.md` v2.4): S-F04-01 → **S-F03-05**; menu to S-F02-02 (Flow 2) |
 | Mockup images | `img/S-F03-05-default.png`, `img/S-F03-05-default-one-hospital.png`, `img/S-F03-05-default-previous-period.png`, `img/S-F03-05-default-stale-inventory.png`, `img/S-F03-05-empty.png`, `img/S-F03-05-loading.png`, `img/S-F03-05-error.png`; numbered: the same names ending in `-numbered.png` (section 2) |
-| Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), 1024 px high in all states |
+| Frame size | 1440 px wide (desktop, UI conventions §2.1), 1024 px high in all states |
 | Source of the mockup | `nbsp-ui-mockups.html` v4 (06/12/2026), tab "S-F03-05" (states Default, Một bệnh viện, Kỳ trước, Tồn kho chưa cập nhật, Empty, Loading, Error) |
 | Version | v2.1, 06/12/2026 (changes at the end of this file; PNG mockups exported from the HTML v4) |
 | Status | Draft |
@@ -143,7 +143,7 @@ Data groups (W0 Table 4): **Forecast, review & version history** (ILF) and **NBC
 
 ## 8. Responsive and accessibility notes
 
-- Smallest supported width: 1440 px (desktop only). The mockups are drawn at 1440 px wide, as UI conventions v2.0 §2.1 require; a narrower window and mobile are out of scope for this release (same wording as S-F01-01).
+- Smallest supported width: 1440 px (desktop only). The mockups are drawn at 1440 px wide, as UI conventions §2.1 require; a narrower window and mobile are out of scope for this release (same wording as S-F01-01).
 - Information never carried by colour alone: the read-only, previous-period and stale tags and the selected menu item have text (and a marker for the tags); an error or warning has an icon and text.
 - Every filter has a visible label with * for required; selects are 44 px high with a `color/border-strong` #7A8C82 border (3.6:1 on white). Secondary text uses `color/text-secondary` #566A60 (5.8:1 on white); the previous-period notice uses `color/background` with a `color/border-strong` border; the stale message uses `color/warning` on `color/warning-bg` (6.7:1); the error banner uses `color/error` on `color/error-bg`.
 - Each value carries its unit ("12 đơn vị"); the card title names the loaded scope, blood group and period.

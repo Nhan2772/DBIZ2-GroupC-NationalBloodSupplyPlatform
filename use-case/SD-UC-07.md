@@ -5,6 +5,7 @@
 | Use case | UC-07 View request queue |
 | Version | v1 |
 | FRs | FR-01-02 |
+| Business rules | BR-05 |
 
 ```mermaid
 sequenceDiagram

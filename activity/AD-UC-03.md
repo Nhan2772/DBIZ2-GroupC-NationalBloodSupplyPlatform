@@ -6,8 +6,8 @@
 | Use case | `UC-03 Confirm Blood Received` |
 | Feature | `F-01 Blood Ordering & Fulfillment` (W0 Table 2) |
 | Primary actor | Hospital Staff |
-| Lanes | Hospital Staff · NBSP (name matches Context Diagram v4.1) · no external systems |
-| Inputs (L3-L5) | Context Diagram v4.1 · Use Case Diagram · Sequence: `SD-UC-03` (v1.1) · Architecture/ADR: not used · W1 rows: FR-01-05, FR-01-07 · W0 BR-03 |
+| Lanes | Hospital Staff · NBSP · no external systems |
+| Inputs (L3-L5) | Context Diagram v4.2 · Use Case Diagram · Sequence: `SD-UC-03` (v1.1) · Architecture/ADR: not used · W1 rows: FR-01-05, FR-01-07 · W0 BR-03 |
 | Trigger | Hospital Staff confirms arrival of a dispatched shipment (FR-01-05). |
 | Preconditions | Hospital Staff is signed in (assumed; UC-06 / FR-04-01). The shipment was dispatched (FR-01-03). |
 | Success end state | The request is Received and the received units are in the hospital inventory. |

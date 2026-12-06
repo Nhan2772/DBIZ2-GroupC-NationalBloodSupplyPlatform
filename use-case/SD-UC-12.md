@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Product | National Blood Supply Chain Platform (NBSP) |
 | Use case | UC-12 |
 | Feature | F-04 |
 | Primary actor | NBC user (authorised NBC roles) |
 | Screen | S-F04-01 — Sign in (shared with UC-06) |
 | Function trace | FR-04-02; related FR-04-03 |
-| Status | Reconstructed draft — original SD not located in available sources |
+| Version | v1 |
+| Status | Draft; review before implementation |
 
 ## Sequence Diagram
 

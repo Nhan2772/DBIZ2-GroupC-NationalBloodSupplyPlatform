@@ -5,13 +5,13 @@
 | Screen ID | S-F01-04 |
 | Screen name | Order review and dispatch (Vietnamese UI title: "Xem xét & điều phối đơn máu") |
 | Actor | NBC Blood Storage and Distribution Department (the Dept) |
-| Priority | Must (screen-list.md). The "Không phê duyệt yêu cầu" action serves FR-01-09, priority Should in W4 v2 |
+| Priority | Must (screen-list.md). The "Không phê duyệt yêu cầu" action serves FR-01-09, priority Should in W4 v3 |
 | Feature | F-01 Blood Ordering & Fulfillment |
 | Use cases / FRs | UC-08 · FR-01-03, FR-01-08, FR-01-09 |
-| Activity diagrams | AD-UC-08 v0.7, SD-UC-08 v4.1 (checked against this spec on 04/12/2026) |
+| Activity diagrams | AD-UC-08 v0.7.2, SD-UC-08 v4.2 (checked against this spec on 04/12/2026) |
 | Usage flow | NBC Dept Flow 1 "Fulfil hospital blood requests": S-F01-03 → **S-F01-04** → S-F01-03 |
 | Mockup images | `img/S-F01-04-default.png`, `img/S-F01-04-empty.png`, `img/S-F01-04-loading-opening.png`, `img/S-F01-04-loading-dispatch.png`, `img/S-F01-04-loading-not-approve.png`, `img/S-F01-04-error-invalid-eta.png`, `img/S-F01-04-error-insufficient-stock.png` (insufficient stock), `img/S-F01-04-error-unit-taken.png`, `img/S-F01-04-error-not-pending.png`, `img/S-F01-04-error-bms-open.png`, `img/S-F01-04-error-bms-submit.png`, `img/S-F01-04-error-shipment-not-saved.png`, `img/S-F01-04-error-uncertain-result.png`, `img/S-F01-04-success-dispatched.png`, `img/S-F01-04-success-not-approved.png`, `img/S-F01-04-default-modal-confirm.png`, `img/S-F01-04-default-modal-not-approve.png`, `img/S-F01-04-error-insufficient-stock-modal-not-approve.png`; numbered: the same names ending in `-numbered.png` (section 2) |
-| Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), 1024 px high in all states |
+| Frame size | 1440 px wide (desktop, UI conventions §2.1), 1024 px high in all states |
 | Source of the mockup | `nbsp-ui-mockups.html` v4 (06/12/2026), tab "S-F01-04" (15 states; after a confirm the demo shows the matching loading state, then the success state; the two modals open from the buttons, and "Xác nhận không phê duyệt" leads to the state "Success: không phê duyệt" with the reason chosen) |
 | Version | v2.4, 06/12/2026 (changes at the end of this file; PNG mockups exported from the HTML v4) |
 | Status | Draft |
@@ -165,7 +165,7 @@ Data groups (W0 Table 4): **Blood request & shipment records** (ILF) and **NBC i
 
 ## 8. Responsive and accessibility notes
 
-- Smallest supported width: 1440 px (desktop only). The mockups are drawn at 1440 px wide, as UI conventions v2.0 §2.1 require; a narrower window and mobile are out of scope for this release (same wording as S-F01-01). The unit table scrolls inside its card if it becomes wider than the card.
+- Smallest supported width: 1440 px (desktop only). The mockups are drawn at 1440 px wide, as UI conventions §2.1 require; a narrower window and mobile are out of scope for this release (same wording as S-F01-01). The unit table scrolls inside its card if it becomes wider than the card.
 - Information never carried by colour alone: urgency and status chips have marker and text; a selected unit has a tick (and "Đã chọn" for assistive technology); an error has an icon and text; the disabled approve button is explained by element 14.
 - Every field has a visible label; required fields are marked with *. The ETA error sits under the field and is linked to it (`aria-invalid`, `aria-describedby`). Modals have a title, move the focus into the modal, close with Escape without losing the screen state, and name the object and the effect (ui-conventions §3).
 - Body text contrast at least 4.5:1: secondary text uses `color/text-secondary` #566A60 (5.8:1 on white, 5.1:1 on the page background). Borders of inputs, unchecked checkboxes, radio options, chips and secondary buttons use `color/border-strong` #7A8C82 (3.6:1 on white, above 3:1); disabled buttons and locked checkboxes use `color/disabled-bg` #DCE5DE; error banners use `color/error` on `color/error-bg` (8.2:1); the loading banner and the note of element 21 use `color/background` with a `color/border-strong` border (ui-conventions §6 token rules). Buttons 44 px high.

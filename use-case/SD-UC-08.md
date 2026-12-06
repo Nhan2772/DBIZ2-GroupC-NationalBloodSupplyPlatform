@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Use case | UC-08 Approve & Dispatch Blood Order |
-| Version | v4.2 (04/12/2026, text only, no message added or moved: number of eligible units with the shortage (FR-01-08); notes on the second read at submit and on Not approved for other reasons. v4.1, 02/12/2026: no message to the hospital, shown as notes; message numbers in the notes corrected. v4: 02/12/2026: redone from the Use Case Diagram (Fig. 3), the Context Diagram (Fig. 2) and the function list (F-09); matches AD-UC-08 v0.7, short flow) |
+| Version | v4.2 (04/12/2026, text only, no message added or moved: number of eligible units with the shortage (FR-01-08); notes on the second read at submit and on Not approved for other reasons) |
 | FRs | FR-01-03, FR-01-08, FR-01-09 |
 | Rules | BR-02, BR-04, BR-09 |
 | Screen | S-F01-01, S-F01-03 → S-F01-04, S-F01-02 |
@@ -70,3 +70,10 @@ Notes:
 - Not approved for another reason (Request data incorrect, Cancelled by hospital, Other) is a
   separate action on S-F01-04 for any Pending request (FR-01-09, BR-02, AD-UC-08 open question 2);
   it is not drawn here.
+
+## Change log
+
+Earlier versions, moved from the header on 06/12/2026 (wording unchanged):
+
+- v4.1, 02/12/2026: no message to the hospital, shown as notes; message numbers in the notes corrected
+- v4: 02/12/2026: redone from the Use Case Diagram (Fig. 3), the Context Diagram (Fig. 2) and the function list (F-09); matches AD-UC-08 v0.7, short flow

@@ -9,9 +9,9 @@
 | Feature | F-01 Blood Ordering & Fulfillment |
 | Use cases / FRs | UC-07 · FR-01-02 (entry point of FR-01-03) |
 | Activity diagrams | AD-UC-08 (a pending request is opened from here). UC-07 has no AD: "not needed", a single display step (usage-flow.md) |
-| Usage flow | NBC Dept Flow 1 "Fulfil hospital blood requests" (`usage-flow.md` v2.3): S-F04-01 → **S-F01-03** → S-F01-04 |
+| Usage flow | NBC Dept Flow 1 "Fulfil hospital blood requests" (`usage-flow.md` v2.4): S-F04-01 → **S-F01-03** → S-F01-04 |
 | Mockup images | `img/S-F01-03-default.png`, `img/S-F01-03-empty.png`, `img/S-F01-03-loading.png`, `img/S-F01-03-error.png`, `img/S-F01-03-success-dispatched.png`, `img/S-F01-03-success-not-approved.png`; numbered: the same names ending in `-numbered.png` (section 2) |
-| Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), 1024 px high in all states (the 9-column table fits the 1104 px card without horizontal scroll) |
+| Frame size | 1440 px wide (desktop, UI conventions §2.1), 1024 px high in all states (the 9-column table fits the 1104 px card without horizontal scroll) |
 | Source of the mockup | `nbsp-ui-mockups.html` v4 (06/12/2026), tab "S-F01-03" |
 | Version | v2.3, 06/12/2026 (changes at the end of this file; PNG mockups exported from the HTML v4) |
 | Status | Draft |
@@ -126,7 +126,7 @@ Data group (W0 Table 4): **Blood request & shipment records** (ILF).
 
 ## 8. Responsive and accessibility notes
 
-- Smallest supported width: 1440 px (desktop only). The mockups are drawn at 1440 px wide, as UI conventions v2.0 §2.1 require; a narrower window and mobile are out of scope for this release (same wording as S-F01-01). If the table gets wider (more columns), it scrolls inside its card.
+- Smallest supported width: 1440 px (desktop only). The mockups are drawn at 1440 px wide, as UI conventions §2.1 require; a narrower window and mobile are out of scope for this release (same wording as S-F01-01). If the table gets wider (more columns), it scrolls inside its card.
 - Information never carried by colour alone: urgency and status chips have marker and text; the selected menu item has a bar and bold text.
 - Table headers are real column headers (`scope="col"`), the table has a caption, units are attached to values ("4 đơn vị"); no ID, date or status is cut off.
 - Body text contrast at least 4.5:1: secondary text uses `color/text-secondary` #566A60 (5.8:1 on white, 5.5:1 on the sidebar #F8FAF9, 5.1:1 on the page background #EEF1F0). Borders of buttons, chips and the empty block use `color/border-strong` #7A8C82 (3.6:1 on white, above 3:1); disabled buttons use `color/disabled-bg` #DCE5DE; the error banner uses `color/error` on `color/error-bg`. Row buttons are 40 px high, the other buttons 44 px; "Đăng xuất" 32 px (above the 24 px minimum).

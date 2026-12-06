@@ -3,16 +3,16 @@
 | Field | Value |
 |---|---|
 | Screen ID | S-F03-03 |
-| Screen name | Verification response, "Verification Respond" (Vietnamese UI title: "Phản hồi yêu cầu xác minh"; menu label and breadcrumb "Phản hồi xác minh") |
+| Screen name | Verification response (Vietnamese UI title: "Phản hồi yêu cầu xác minh"; menu label and breadcrumb "Phản hồi xác minh") |
 | Actor | Hospital Staff |
 | Priority | Could (`screen-list.md`; W4 effective priority of FR-03-04: Could, release R3) |
 | Feature | F-03 Clinical Demand & Forecasting |
 | Use cases / FRs | UC-14 · FR-03-04 (as in `screen-list.md`); supporting: FR-04-04 (change history) |
-| Activity diagrams | AD-UC-14 (v1.1) |
+| Activity diagrams | AD-UC-14 (v1.1.1) |
 | Sequence diagrams | SD-UC-14 (v2) |
-| Usage flow | Hospital Staff Flow 3 "Respond to a data verification request" (`usage-flow.md` v2.3): verification email from NBC → S-F04-01 (if signed out) → **S-F03-03** |
+| Usage flow | Hospital Staff Flow 3 "Respond to a data verification request" (`usage-flow.md` v2.4): verification email from NBC → S-F04-01 (if signed out) → **S-F03-03** |
 | Mockup images | `img/S-F03-03-default.png`, `img/S-F03-03-empty.png`, `img/S-F03-03-loading.png`, `img/S-F03-03-error.png`, `img/S-F03-03-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
-| Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), exported at 2x (2880 px). Height grows with the content: 1455 px (default), 1024 px (empty), 1527 px (loading), 1551 px (error), 1131 px (success); the page scrolls vertically |
+| Frame size | 1440 px wide (desktop, UI conventions §2.1), exported at 2x (2880 px). Height grows with the content: 1455 px (default), 1024 px (empty), 1527 px (loading), 1551 px (error), 1131 px (success); the page scrolls vertically |
 | Figma frame | Not yet in Figma. Draft frames on the design canvas https://claude.ai/artifact/BF77VmyRjL3vdqqTiHCMYU (frames "S-F03-03 · Phản hồi xác minh · 1 to 5") |
 | Version | v2.2, 04/12/2026 (changes at the end of this file) |
 | Status | Draft |
@@ -51,7 +51,7 @@
 
 The Overdue and Responded views of a request have no image; they are described in section 4. An Overdue request appears in the list of every image.
 
-All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../../ui-conventions.md#6-design-tokens)), except the colours listed in open question 8.
+All colours, fonts and corners come from the design tokens in the UI conventions, section 6 ([ui-conventions.md](../../ui-conventions.md#6-design-tokens-and-visual-conventions)), except the colours listed in open question 8.
 
 ## 3. Element inventory
 
@@ -174,12 +174,12 @@ Leaving the screen with unsent values discards them; no confirmation dialog is s
 | SR-003 | Only an Open request can be answered, and only once. A Responded or Overdue request is shown read-only. | AD-UC-14 (states Open, Responded, Overdue, activity-index), open question 2 |
 | SR-004 | Each response appends the actor, time, prior value, final value and note to the change history; earlier entries are never overwritten. | FR-03-04, FR-04-04 |
 | SR-005 | The response does not decide the record: after a correction the analyst still accepts or excludes it in UC-13. The screen never shows the record as Accepted or verified. | AD-UC-14 reading note, FR-03-03 |
-| SR-006 | "Success" is shown only after the server confirms; while it waits, the fields and buttons are disabled so the response cannot be sent twice. If the result is unknown, the screen does not say that it was sent or failed. | UI conventions v2.0 §3, §4.1 |
+| SR-006 | "Success" is shown only after the server confirms; while it waits, the fields and buttons are disabled so the response cannot be sent twice. If the result is unknown, the screen does not say that it was sent or failed. | UI conventions §3, §4.1 |
 | SR-007 | Hospital Staff see and answer only their own hospital's verification requests. | BR-06, FR-04-03 |
 | SR-008 | A request still unanswered at the forecast cut-off is excluded from the forecast; the screen does not promise otherwise. | BR-08, FR-03-08 |
 | SR-010 | A correction changes only the demand record used for forecasting; it changes neither the usage history nor the hospital inventory, which Hospital Staff correct with a stock count on S-F02-01. | W1 FR-03-04, FR-02-07; W0 Table 3 |
 | SR-009 | No count badge is shown on the menu: verification requests reach the hospital by email, and the menu item leads to them. | `screen-list.md`, `screen-transition.md`, UI conventions OQ-03 |
-| SR-010 | State is never shown by colour alone: a selected response type has a filled radio and a border, an error an icon and text, a status chip a marker and a word. | UI conventions v2.0 §5 |
+| SR-010 | State is never shown by colour alone: a selected response type has a filled radio and a border, an error an icon and text, a status chip a marker and a word. | UI conventions §5 |
 
 ## 7. Linked requirements
 
@@ -220,7 +220,7 @@ Leaving the screen with unsent values discards them; no confirmation dialog is s
 | 5 | [NEEDS CLARIFICATION: is the note required for "Xác nhận dữ liệu đúng"?] | No | Open. Default: optional. |
 | 6 | Can one request concern several records? | No | Closed (AD-UC-14): one record per request. |
 | 7 | [NEEDS CLARIFICATION: no FR asks for the list of requests (element 31). Keep it?] | No | Open. Default: keep, read-only; it is the way to reach a request from the menu. |
-| 8 | Colours in the mockup that are proposed and not yet in the UI conventions v2.0 §6: border-strong `#AFC0B5`, warning-bg `#FDEDE4` (flag reason, chip "Chờ phản hồi"), error-bg `#FBEAED` (chip "Quá hạn", error banner), disabled/loading grey `#EEF1EF`, text-secondary `#5A6D63`. | No | Open. Same list as S-F02-01. |
+| 8 | Colours in the mockup that are proposed and not yet in the UI conventions §6: border-strong `#AFC0B5`, warning-bg `#FDEDE4` (flag reason, chip "Chờ phản hồi"), error-bg `#FBEAED` (chip "Quá hạn", error banner), disabled/loading grey `#EEF1EF`, text-secondary `#5A6D63`. | No | Open. Same list as S-F02-01. |
 | 9 | The UI conventions §4.2 have only the success copy for S-F03-03. Add the error, sending, overdue and deadline-passed texts used here. | No | Open. |
 
 ---

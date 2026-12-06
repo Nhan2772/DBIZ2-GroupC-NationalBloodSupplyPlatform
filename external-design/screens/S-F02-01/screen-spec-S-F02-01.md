@@ -3,16 +3,16 @@
 | Field | Value |
 |---|---|
 | Screen ID | S-F02-01 |
-| Screen name | Blood usage and demand record, "Blood Usage, Demand" (Vietnamese UI title: "Ghi nhận sử dụng và nhu cầu máu"; menu label and breadcrumb "Sử dụng & nhu cầu máu") |
+| Screen name | Blood usage and demand record (Vietnamese UI title: "Ghi nhận sử dụng và nhu cầu máu"; menu label and breadcrumb "Sử dụng & nhu cầu máu") |
 | Actor | Hospital Staff |
 | Priority | Must (highest of its FRs). Effective priorities in W4: FR-02-01 Must, FR-02-06 Should (R2), FR-02-07 Should (R2), FR-03-01 Could (R3) |
 | Feature | F-02 Inventory Monitoring & Usage (owner of the Screen ID); also serves F-03 Clinical Demand & Forecasting (FR-03-01) |
 | Use cases / FRs | UC-04, UC-05 · FR-02-01, FR-02-06, FR-02-07 (tab "Số dư đầu kỳ / Kiểm kê": opening balance first, then stock counts with a reason; NBC units only; the difference is stored as an inventory adjustment), FR-03-01 |
-| Activity diagrams | AD-UC-04 (v0.2), AD-UC-05 (v0.1) |
+| Activity diagrams | AD-UC-04 (v0.3.1), AD-UC-05 (v0.3.2) |
 | Sequence diagrams | SD-UC-04, SD-UC-05 |
-| Usage flow | Hospital Staff Flow 2 "Record blood usage and planned blood demand" (`usage-flow.md` v2.3): S-F04-01 → **S-F02-01**. The decision "What to record?" is the choice of tab; the loop "More to record?" stays on this screen |
+| Usage flow | Hospital Staff Flow 2 "Record blood usage and planned blood demand" (`usage-flow.md` v2.4): S-F04-01 → **S-F02-01**. The decision "What to record?" is the choice of tab; the loop "More to record?" stays on this screen |
 | Mockup images | `img/S-F02-01-default.png`, `img/S-F02-01-empty.png`, `img/S-F02-01-loading.png`, `img/S-F02-01-error.png`, `img/S-F02-01-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
-| Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), exported at 2x (2880 px). Height grows with the content: 1035 px (default), 1298 px (empty), 1368 px (loading), 1127 px (error), 1024 px (success); the page scrolls vertically |
+| Frame size | 1440 px wide (desktop, UI conventions §2.1), exported at 2x (2880 px). Height grows with the content: 1035 px (default), 1298 px (empty), 1368 px (loading), 1127 px (error), 1024 px (success); the page scrolls vertically |
 | Figma frame | Not yet in Figma. Draft frames on the design canvas https://claude.ai/artifact/BF77VmyRjL3vdqqTiHCMYU (frames "S-F02-01 · Sử dụng & nhu cầu máu · 1 to 5") |
 | Version | v2.1, 04/12/2026 (changes at the end of this file; the stock count and reason list are not drawn yet) |
 | Status | Draft |
@@ -55,7 +55,7 @@
 | Error | `img/S-F02-01-error.png` | Usage tab: quantity above the stock (8 > 6) and missing reason (FR-02-06): banner, a message under each invalid field, a notice in the stock card; values kept |
 | Success | `img/S-F02-01-success.png` | Usage tab: success banner, record summary with the lots deducted and the stock before and after; stock and recent cards updated; next-step buttons |
 
-All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../ui-conventions.md#6-design-tokens)), except the colours listed in open question 10.
+All colours, fonts and corners come from the design tokens in the UI conventions, section 6 ([ui-conventions.md](../../ui-conventions.md#6-design-tokens-and-visual-conventions)), except the colours listed in open question 10.
 
 ## 3. Element inventory
 
@@ -249,10 +249,10 @@ Leaving the screen with unsaved values discards them; no confirmation dialog is 
 | SR-003 | The opening balance is entered once, for all 8 blood types at once or not at all: an empty quantity is invalid (0 must be typed) and a quantity above 0 needs its earliest expiry. Each blood type with a quantity above 0 becomes one lot with that expiry. After that, Hospital Staff correct stock only with a stock count (section 3.9), which needs a reason and is stored as an inventory adjustment; a saved usage record is never edited or deleted (W0 Table 3). | FR-02-07, BR-12, W0 Table 3 |
 | SR-004 | Usage deducts lots earliest expiry first; a Discarded record with reason "Hết hạn" takes only lots already expired on the usage date, every other record takes only lots not expired on the usage date (BR-09). "Dự kiến trừ" is only a preview; the summary shows the lots actually deducted. | BR-09 |
 | SR-005 | After a rejected save every value already entered stays in the form of that tab. | FR-02-06, FR-03-01, FR-02-07 |
-| SR-006 | "Success" is shown only after the server confirms; while it waits, the fields and buttons of that tab are disabled so the data cannot be saved twice. If the result is unknown, the screen does not say that it was saved or rejected. | UI conventions v2.0 §3, §4.1 |
+| SR-006 | "Success" is shown only after the server confirms; while it waits, the fields and buttons of that tab are disabled so the data cannot be saved twice. If the result is unknown, the screen does not say that it was saved or rejected. | UI conventions §3, §4.1 |
 | SR-007 | Hospital Staff see and change only their own hospital's inventory, usage history and plans; the hospital comes from the session and is not a field. | BR-06, FR-04-03 |
 | SR-008 | No count badge is shown on the menu: verification requests and alerts reach users by email. | `screen-list.md`, UI conventions OQ-03 |
-| SR-009 | State is never shown by colour alone: a selected chip has a tick, a selected card a filled radio, an error an icon and text, a status chip a marker and a word. | UI conventions v2.0 §5 |
+| SR-009 | State is never shown by colour alone: a selected chip has a tick, a selected card a filled radio, an error an icon and text, a status chip a marker and a word. | UI conventions §5 |
 
 ## 7. Linked requirements
 
@@ -297,7 +297,7 @@ Leaving the screen with unsaved values discards them; no confirmation dialog is 
 | 7 | [NEEDS CLARIFICATION: may a plan date be in the past? Is there a maximum number of units? (AD-UC-05 Q5)] | No | Open. Default: today or later; no maximum. |
 | 8 | [NEEDS CLARIFICATION: the plan Note is not in FR-03-01 or SD-UC-05. Keep it?] | No | Open. Default: keep, optional. |
 | 9 | [NEEDS CLARIFICATION: must the earliest expiry of the opening balance be after the cut-off date? Is the lot code generated by NBSP?] | No | Open. |
-| 10 | Colours in the mockup that are proposed and not yet in the UI conventions v2.0 §6: border-strong `#AFC0B5`, warning-bg `#FDEDE4`, error-bg `#FBEAED`, disabled/loading grey `#EEF1EF`, text-secondary `#5A6D63` (darker than `#62756B` for 4.5:1). | No | Open. |
+| 10 | Colours in the mockup that are proposed and not yet in the UI conventions §6: border-strong `#AFC0B5`, warning-bg `#FDEDE4`, error-bg `#FBEAED`, disabled/loading grey `#EEF1EF`, text-secondary `#5A6D63` (darker than `#62756B` for 4.5:1). | No | Open. |
 | 11 | [NEEDS CLARIFICATION: before the opening balance is saved, should "Lưu dữ liệu sử dụng" be disabled, or allowed and rejected because the stock is 0?] | No | Open. Default: allowed and rejected (FR-02-06). |
 | 12 | The merge of UC-04 and UC-05 into one screen must be reflected in the other documents: `screen-list.md` (remove the S-F03-01 row, add UC-05 and FR-03-01 to S-F02-01), `screen-transition.md` (remove S-F03-01 and the arrows between S-F02-01 and S-F03-01), `usage-flow.md` (step 2b screen = S-F02-01), UI conventions §3.2 and §7 (S-F03-01 row; FR-02-07 and FR-03-01 on S-F02-01), and the screen count (12 instead of 13). | Yes (traceability) | Open. |
 | 13 | The UI conventions §4.2 have no copy for the demand and opening balance banners. Add the texts used in elements 9, 10, 11 and 74. | No | Open. |

@@ -2,15 +2,15 @@
 
 | Field | Value |
 |---|---|
-| Product | National Blood Supply Chain Platform (NBSP) |
 | Use case | UC-13 |
 | Feature | F-03 |
 | Primary actor | NBC Forecasting Analyst |
 | Supporting actor | Hospital Staff (verification handoff, UC-14) |
 | Screen | S-F03-02 — Demand Data Review |
 | Function trace | FR-03-02; FR-03-03; FR-03-08; FR-04-04; cross-reference FR-03-04 (UC-14) |
+| Business rules | BR-08, BR-11 |
 | Related use cases | UC-12 (sign in); UC-14 (verification response); UC-15 (downstream forecast review) |
-| Version | v2.1 (04/12/2026, text only, no message order changed: flags of the whole period come from the plan-deadline run; "no unresolved record" counts the whole period. v2, 02/12/2026: redrawn to match AD-UC-13 v0.9) |
+| Version | v2.1 (04/12/2026, text only, no message order changed: flags of the whole period come from the plan-deadline run; "no unresolved record" counts the whole period) |
 | Status | Draft; review before implementation |
 
 ## Sequence Diagram
@@ -75,3 +75,9 @@ At the plan deadline of a forecast period (BR-11) NBSP applies the configured an
 - W1 FR-03-03 uses the EARS v4 wording (approved 04/12/2026, AD-UC-13 open question 13): a verification result, response or no response, is decided by the analyst.
 - The forecast cut-off can come at any time, also while the loop is still running (time event t2 in AD-UC-13): it ends the review, and every record still without a final status is excluded and flagged.
 - The anomaly rules, the response deadline and the cut-off schedule are configuration values and are not assumed here (AD-UC-13 open questions 1 to 3). Draft generation (FR-03-05) and review (UC-15) start after the period is Finalised.
+
+## Change log
+
+Earlier versions, moved from the header on 06/12/2026 (wording unchanged):
+
+- v2, 02/12/2026: redrawn to match AD-UC-13 v0.9

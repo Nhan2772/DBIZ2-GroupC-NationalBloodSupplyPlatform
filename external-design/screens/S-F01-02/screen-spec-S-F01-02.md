@@ -80,7 +80,7 @@ confirmation, FR-01-07); variants B and C and the Received view without banner a
 section 4 only.
 
 All colours, fonts and corners come from the design tokens in
-[ui-conventions.md](../../ui-conventions.md#6-design-tokens-and-visual-conventions--proposed-for-figma);
+[ui-conventions.md](../../ui-conventions.md#6-design-tokens-and-visual-conventions);
 every fill and stroke in the Figma frames is bound to a `color/*` variable.
 
 ## 3. Element inventory

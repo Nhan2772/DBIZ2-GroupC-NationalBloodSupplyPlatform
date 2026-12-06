@@ -4,7 +4,8 @@
 |---|---|
 | Use case | UC-04 Record blood usage |
 | Version | v1 |
-| FRs | FR-02-01, FR-02-06; BR-09 |
+| FRs | FR-02-01, FR-02-06 |
+| Business rules | BR-09, BR-12 |
 
 ```mermaid
 sequenceDiagram

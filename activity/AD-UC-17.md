@@ -7,14 +7,14 @@
 | Feature | `F-02 Inventory Monitoring & Usage` |
 | Primary actor | Time (the scheduled inventory synchronisation starts the flow). Secondary actor: Blood Management Software (external system), which answers the request |
 | Lanes | NBSP · Blood Management Software |
-| Inputs (L3-L5) | Context Diagram (Fig. 2, API synchronisation with the Blood Management Software) · Use Case Diagram (Fig. 3, UC-17 approved 2026-11-01) · Sequence: `SD-UC-17` · ADR-003, ADR-004 · Assumption "NBC inventory is synchronised periodically" · W1 row FR-02-05 (EARS v2 with IF clause, approved 2026-11-01) |
+| Inputs (L3-L5) | Context Diagram (Fig. 2, API synchronisation with the Blood Management Software) · Use Case Diagram (Fig. 3, UC-17 approved 2026-11-01) · Sequence: `SD-UC-17` · ADR-003, ADR-004 · Assumption "NBC inventory is synchronised periodically" · W1 row FR-02-05 |
 | Trigger | The scheduled inventory synchronisation runs (every N minutes, configurable) |
 | Preconditions | The connection to the Blood Management Software (BMS) API is configured; the synchronisation interval and the BMS timeout are configured (W0 Table 3) |
 | Success end state | The NBSP inventory snapshot holds the latest NBC stock with its source timestamp, and the threshold check (AD-UC-11) has run |
 | Failure end state(s) | BMS returns an error, invalid data or no reply within the timeout: the previous snapshot stays unchanged, the failure is logged and the threshold check does not run |
 | FRs covered | `FR-02-05` · cross-reference `FR-02-04` (call step to AD-UC-11) |
 | Business rules applied | None with a BR ID. Assumption: UC-17 only reads from BMS and never writes back; NBSP makes no write to the BMS in any use case, UC-08 included (ADR-003 r3) |
-| Version / status | v0.5.2 · Draft (04/12/2026, text only, no node or flow changed: "Business rules applied" no longer refers to reservations in UC-08. v0.5.1, 04/12/2026, text only, no node or flow changed: open question 5 resolved by ADR-003 r3. v0.5, 02/12/2026: template format; primary actor is Time; short guards so labels do not overlap; stale-inventory label as default for open question 4) |
+| Version / status | v0.5.2 · Draft (04/12/2026, text only, no node or flow changed: "Business rules applied" no longer refers to reservations in UC-08) |
 | Author | Lê Thanh Nga (Project Brief) |
 
 ## 1. Diagram
@@ -108,3 +108,10 @@ Reading notes:
 | Every FR of UC-17 appears in the diagram | Pass (1 of 1: FR-02-05) | | |
 | Lane names match the Context Diagram | Pass (NBSP, Blood Management Software) | | |
 | AI critic prompt run, findings resolved or logged | Pass, 3 findings: primary actor was BMS instead of Time → fixed; timeout not named → reading note on `[no]`; stale inventory after repeated failures → open question 4 | | |
+
+## 8. Change log
+
+Earlier versions, moved from the header on 06/12/2026 (wording unchanged):
+
+- v0.5.1, 04/12/2026, text only, no node or flow changed: open question 5 resolved by ADR-003 r3
+- v0.5, 02/12/2026: template format; primary actor is Time; short guards so labels do not overlap; stale-inventory label as default for open question 4

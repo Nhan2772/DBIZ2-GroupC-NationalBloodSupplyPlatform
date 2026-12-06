@@ -7,7 +7,7 @@
 | Actor | Hospital Staff; NBC Blood Storage and Distribution Department; NBC Forecasting Analyst; NBC Operations |
 | Priority | Must |
 | Feature | F-04 Access & Authorization |
-| Activity diagrams | None: UC-06 and UC-12 are "not needed" in `activity-index.md` (the same sign-in in every flow, with no business decision). Sequence diagrams: SD-UC-06 v2.1, SD-UC-12 (reconstructed draft) |
+| Activity diagrams | None: UC-06 and UC-12 are "not needed" in `activity-index.md` (the same sign-in in every flow, with no business decision). Sequence diagrams: SD-UC-06 v2.1, SD-UC-12 v1 |
 | Mockup images | `img/S-F04-01-empty-no-account-selected.png` (opening state), two default images, one loading image, four error images and seven `-numbered` images (section 2) |
 | Frame width | 1440px desktop, height 1024px (exported at 1x, 1440 pixels; `ui-conventions.md` §2.1) |
 | Figma frame | [NBSP — Hospital Staff screens](https://www.figma.com/design/oR1xULg2oLdGezDpqdwhdz/NBSP-Hospital-Staff-screens?node-id=41-168), 8 state frames and 7 numbered frames |
@@ -66,7 +66,7 @@ same numbering (open question 7).
 | Success | no image: the screen is replaced by the destination screen (section 4) |
  
 All colours, fonts and corners come from the design tokens in
-[ui-conventions.md](../../ui-conventions.md#6-design-tokens-and-visual-conventions--proposed-for-figma),
+[ui-conventions.md](../../ui-conventions.md#6-design-tokens-and-visual-conventions),
 except the borders listed in open questions 5 and 6.
  
 ## 3. Element inventory

@@ -99,7 +99,7 @@ Only the image and Screen Spec **naming patterns** are illustrated above: some s
 | Screen inventory, actors, priority, purpose | [`external-design/screen-list.md`](external-design/screen-list.md) | Screen Specs, navigation |
 | Screen-to-screen routes | [`external-design/screen-transition.md`](external-design/screen-transition.md) | Screen interactions |
 | Vietnamese wording, formats, components, five UI states, tokens | [`external-design/ui-conventions.md`](external-design/ui-conventions.md) | Every screen and UI test |
-| Elements, data sources, per-screen states and interactions | `external-design/screens/<screen-id>/screen-spec.md` | Wireframes, frontend implementation and tests |
+| Elements, data sources, per-screen states and interactions | `external-design/screens/<screen-id>/screen-spec-<screen-id>.md` | Wireframes, frontend implementation and tests |
 
 **If sources disagree:** identify the owning file; cite both conflicting locations; record a proposed resolution. Do not silently make one source agree with another, especially if the conflict affects an EARS criterion, business rule, permission, or priority.
 
@@ -179,7 +179,7 @@ This section is an **audit snapshot of `main`**, updated on 4 December 2026 for 
 | Screen Spec filenames | `screens/S-FXX-NN/screen-spec-S-FXX-NN.md` | All 12 screen folders, specs and images use the uppercase Screen ID (renamed 06/12/2026). |
 | Development | No app source code / automated test suite at repository root | This is a **design handover**, not a working deployable application. |
 
-**Other consistency checkpoints:** the current Screen List marks `S-F03-02` as `Must`, while the associated W4 FR-03-02/FR-03-03 effective priorities are `Should`; the discrepancy should be reviewed in the *owning* sources. Do not silently upgrade an FR’s priority to match a screen. The original root README also linked several old paths (for example `function-list/w1-function-list-2.md` and nested `external-design/usage-flow/`); this replacement README uses the actual paths on `main`.
+**Other consistency checkpoints:** a screen takes the highest W4 effective priority of the FRs it serves (`S-F03-02` was lowered from `Must` to `Should` on 04/12/2026 for this reason). Do not silently upgrade an FR’s priority to match a screen. The original root README also linked several old paths (for example `function-list/w1-function-list-2.md` and nested `external-design/usage-flow/`); this replacement README uses the actual paths on `main`.
 
 ### Screen Spec availability at this snapshot
 

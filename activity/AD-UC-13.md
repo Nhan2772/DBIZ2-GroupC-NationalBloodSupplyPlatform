@@ -7,14 +7,14 @@
 | Feature | `F-03 Clinical Demand & Forecasting` |
 | Primary actor | NBC Forecasting Analyst |
 | Lanes | NBC Forecasting Analyst · NBSP · Hospital Staff |
-| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3) · Sequence: `SD-UC-13` v2 · `AD-UC-14` v1.1 · Initial anomaly detection rules (UC list assumption) · W1 rows FR-03-02, FR-03-03, FR-03-08, FR-04-04 (cross-reference: FR-03-04, FR-04-03) |
+| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3) · Sequence: `SD-UC-13` v2.1 · `AD-UC-14` v1.1.1 · Initial anomaly detection rules (UC list assumption) · W1 rows FR-03-02, FR-03-03, FR-03-08, FR-04-04 (cross-reference: FR-03-04) |
 | Trigger | The analyst selects a hospital, a date range and a blood group of a forecast period whose plan deadline has passed (BR-11). A second, time-based trigger is the forecast cut-off |
 | Preconditions | The analyst is signed in (UC-12) with analyst permissions (FR-04-03). Demand data (usage, transfusion-patient counts, scheduled demand) exists for the selected range, already aggregated by hospital, day and blood group within the period (W0 BR-11). At the plan deadline NBSP applied the anomaly rules to every record of the period, for all hospitals, and stored the flags (FR-03-02, Scheduler job, ADR-004) |
 | Success end state | Every flagged record has a final status (Accepted or Excluded) and the demand period is Finalised, so only reviewed data goes on to forecasting. Model-specific preprocessing is not part of this use case (it belongs to the forecast generation, FR-03-05) |
 | Failure end state(s) | (a) No record of the period (all hospitals) is flagged: the period is Finalised at the plan deadline with nothing to decide. (b) A record is still unresolved at the forecast cut-off: it is excluded from forecasting and flagged, then the period is Finalised |
 | FRs covered | `FR-03-02` · `FR-03-03` · `FR-03-08` · `FR-04-04` · cross-reference `FR-03-04` (UC-14) · `FR-04-03` not drawn (precondition, non-countable) |
-| Business rules applied | Initial anomaly detection rules from the UC list: Missing Data, Invalid Value, Spike, Inconsistency, Duplicate, Late Entry (no BR IDs yet; final rules are open question 2). One verification request per record (proposed, open question 12) |
-| Version / status | v0.10.3 · Draft (04/12/2026, text only, no node or flow changed: open question 15 resolved, verification deadline at the latest the cut-off (W0 BR-11). v0.10.2, 04/12/2026, text only, no node or flow changed: precondition and the meaning of "record" follow the demand data of a period defined in W0 BR-11. v0.10.1, 04/12/2026, text only, no node or flow changed: open question 4 resolved as in W1 FR-03-03. v0.10, 04/12/2026, text only, no node or flow changed: flags of the whole period computed at the plan deadline; d1 "unresolved" counts the whole period; tests and questions 13 aligned with W1. v0.9, 29/11/2026: one end node, loop check merged into d1, Overdue branch removed, analyst no longer waits for the hospital) |
+| Business rules applied | BR-08 (a flagged record still unresolved at the forecast cut-off is excluded and flagged) · BR-11 (demand data of a period, plan deadline, forecast cut-off). Initial anomaly detection rules from the UC list: Missing Data, Invalid Value, Spike, Inconsistency, Duplicate, Late Entry (no BR IDs yet for these rules; final rules are open question 2). One verification request per record (proposed, open question 12) |
+| Version / status | v0.10.3 · Draft (04/12/2026, text only, no node or flow changed: open question 15 resolved, verification deadline at the latest the cut-off (W0 BR-11)) |
 | Author | Phung Duc Minh (Project Brief) |
 
 ## 1. Diagram
@@ -158,3 +158,12 @@ Reading notes:
 | Text aligned with W0 BR-08, BR-11 and W1 FR-03-02, FR-03-08 (whole-period flags at the plan deadline) | Pass, no node or flow changed | | 04/12/2026 |
 
 ---
+
+## 8. Change log
+
+Earlier versions, moved from the header on 06/12/2026 (wording unchanged):
+
+- v0.10.2, 04/12/2026, text only, no node or flow changed: precondition and the meaning of "record" follow the demand data of a period defined in W0 BR-11
+- v0.10.1, 04/12/2026, text only, no node or flow changed: open question 4 resolved as in W1 FR-03-03
+- v0.10, 04/12/2026, text only, no node or flow changed: flags of the whole period computed at the plan deadline; d1 "unresolved" counts the whole period; tests and questions 13 aligned with W1
+- v0.9, 29/11/2026: one end node, loop check merged into d1, Overdue branch removed, analyst no longer waits for the hospital

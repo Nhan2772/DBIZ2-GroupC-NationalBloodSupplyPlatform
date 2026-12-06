@@ -2,14 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Product | National Blood Supply Chain Platform (NBSP) |
 | Use case | UC-11 |
 | Feature | F-02 |
 | Recipients | NBC Blood Storage and Distribution Department; NBC Operations |
 | Trigger | Called by the inventory synchronisation (UC-17) after each valid sync, in the same Scheduler run: SD-UC-17 "Check thresholds and create alerts", AD-UC-17 call step s3 (architecture SF-15, ADR-004) |
 | Function trace | FR-02-04; dependency FR-02-05 |
 | Screen | No dedicated screen; UC-09 / S-F02-02 is a separate follow-up action |
-| Version | v2.2 (02/12/2026: starts from the call in SD-UC-17 / AD-UC-17 s3 instead of a separate Scheduler message; v2.1: Scheduler lifeline; earlier v2: loop over blood types, compare before resolve, thresholds loaded at deployment, aligned with AD-UC-11 v1.1) |
+| Version | v2.2 (02/12/2026: starts from the call in SD-UC-17 / AD-UC-17 s3 instead of a separate Scheduler message) |
 | Status | Draft; review before implementation |
 
 ## Sequence Diagram
@@ -58,3 +57,10 @@ The UC-11 Sequence Diagram illustrates the automated process for detecting and n
 - The threshold check is the last step of each valid synchronisation: the Scheduler starts the sync (SD-UC-17), and the Backend then calls this check in the same run (SD-UC-17 "Check thresholds and create alerts", AD-UC-17 call step s3; architecture SF-15, ADR-004). There is no separate Scheduler message, and a failed sync does not call it.
 - Email is not drawn as a separate lifeline: the notification arrows go straight to the recipients and the channel (in-app badge and email) is written on them (ADR-006), as in SD-UC-13 and SD-UC-14. The Email service is not yet on the Context Diagram v4.1 (architecture open point 9).
 - NBSP Backend is one analysis-level lifeline, as in every other SD; splitting it into the modules of the physical design (Inventory service, Notification adapter) is architecture open point 12.
+
+## Change log
+
+Earlier versions, moved from the header on 06/12/2026 (wording unchanged):
+
+- v2.1: Scheduler lifeline
+- v2: loop over blood types, compare before resolve, thresholds loaded at deployment, aligned with AD-UC-11 v1.1

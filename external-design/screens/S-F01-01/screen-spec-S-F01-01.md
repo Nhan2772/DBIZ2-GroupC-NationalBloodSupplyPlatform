@@ -69,7 +69,7 @@ next free numbers, so that elements 1 to 39 keep their numbers.
 | Success | `img/S-F01-01-success.png` |
 
 All colours, fonts and corners come from the design tokens in
-[ui-conventions.md](../../ui-conventions.md#6-design-tokens-and-visual-conventions--proposed-for-figma);
+[ui-conventions.md](../../ui-conventions.md#6-design-tokens-and-visual-conventions);
 every fill and stroke in the Figma frames is bound to a `color/*` variable.
 
 ## 3. Element inventory

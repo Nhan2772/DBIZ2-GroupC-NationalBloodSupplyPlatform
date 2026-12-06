@@ -7,14 +7,14 @@
 | Feature | `F-03 Clinical Demand & Forecasting` (W0 Table 2) |
 | Primary actor | Hospital Staff |
 | Lanes | Hospital Staff · NBSP |
-| Inputs (L3-L5) | Context Diagram · Use Case Diagram · Sequence: `SD-UC-05` (v3) · W1 row FR-03-01 · W0 BR-11, Table 3 |
+| Inputs (L3-L5) | Context Diagram · Use Case Diagram · Sequence: `SD-UC-05` (v3.1) · W1 row FR-03-01 · W0 BR-11, Table 3 |
 | Trigger | Hospital Staff has the planned blood demand of a coming day (scheduled surgeries) or a periodic transfusion plan, and logs it before the plan deadline of the forecast period that contains that day (BR-11); the plan deadline comes before the forecast cut-off |
 | Preconditions | Hospital Staff is logged in with a hospital account (UC-06) |
 | Success end state | The daily total (or the periodic transfusion plan) is saved as an input for the blood forecast, and Hospital Staff has seen a confirmation |
 | Failure end state(s) | None in the current flow: invalid data loops back to re-entry until the data is valid (see Open question 2) |
 | FRs covered | `FR-03-01` |
 | Business rules applied | `BR-11` (daily total per hospital, date, blood type and blood product, not per surgery; date window; entry before the plan deadline) |
-| Version / status | v0.3.2 · Draft (04/12/2026, text only, no node or flow changed: screen is S-F02-01, S-F03-01 withdrawn. v0.3.1, 04/12/2026, text only, no node or flow changed: entry limit is the plan deadline of BR-11, not the forecast cut-off; test values adjusted. v0.3, 02/12/2026: a2 lists the periodic-transfusion fields, as in SD-UC-05 v3) |
+| Version / status | v0.3.2 · Draft (04/12/2026, text only, no node or flow changed: screen is S-F02-01, S-F03-01 withdrawn) |
 | Author | Nguyen Minh Anh |
 
 ## 1. Diagram
@@ -118,3 +118,9 @@ Values are examples (W0 BR-11). The forecast period is assumed weekly (Monday to
 | Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | alt [valid] / [invalid] = d1 | | |
 | AI critic prompt run, findings resolved or logged as open questions | Open questions 1 and 5 closed; 6, 7 and 8 added | | |
 
+## 8. Change log
+
+Earlier versions, moved from the header on 06/12/2026 (wording unchanged):
+
+- v0.3.1, 04/12/2026, text only, no node or flow changed: entry limit is the plan deadline of BR-11, not the forecast cut-off; test values adjusted
+- v0.3, 02/12/2026: a2 lists the periodic-transfusion fields, as in SD-UC-05 v3

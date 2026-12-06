@@ -1,8 +1,8 @@
-# Sequence Diagram: SD-UC-09 View inventory
+# Sequence Diagram: SD-UC-09 View inventory dashboard
 
 | Field | Value |
 |---|---|
-| Use case | UC-09 View inventory |
+| Use case | UC-09 View inventory dashboard |
 | Version | v2 |
 | FRs | FR-02-02 |
 

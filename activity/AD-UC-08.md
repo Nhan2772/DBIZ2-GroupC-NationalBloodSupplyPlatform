@@ -7,14 +7,14 @@
 | Feature | F-01 Blood Ordering & Fulfillment (W0 Table 2) |
 | Primary actor | NBC Blood Storage and Distribution Department |
 | Lanes | Hospital Staff · NBC Blood Storage and Distribution Department · NBSP · Blood Management Software (external system, Context Diagram) |
-| Inputs (L3-L5) | Context Diagram (Fig. 2, API sync with the Blood Management Software) · Use Case Diagram (Fig. 3) · Sequence: SD-UC-08 v4.1 · Architecture/ADR: not used · Assumption "BMS API" · W1 row FR-01-03 |
+| Inputs (L3-L5) | Context Diagram (Fig. 2, API sync with the Blood Management Software) · Use Case Diagram (Fig. 3) · Sequence: SD-UC-08 v4.2 · Architecture/ADR: not used · Assumption "BMS API" · W1 rows FR-01-03, FR-01-08, FR-01-09 · W0 BR-02, BR-04, BR-09 |
 | Trigger | The hospital staff submits a blood request list; the request becomes Pending. The Dept staff then opens the pending request from the request queue (UC-07) and asks to view the available blood. |
 | Preconditions | The hospital staff is signed in (UC-06) and the Dept staff is signed in (UC-12). |
 | Success end state | The request is `Dispatched` and the shipment details (units, expiry dates, ETA) exist for the hospital. |
 | Failure end state | The Blood Management Software reports fewer available units than requested: the request is `Not approved` with reason "No eligible stock" and the number of eligible units (FR-01-08). |
 | FRs covered | FR-01-03, FR-01-08, FR-01-09 |
 | Business rules applied | BR-02 (Not approved with a reason), BR-04 (no partial dispatch), BR-09 |
-| Version / status | v0.7.2 · Draft (04/12/2026, text only, no node or flow changed: open question 4 resolved, h1 = UC-01 / FR-01-01 / S-F01-01. v0.7.1, 04/12/2026, text only, no node or flow changed: questions 1 to 3 resolved, reading notes on the second BMS read and on Not approved for other reasons. v0.7, 29/11/2026: short flow; Hospital Staff lane added; the stock is checked through the Blood Management Software before one single approval) |
+| Version / status | v0.7.2 · Draft (04/12/2026, text only, no node or flow changed: open question 4 resolved, h1 = UC-01 / FR-01-01 / S-F01-01) |
 | Author | Dao Bich Hang |
 
 ## 1. Diagram
@@ -135,3 +135,10 @@ everywhere.
 | Lane names match the Context Diagram | Pass (Hospital Staff, Dept, NBSP, Blood Management Software) | |  |
 | Related sequence diagram uses the same names and FR IDs | Pass: SD-UC-08 v4.1 checks the stock through the Blood Management Software before the approval (checked 04/12/2026) | | 04/12/2026 |
 | AI critic prompt run, findings resolved or logged | Findings logged as open questions 1 to 4 | |  |
+
+## 8. Change log
+
+Earlier versions, moved from the header on 06/12/2026 (wording unchanged):
+
+- v0.7.1, 04/12/2026, text only, no node or flow changed: questions 1 to 3 resolved, reading notes on the second BMS read and on Not approved for other reasons
+- v0.7, 29/11/2026: short flow; Hospital Staff lane added; the stock is checked through the Blood Management Software before one single approval

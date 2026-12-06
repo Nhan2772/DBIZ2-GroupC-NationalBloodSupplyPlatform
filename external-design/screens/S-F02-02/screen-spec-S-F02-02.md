@@ -1,7 +1,5 @@
 # Screen Spec: S-F02-02 Inventory dashboard
 
-> DBIZ2 Group C, NBSP. Documentation in English; every user-facing text quoted in this spec is the Vietnamese UI copy.
-
 | Field | Value |
 |---|---|
 | Screen ID | S-F02-02 |

@@ -7,14 +7,14 @@
 | Feature | `F-03 Clinical Demand & Forecasting` (W0 Table 2) |
 | Primary actor | Hospital Staff |
 | Lanes | Hospital Staff · NBSP |
-| Inputs | Use Case Diagram · Sequence: `SD-UC-14` v2 · `AD-UC-13` v0.9 · W1 rows FR-03-04, FR-04-04 · ADR-006 |
+| Inputs | Use Case Diagram · Sequence: `SD-UC-14` v2 · `AD-UC-13` v0.10.3 · W1 rows FR-03-04, FR-04-04 · ADR-006 |
 | Trigger | UC-13 creates a verification request (AD-UC-13 s5). The response deadline starts at the same moment. Hospital Staff opens the request from the link in the verification email, or from the menu (ADR-006). |
 | Preconditions | The Analyst has requested verification (UC-13, FR-03-03) and the request is Open. To respond, Hospital Staff is signed in (UC-06) and the request belongs to that hospital (FR-04-03). |
 | Success end state | The response and change history are saved, the request is Responded and the Analyst is notified of the result. |
 | Failure end state(s) | (a) A correction or supplement has no value or note: nothing is saved, the entered data is kept on screen and the request stays Open. (b) The deadline passes without a response: the request is Overdue, the Analyst is notified that there is no response and the hospital can no longer respond. |
 | FRs covered | `FR-03-04` · `FR-04-04` |
-| Business rules applied | none with a BR ID (deadline is configuration, W0 Table 3) |
-| Version / status | v1.1.1 · Draft (04/12/2026, text only, no node or flow changed: open question 6 resolved, deadline at the latest the forecast cut-off (W0 BR-11). v1.1, 29/11/2026: one end node; Analyst lane removed (the Analyst's decision is drawn in AD-UC-13); Responded and Overdue paths merged into one notification; trigger moved to the creation of the request) |
+| Business rules applied | BR-11 (the response deadline is at the latest the forecast cut-off of the period; the duration itself is configuration, W0 Table 3) |
+| Version / status | v1.1.1 · Draft (04/12/2026, text only, no node or flow changed: open question 6 resolved, deadline at the latest the forecast cut-off (W0 BR-11)) |
 | Author | Phung Duc Minh (Project Brief) |
 
 ## 1. Diagram
@@ -133,3 +133,9 @@ Reading notes:
 | AI critic prompt run, findings resolved or logged | Pass, 3 findings: response after Overdue, deadline after the cut-off → open questions 2 and 6; request opened but incomplete when the deadline passes → resolved in the reading notes ("whichever comes first wins") | | |
 
 ---
+
+## 8. Change log
+
+Earlier versions, moved from the header on 06/12/2026 (wording unchanged):
+
+- v1.1, 29/11/2026: one end node; Analyst lane removed (the Analyst's decision is drawn in AD-UC-13); Responded and Overdue paths merged into one notification; trigger moved to the creation of the request

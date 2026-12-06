@@ -7,7 +7,7 @@ type) are shown in the activity diagram [AD-UC-01](../activity/AD-UC-01.md), not
 | Field | Value |
 |---|---|
 | Use case | UC-01 Request blood provision |
-| Version | v2.1 (04/12/2026, text only, no message added or moved: bag volume in the payload; quantity counts bags; maximum quantity from BR-10. v2, 21/11/2026: payload matches screen S-F01-01; validation by BR-01 and BR-10) |
+| Version | v2.1 (04/12/2026, text only, no message added or moved: bag volume in the payload; quantity counts bags; maximum quantity from BR-10) |
 | FRs | FR-01-01, FR-01-06 |
 | Business rules | BR-01, BR-10 |
 | Screen | S-F01-01 |
@@ -42,3 +42,9 @@ Notes:
 - Valid values: blood type, product, bag volume (250, 350, 450 ml or Any, default Any), urgency (Emergency, Urgent, Periodic) and quantity in bags of that volume by BR-01; needed-by, contact, reason and the configured maximum quantity by BR-10.
 - The request is placed in the NBC request queue by being saved with status Pending; the queue (UC-07, FR-01-02) reads Pending requests ordered by BR-05.
 - The success message is shown only after the Database returns the request ID, so the user is never told "sent" before the request exists.
+
+## Change log
+
+Earlier versions, moved from the header on 06/12/2026 (wording unchanged):
+
+- v2, 21/11/2026: payload matches screen S-F01-01; validation by BR-01 and BR-10

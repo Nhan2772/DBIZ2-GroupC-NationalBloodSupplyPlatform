@@ -6,15 +6,15 @@
 | Use case | `UC-04 Record Blood Usage` |
 | Feature | `F-02 Inventory Monitoring & Usage` (W0 Table 2) |
 | Primary actor | Hospital Staff |
-| Lanes | Hospital Staff · NBSP (names match Context Diagram v4.1) · no external systems |
-| Inputs (L3-L5) | Context Diagram v4.1 · Use Case Diagram · Sequence: `SD-UC-04` (v1) · Architecture/ADR: not used · W1 rows: FR-02-01, FR-02-06 · W0 BR-09 |
+| Lanes | Hospital Staff · NBSP · no external systems |
+| Inputs (L3-L5) | Context Diagram v4.2 · Use Case Diagram · Sequence: `SD-UC-04` (v1) · Architecture/ADR: not used · W1 rows: FR-02-01, FR-02-06 · W0 BR-09, BR-12 |
 | Trigger | Hospital Staff records blood type, blood product, unit quantity, usage date, used or discarded status and reason (FR-02-01). |
 | Preconditions | Hospital Staff is signed in (assumed; UC-06 / FR-04-01). The hospital holds an inventory of that blood type: its opening balance was entered or imported at go-live (FR-02-07, one lot per blood type and product with the earliest expiry date; if FR-02-07 is not delivered, the stock starts at zero at go-live) and units were received (UC-03). |
 | Success end state | Units are deducted from the hospital inventory and the transaction is in the usage history. |
 | Failure end state(s) | None in this flow: a record that is invalid or exceeds the inventory is rejected with a reason and the flow returns to the check until the record is accepted. Abandoning the record is not modeled (no FR covers it). |
 | FRs covered | `FR-02-01` · `FR-02-06` |
 | Business rules applied | BR-09 (FEFO: a Discarded record with reason Expired deducts expired lots, every other record deducts lots not expired on the usage date, earliest expiry first) · BR-12 (valid values) |
-| Version / status | v0.3.1 · Draft (04/12/2026, text only, no node or flow changed: Q2 resolved by BR-12; FEFO note and tests follow BR-09; precondition with go-live fallback. v0.3, 02/12/2026: usage date and product in a1 as in FR-02-01 and SD-UC-04; Q1 closed by FR-02-06; Q3 by BR-09; screens and verification log filled) |
+| Version / status | v0.3.1 · Draft (04/12/2026, text only, no node or flow changed: Q2 resolved by BR-12; FEFO note and tests follow BR-09; precondition with go-live fallback) |
 | Author | Nguyen Minh Anh |
 
 ## 1. Diagram
@@ -99,3 +99,9 @@ Values in these rows are examples. Replace them when Q2 is answered.
 | Every FR of UC-04 appears in the diagram | Pass (2 of 2: FR-02-01, FR-02-06) | | |
 | Lane names match the Context Diagram | Pass | | |
 | AI critic prompt run, findings resolved or logged | Pass, 3 findings: usage date and product missing in a1 → fixed; damaged units at receipt → reading note (BR-03); valid values of a record → open question 2 (blocking) | | |
+
+## 8. Change log
+
+Earlier versions, moved from the header on 06/12/2026 (wording unchanged):
+
+- v0.3, 02/12/2026: usage date and product in a1 as in FR-02-01 and SD-UC-04; Q1 closed by FR-02-06; Q3 by BR-09; screens and verification log filled

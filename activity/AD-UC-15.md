@@ -7,14 +7,14 @@
 | Feature | `F-03 Clinical Demand & Forecasting` |
 | Primary actor | NBC Forecasting Analyst |
 | Lanes | NBC Forecasting Analyst · NBSP |
-| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3) · Sequence: `SD-UC-15` v2.2 · `AD-UC-13` v0.9 (Finalised period) · ADR-004, ADR-005, ADR-006 · W1 rows FR-03-05, FR-03-06, FR-04-04 · W0 Table 3 |
+| Inputs (L3-L5) | Context Diagram (Fig. 2) · Use Case Diagram (Fig. 3) · Sequence: `SD-UC-15` v2.2 · `AD-UC-13` v0.10.3 (Finalised period) · ADR-004, ADR-005, ADR-006 · W1 rows FR-03-05, FR-03-06, FR-04-04 · W0 Table 3 |
 | Trigger | The demand data of a period is marked Finalised (FR-03-08, AD-UC-13 s8): when no flagged record is left unresolved, or when the cut-off job runs, whichever comes first. NBSP then runs the active model (FR-03-05) |
 | Preconditions | An active deployed forecast model exists (ADR-005). To review, the analyst signs in (UC-12) with analyst permissions (FR-04-03) |
 | Success end state | Every item of the batch is Approved or Rejected; the Approved items are published as a new `Forecast version` in state `Published`; earlier versions are kept; the decisions of the batch are locked |
 | Failure end state(s) | (a) The model fails or no model is active: no draft is created, the failure is logged and the analyst is notified. (b) Every item is Rejected: Publish stays disabled and nothing is published. Both are not drawn (reading notes; SD-UC-15; S-F03-04 Publish rule) |
 | FRs covered | `FR-03-05` · `FR-03-06` · `FR-04-04` · `FR-04-03` not drawn (precondition, non-countable) |
-| Business rules applied | BR-07 (only approved items are published; each publication is a new version, earlier versions kept) |
-| Version / status | v1.4.1 · Draft (04/12/2026, text only: open question 3 resolved, draft retry after a model error. v1.4, 02/12/2026: redrawn to the agreed logic in the lecturer template: check of Needs Review items at the start and at the end of the loop, two choices (approve, reject), one store action, Normal approvals stored, explicit Publish; model error and all-rejected kept in the reading notes) |
+| Business rules applied | BR-07 (only approved items are published; each publication is a new version, earlier versions kept) · BR-11 (the draft uses the demand data of the period, FR-03-05) |
+| Version / status | v1.4.1 · Draft (04/12/2026, text only: open question 3 resolved, draft retry after a model error) |
 | Author | Đào Bích Hằng (Project Brief) |
 
 ## 1. Diagram
@@ -151,3 +151,9 @@ Reading notes:
 | Every FR of UC-15 appears in the diagram | Pass (3 of 3: FR-03-05, FR-03-06, FR-04-04) | | |
 | Lane names match the Context Diagram | Pass | | |
 | AI critic prompt run, findings resolved or logged | Pass, 7 findings: missing Publish step, Normal approvals not stored, empty Needs Review group → fixed in the diagram (a6, s4, d0); crossing flows → loop check moved to the end of the pass (d1) and two choices at d2; model error, all items Rejected, review deadline → reading notes, failure end states and open question 2 | | |
+
+## 8. Change log
+
+Earlier versions, moved from the header on 06/12/2026 (wording unchanged):
+
+- v1.4, 02/12/2026: redrawn to the agreed logic in the lecturer template: check of Needs Review items at the start and at the end of the loop, two choices (approve, reject), one store action, Normal approvals stored, explicit Publish; model error and all-rejected kept in the reading notes
