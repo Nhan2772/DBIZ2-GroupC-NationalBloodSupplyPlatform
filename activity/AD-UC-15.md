@@ -126,9 +126,9 @@ Reading notes:
 | Actor action | Screen ID |
 | :---- | :---- |
 | Open the draft batch (from the menu or the draft-ready email) | S-F03-04 Forecast review and approval (S-F04-01 first if signed out) |
-| Select Needs Review items; approve (as is or adjusted) or reject | S-F03-04 (elements 14 to 25; multi-select checkbox to be added to the screen spec) |
-| Approve the remaining Normal items | S-F03-04 (element 26) |
-| Publish | S-F03-04 (element 27, then the Success state, elements 32 and 33) |
+| Select Needs Review items; approve (as is or adjusted) or reject | S-F03-04 v4.0 (elements 13 to 30; checkbox 13 selects several items) |
+| Approve the remaining Normal items | S-F03-04 v4.0 (element 18) |
+| Publish | S-F03-04 v4.0 (element 19, confirmation 32, then the Success state, elements 38 and 39) |
 | Model run, draft-ready and no-draft notices (s1; model error not drawn) | No screen: notification by email (ADR-006) |
 
 ## 6. Open questions

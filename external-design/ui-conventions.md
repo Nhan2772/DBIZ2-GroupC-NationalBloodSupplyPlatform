@@ -210,9 +210,9 @@ The messages below are **UI copy**. They add no behaviour or business branch bey
 | Verification requested | **"Đã ghi nhận yêu cầu xác minh. Bản ghi đang chờ phản hồi từ bệnh viện."** | `S-F03-02`, success |
 | Hospital responded | **"Đã gửi thông tin xác minh. Hệ thống đã ghi nhận phản hồi để chuyên viên xem xét."** | `S-F03-03`, success |
 | Verification request closed | **"Hết hạn mà chưa phản hồi: yêu cầu đóng lại, chuyên viên NBC tự quyết định."** (text of the `S-F03-03` spec) | `S-F03-03`, request `Overdue` |
-| Verification overdue | **"Yêu cầu xác minh đã quá hạn. Vui lòng xem lại bản ghi và quyết định hướng xử lý theo quy định."** | `S-F03-02`, warning in element 31 when the result is "no response" |
-| Waiting for hospital | **"Đang chờ bệnh viện phản hồi. Bản ghi sẽ quay lại danh sách rà soát khi có kết quả."** | `S-F03-02`, element 32 (record card) |
-| Hospital response returned | **"Bệnh viện đã phản hồi yêu cầu xác minh. Xem phản hồi rồi chấp nhận hoặc loại bản ghi."** | `S-F03-02`, element 31 (record card) |
+| Verification overdue | **"Yêu cầu xác minh đã quá hạn. Vui lòng xem lại bản ghi và quyết định hướng xử lý theo quy định."** | `S-F03-02`, warning in element 29 when the result is "no response" |
+| Waiting for hospital | **"Đang chờ bệnh viện phản hồi. Bản ghi sẽ quay lại danh sách rà soát khi có kết quả."** | `S-F03-02`, element 28 (record card) |
+| Hospital response returned | **"Bệnh viện đã phản hồi yêu cầu xác minh. Xem phản hồi rồi chấp nhận hoặc loại bản ghi."** | `S-F03-02`, element 29 (record card) |
 | Forecast item approved | **"Đã duyệt mục dự báo."** | `S-F03-04`, action status |
 | Forecast item rejected | **"Đã ghi nhận quyết định từ chối mục dự báo cùng lý do. Mục này không được công bố."** | `S-F03-04`, action status |
 | Forecast version published | **"Đã công bố phiên bản dự báo. Phiên bản chỉ gồm các mục đã duyệt và sẵn sàng cho bộ phận vận hành xem."** | `S-F03-04`, success |
