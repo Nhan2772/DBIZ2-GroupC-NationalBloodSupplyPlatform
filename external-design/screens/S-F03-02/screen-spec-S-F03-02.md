@@ -11,7 +11,7 @@
 | Activity / Sequence | [`AD-UC-13`](../../../activity/AD-UC-13.md) (v0.9) · [`SD-UC-13`](../../../use-case/SD-UC-13.md) (v2) |
 | Usage Flow | NBC Forecasting Analyst Flow 1, [`usage-flow.md`](../../usage-flow.md) |
 | Frame size | **1440 × 1024 px**, desktop, 1× (no mobile mockup) |
-| Mockup images | `img/s-f03-02-{default,empty,loading,error,success}.png`, the two Default variants `img/s-f03-02-{responded,waiting}.png`, and each corresponding `-numbered.png` (14 PNG). HTML sources of the two variants: `src/s-f03-02-{responded,waiting}.html` (1440 × 1024, Inter, UI conventions §6 tokens) |
+| Mockup images | `img/S-F03-02-{default,empty,loading,error,success}.png`, the two Default variants `img/S-F03-02-{responded,waiting}.png`, and each corresponding `-numbered.png` (14 PNG). HTML sources of the two variants: `src/S-F03-02-{responded,waiting}.html` (1440 × 1024, Inter, UI conventions §6 tokens) |
 | Design reference | **Canonical screen `external-design/screens/s-f01-01`** (same outer layout); project UI Conventions v2.0 |
 | Version | v3.2 · 02/12/2026 (changes at the end of this file) |
 | Status | Draft — pending group review |
@@ -26,7 +26,7 @@
 
 ## 2. Mockup
 
-![s-f03-02 Default](img/s-f03-02-default.png)
+![S-F03-02 Default](img/S-F03-02-default.png)
 
 **Shared NBSP layout:** the same role-aware left sidebar, NBSP brand, 64px account/logout bar, breadcrumb, page heading, subtitle, white rounded cards, form controls, typography, colors, spacing and desktop margins used by the group's **S-F01-01** reference. The only structural difference is the business content: a demand/forecast table in the primary (left) card and its record-review panel in the supporting (right) card. **No alternate HuyếtMạch logo, top-bar global search, analytics KPI card row, or bottom account avatar.**
 
@@ -34,25 +34,25 @@
 
 | State | Numbered image | Numbers visible |
 |---|---|---|
-| **Default** | ![s-f03-02 default numbered](img/s-f03-02-default-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 |
-| **Empty** | ![s-f03-02 empty numbered](img/s-f03-02-empty-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 25 |
-| **Loading** | ![s-f03-02 loading numbered](img/s-f03-02-loading-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 26 |
-| **Error** | ![s-f03-02 error numbered](img/s-f03-02-error-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 27, 28 |
-| **Success** | ![s-f03-02 success numbered](img/s-f03-02-success-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 29, 30 |
-| **Default — result returned** (v3.2) | ![s-f03-02 responded numbered](img/s-f03-02-responded-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 31 |
-| **Default — waiting for hospital** (v3.2) | ![s-f03-02 waiting numbered](img/s-f03-02-waiting-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 32 |
+| **Default** | ![S-F03-02 default numbered](img/S-F03-02-default-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 |
+| **Empty** | ![S-F03-02 empty numbered](img/S-F03-02-empty-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 25 |
+| **Loading** | ![S-F03-02 loading numbered](img/S-F03-02-loading-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 26 |
+| **Error** | ![S-F03-02 error numbered](img/S-F03-02-error-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 27, 28 |
+| **Success** | ![S-F03-02 success numbered](img/S-F03-02-success-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 29, 30 |
+| **Default — result returned** (v3.2) | ![S-F03-02 responded numbered](img/S-F03-02-responded-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 31 |
+| **Default — waiting for hospital** (v3.2) | ![S-F03-02 waiting numbered](img/S-F03-02-waiting-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 32 |
 
 Element 32 appears twice in the waiting image (status chip in the selected table row and the notice in the record card) and is numbered once, on the notice.
 
 | State | Original PNG |
 |---|---|
-| **Default** | [`img/s-f03-02-default.png`](img/s-f03-02-default.png) |
-| **Empty** | [`img/s-f03-02-empty.png`](img/s-f03-02-empty.png) |
-| **Loading** | [`img/s-f03-02-loading.png`](img/s-f03-02-loading.png) |
-| **Error** | [`img/s-f03-02-error.png`](img/s-f03-02-error.png) |
-| **Success** | [`img/s-f03-02-success.png`](img/s-f03-02-success.png) |
-| **Default — result returned** | [`img/s-f03-02-responded.png`](img/s-f03-02-responded.png) (record 03/10/2026 corrected by the hospital from 40 to 14 đơn vị on 12/10/2026 10:20; Accept and Exclude only) |
-| **Default — waiting for hospital** | [`img/s-f03-02-waiting.png`](img/s-f03-02-waiting.png) (record 03/10/2026 Pending Verification, deadline 14/10/2026 17:00; no decision buttons) |
+| **Default** | [`img/S-F03-02-default.png`](img/S-F03-02-default.png) |
+| **Empty** | [`img/S-F03-02-empty.png`](img/S-F03-02-empty.png) |
+| **Loading** | [`img/S-F03-02-loading.png`](img/S-F03-02-loading.png) |
+| **Error** | [`img/S-F03-02-error.png`](img/S-F03-02-error.png) |
+| **Success** | [`img/S-F03-02-success.png`](img/S-F03-02-success.png) |
+| **Default — result returned** | [`img/S-F03-02-responded.png`](img/S-F03-02-responded.png) (record 03/10/2026 corrected by the hospital from 40 to 14 đơn vị on 12/10/2026 10:20; Accept and Exclude only) |
+| **Default — waiting for hospital** | [`img/S-F03-02-waiting.png`](img/S-F03-02-waiting.png) (record 03/10/2026 Pending Verification, deadline 14/10/2026 17:00; no decision buttons) |
 
 All UI labels are Vietnamese. The output is a **1440 × 1024 px desktop image**, using the tokens in [UI Conventions v2.0](../../ui-conventions.md). Representative values are test data, not real hospital records or new business thresholds.
 
@@ -104,8 +104,8 @@ Every number refers to a visible element or UI group; English terms in the spec 
 | 28 | Inline note error | Validation text | “Nhập ghi chú trước khi chấp nhận bản ghi quá hạn.” | Error | Displayed beneath textarea; error not conveyed by color alone. |
 | 29 | Success banner | Status message | “Đã ghi nhận yêu cầu xác minh…” | Success | Shown after verified server response. |
 | 30 | Pending Verification information | Read-only notice | Record now waiting for Hospital UC-14 | Success | Not confused with Accepted/verified. |
-| 31 | Phản hồi của bệnh viện | Read-only panel in the record card | `verification.result` ("Bệnh viện đã phản hồi" or "Không có phản hồi (quá hạn)"); for a response: `response.type` (Xác nhận / Sửa / Bổ sung), `record.prior_value` → `response.corrected_value` (Correct only), `response.note`, `verification.responded_at` | If the verification result has come back | Read-only; shown above the decision buttons so the analyst decides with the response in view (AD-UC-13 a2, SR-13-11). Accept and Exclude are offered, Request verification is hidden. Image: `s-f03-02-responded.png`. |
-| 32 | Đang chờ bệnh viện phản hồi | Status label in the table row (14) and the record card (18) | `record.status` = Pending Verification and no result yet; text "Đang chờ bệnh viện phản hồi" with clock icon, plus "Hạn `verification.deadline`" | If Pending Verification without result | Read-only; Accept, Exclude and Request verification are not offered for this record until the result comes back or the cut-off is reached (AD-UC-13 d1). Image: `s-f03-02-waiting.png`. |
+| 31 | Phản hồi của bệnh viện | Read-only panel in the record card | `verification.result` ("Bệnh viện đã phản hồi" or "Không có phản hồi (quá hạn)"); for a response: `response.type` (Xác nhận / Sửa / Bổ sung), `record.prior_value` → `response.corrected_value` (Correct only), `response.note`, `verification.responded_at` | If the verification result has come back | Read-only; shown above the decision buttons so the analyst decides with the response in view (AD-UC-13 a2, SR-13-11). Accept and Exclude are offered, Request verification is hidden. Image: `S-F03-02-responded.png`. |
+| 32 | Đang chờ bệnh viện phản hồi | Status label in the table row (14) and the record card (18) | `record.status` = Pending Verification and no result yet; text "Đang chờ bệnh viện phản hồi" with clock icon, plus "Hạn `verification.deadline`" | If Pending Verification without result | Read-only; Accept, Exclude and Request verification are not offered for this record until the result comes back or the cut-off is reached (AD-UC-13 d1). Image: `S-F03-02-waiting.png`. |
 
 ## 4. States
 
@@ -208,7 +208,7 @@ Every number refers to a visible element or UI group; English terms in the spec 
 ## Changes in v3.2 (02/12/2026)
 
 - Aligned with AD-UC-13 v0.9 and SD-UC-13 v2: new element 31 (hospital response and prior value on the returned record) and element 32 ("Đang chờ bệnh viện phản hồi" label); element 24 hidden once used; SR-13-04 reworded ("no response" decided at the same step), new SR-13-10 and SR-13-11; purpose, interactions 5 and 8 and FR-03-04 row updated.
-- Two Default variants added with images: `s-f03-02-responded.png` (element 31) and `s-f03-02-waiting.png` (element 32), each with its numbered image (14 PNG in total). They follow the S-F01-01 shell; the warning chip and the flag-reason box use the `color/warning` and `color/warning-bg` tokens of UI conventions §6, so they look slightly redder than the amber of the five v3.1 images (open question 4).
+- Two Default variants added with images: `S-F03-02-responded.png` (element 31) and `S-F03-02-waiting.png` (element 32), each with its numbered image (14 PNG in total). They follow the S-F01-01 shell; the warning chip and the flag-reason box use the `color/warning` and `color/warning-bg` tokens of UI conventions §6, so they look slightly redder than the amber of the five v3.1 images (open question 4).
 - Usage Flow link fixed to `../../usage-flow.md` (the v3.1 path `../usage-flow.md` pointed inside `screens/`); entry from the verification-result email added to the purpose.
 - The HTML sources of the two variants are in `src/` so the images can be edited or rebuilt in Figma without redrawing.
 - Element 18 lists the two new chip texts; §4 has the two variant rows; §2 tables list the new images.

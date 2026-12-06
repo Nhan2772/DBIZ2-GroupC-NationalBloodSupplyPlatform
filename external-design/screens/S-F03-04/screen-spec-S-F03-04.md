@@ -11,7 +11,7 @@
 | Activity / Sequence | [`AD-UC-15`](../../../activity/AD-UC-15.md) · [`SD-UC-15`](../../../use-case/SD-UC-15.md) |
 | Usage Flow | NBC Forecasting Analyst Flow 2, [`usage-flow.md`](../usage-flow.md) |
 | Frame size | **1440 × 1024 px**, desktop, 1× |
-| Mockup images | `img/s-f03-04-{default,empty,loading,error,success}.png` + five `-numbered.png` equivalents |
+| Mockup images | `img/S-F03-04-{default,empty,loading,error,success}.png` + five `-numbered.png` equivalents |
 | Design reference | Canonical **S-F01-01** outer visual shell; [UI Conventions v2.0](../../ui-conventions.md) |
 | Version | v3.1 · 21/11/2026 |
 | Status | Draft for review |
@@ -26,7 +26,7 @@
 
 ## 2. Mockup
 
-![s-f03-04 Default](img/s-f03-04-default.png)
+![S-F03-04 Default](img/S-F03-04-default.png)
 
 **Shared NBSP layout:** the same role-aware left sidebar, NBSP brand, 64px account/logout bar, breadcrumb, page heading, subtitle, white rounded cards, form controls, typography, colors, spacing and desktop margins used by the group's **S-F01-01** reference. The only structural difference is the business content: a demand/forecast table in the primary (left) card and its record-review panel in the supporting (right) card. **No alternate HuyếtMạch logo, top-bar global search, analytics KPI card row, or bottom account avatar.**
 
@@ -34,19 +34,19 @@
 
 | State | Numbered image | Numbers visible |
 |---|---|---|
-| **Default** | ![s-f03-04 default numbered](img/s-f03-04-default-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27 |
-| **Empty** | ![s-f03-04 empty numbered](img/s-f03-04-empty-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 28 |
-| **Loading** | ![s-f03-04 loading numbered](img/s-f03-04-loading-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 29 |
-| **Error** | ![s-f03-04 error numbered](img/s-f03-04-error-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 31 |
-| **Success** | ![s-f03-04 success numbered](img/s-f03-04-success-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 32, 33 |
+| **Default** | ![S-F03-04 default numbered](img/S-F03-04-default-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27 |
+| **Empty** | ![S-F03-04 empty numbered](img/S-F03-04-empty-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 28 |
+| **Loading** | ![S-F03-04 loading numbered](img/S-F03-04-loading-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 29 |
+| **Error** | ![S-F03-04 error numbered](img/S-F03-04-error-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 31 |
+| **Success** | ![S-F03-04 success numbered](img/S-F03-04-success-numbered.png) | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 32, 33 |
 
 | State | Original PNG |
 |---|---|
-| **Default** | [`img/s-f03-04-default.png`](img/s-f03-04-default.png) |
-| **Empty** | [`img/s-f03-04-empty.png`](img/s-f03-04-empty.png) |
-| **Loading** | [`img/s-f03-04-loading.png`](img/s-f03-04-loading.png) |
-| **Error** | [`img/s-f03-04-error.png`](img/s-f03-04-error.png) |
-| **Success** | [`img/s-f03-04-success.png`](img/s-f03-04-success.png) |
+| **Default** | [`img/S-F03-04-default.png`](img/S-F03-04-default.png) |
+| **Empty** | [`img/S-F03-04-empty.png`](img/S-F03-04-empty.png) |
+| **Loading** | [`img/S-F03-04-loading.png`](img/S-F03-04-loading.png) |
+| **Error** | [`img/S-F03-04-error.png`](img/S-F03-04-error.png) |
+| **Success** | [`img/S-F03-04-success.png`](img/S-F03-04-success.png) |
 
 All UI labels are Vietnamese. The output is a **1440 × 1024 px desktop image**, using the tokens in [UI Conventions v2.0](../../ui-conventions.md). Representative values are test data, not real hospital records or new business thresholds.
 

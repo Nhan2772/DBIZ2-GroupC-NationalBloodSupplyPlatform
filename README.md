@@ -194,9 +194,9 @@ This section is an **audit snapshot of `main`**, updated on 4 December 2026 for 
 | `S-F02-02` | [Inventory dashboard](external-design/screens/s-f02-02/screen-spec-s-f02-02.md) | Three roles |
 | `S-F02-03` | [Near-expiry units](external-design/screens/s-f02-03/screen-spec-s-f02-03.md) | NBC Dept |
 | `S-F03-01` | **Withdrawn** | Merged into `S-F02-01` (tab "Nhu cầu theo kế hoạch"); do not create a spec |
-| `S-F03-02` | [Demand data review](external-design/screens/s-f03-02/screen-spec-s-f03-02.md) | NBC Forecasting Analyst |
+| `S-F03-02` | [Demand data review](external-design/screens/S-F03-02/screen-spec-S-F03-02.md) | NBC Forecasting Analyst |
 | `S-F03-03` | [Verification response](external-design/screens/s-f03-03/screen-spec-s-f03-03-2.md) | Nonstandard filename |
-| `S-F03-04` | [Forecast review and approval](external-design/screens/s-f03-04/screen-spec-s-f03-04.md) | NBC Forecasting Analyst |
+| `S-F03-04` | [Forecast review and approval](external-design/screens/S-F03-04/screen-spec-S-F03-04.md) | NBC Forecasting Analyst |
 | `S-F03-05` | [Published forecast](external-design/screens/s-f03-05/screen-spec-s-f03-05.md) | NBC Operations |
 
 ## 8. Reading order for people
