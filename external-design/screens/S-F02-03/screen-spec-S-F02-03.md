@@ -1,174 +1,182 @@
-# Screen Spec: S-F02-03 Near-Expiry Blood Units
+# Screen Spec: S-F02-03 Near-expiry units
+
+> DBIZ2 Group C, NBSP. Documentation in English; every user-facing text quoted in this spec is the Vietnamese UI copy.
 
 | Field | Value |
 |---|---|
 | Screen ID | S-F02-03 |
 | Screen name | Near-expiry units (UI title "Đơn vị máu gần hết hạn") |
-| Actor | NBC Blood Storage and Distribution Department |
-| Priority | Could |
+| Actor | NBC Blood Storage and Distribution Department ("the Dept") |
+| Priority | Could (W4 effective priority of FR-02-03; Screen List) |
 | Feature | F-02 Inventory Monitoring & Usage |
-| Activity diagrams | AD-UC-10 not drawn yet ("later", usage-flow v2.3, Dept Flow 2 step 3); behaviour taken from SD-UC-10 |
-| Mockup images | 6 frames, each with a numbered version (section 2): 5 states + Error (permission denied) |
-| Frame width | 1440px (desktop frame 1440 × 1024, exported at 1x) |
-| Figma frame | [NBSP – S-F02-03 Đơn vị máu gần hết hạn (wireframe v1.3)](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv). The 6 frames and their numbered versions are created in this file by running `external-design/figma-scripts/S-F02-03-wireframes.scripter.js` (Figma MCP monthly limit reached on 29/11/2026). Frame name = PNG file name. |
-| Status | Reviewed draft (v1.3, 29/11/2026, wireframe script for Figma added; PNGs in `img/` to be re-exported, see section 10; open questions in section 11) |
+| Use cases / FRs | UC-10 · FR-02-03 (data: FR-02-05; access: FR-04-03) |
+| Activity diagrams | None for UC-10: "not needed" in `activity/activity-index.md` (one lane, list or empty list). Behaviour from SD-UC-10 |
+| Mockup images | 5 state frames, each with a numbered version (section 2). The permission-denied error is described in section 4 and has no frame |
+| Frame width | 1440 px (desktop frame 1440 × 1024, exported at 1x; UI Conventions §2.1) |
+| Figma file | [NBSP – S-F02-03 Đơn vị máu gần hết hạn](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv), page "S-F02-03 wireframe v1.5": 5 frames and their numbered versions, frame name = PNG file name; the permission-denied frame is kept on the page "Removed variants (06/12/2026)" |
+| Status | Reviewed draft (v1.5, 06/12/2026): aligned with W0, W1, W4, UI Conventions and the documents of 04–05/12/2026; wireframes drawn in Figma and PNGs re-exported. Open questions in section 9 |
+
 ## 1. Purpose
 
-**Shown when:** an authorised NBC Blood Storage and Distribution Department user opens the near-expiry unit list from `S-F02-02` or the Dept navigation menu (UC-10). The backend selects **available units in NBC scope**, filters units approaching expiry using a **configured warning threshold**, calculates days remaining and sorts by **earliest expiry first** (FR-02-03; SD-UC-10). This is **read-only**; the decision to allocate units takes place elsewhere in the order/dispatch workflow, not here.
+**Shown when:** a Dept user opens the near-expiry list from S-F02-02 ("Xem đơn vị máu gần hết hạn") or from the Dept menu ("Đơn vị máu gần hết hạn"), Dept Flow 2 step 3 (usage-flow v2.4). The backend selects the **available NBC units** of the last snapshot (FR-02-05) that are **not already in an NBSP shipment** (BR-04), keeps those inside the **configured near-expiry window of their blood product** (W0 Table 3), calculates the days remaining and sorts by **earliest expiry first** (FR-02-03, SD-UC-10). The screen is read-only: the Dept decides here which units to use first, and allocates them later on S-F01-04.
 
-**Scope:** Hospital Staff and NBC Operations **cannot** open this screen, even though they can access their role's view of S-F02-02. Unit IDs, ABO/Rh, expiry date, storage location and days left are the data returned by SD-UC-10. The threshold value and its configuration dimensions are not fixed by current W1; this screen displays “Theo cấu hình hệ thống” rather than inventing a day count.
+**Scope:** NBC stock only; hospital-held units are not listed. Hospital Staff and NBC Operations cannot open this screen, although they can open their view of S-F02-02. The window is configurable per blood product and its value is not shown: the screen says "Theo cấu hình hệ thống" (UI Conventions §2.2, OQ-04).
 
-**Exit:** return to `S-F02-02` with the link/button; use the Dept menu to go to `S-F01-03` or sign out. No unit detail/edit/discard/transfer screen is created.
+**The user leaves this screen when:** the user goes back to S-F02-02 (button or breadcrumb), opens the request queue S-F01-03 from the menu, or signs out. No unit detail, edit, discard or transfer screen exists.
 
 ## 2. Mockup
 
 <a href="img/S-F02-03-default.png"><img src="img/S-F02-03-default.png" width="900" alt="S-F02-03 default"></a>
 
-**Layout:** same NBSP outer shell as S-F01-01: left role-scoped sidebar, NBSP identity, account + sign-out top bar, breadcrumb, Vietnamese heading and subtitle, two white task/support cards. Business contents are intentionally screen-specific. **No HuyếtMạch rebrand, analytics KPI strip, invented global search, avatar card or extra Screen ID.** The numbers on the blue circles map directly to the Element Inventory below; each badge sits to the left of its element (inside the top-right corner for the sidebar and the two cards). The frames contain synthetic display values only. Click an image to open it at full size; the **Figma** link opens the file (frame name = file name).
+**Frames:** the five states for the Dept; the permission-denied error is described in section 4 (elements 21, 22 and 26 hold its texts).
+
+**Layout:** the NBSP shell of S-F01-01 and S-F02-02: role-based sidebar, account bar with "Đăng xuất", breadcrumb, title and subtitle, then a primary task card (list) and a supporting card (rules and navigation). All values are synthetic; the sample days do not define the near-expiry window.
+
+**Numbered:** each number is the # of the element inventory in section 3. The badge sits to the left of the element it marks (inside the top-right corner for the sidebar and the two cards), so it never covers text. The blue badge colour is an annotation, not a design token. Click an image to open it at full size; the **Figma** link opens the editable frame.
 
 | State | Original image | Numbered image | Element numbers shown |
 |---|---|---|---|
-| **Default**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/S-F02-03-default.png"><img src="img/S-F02-03-default.png" width="430" alt="S-F02-03 default"></a> | <a href="img/S-F02-03-default-numbered.png"><img src="img/S-F02-03-default-numbered.png" width="430" alt="S-F02-03 default numbered"></a> | <sub>1–19</sub> |
-| **Empty**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/S-F02-03-empty.png"><img src="img/S-F02-03-empty.png" width="430" alt="S-F02-03 empty"></a> | <a href="img/S-F02-03-empty-numbered.png"><img src="img/S-F02-03-empty-numbered.png" width="430" alt="S-F02-03 empty numbered"></a> | <sub>1–11, 17–19, 24</sub> |
-| **Loading**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/S-F02-03-loading.png"><img src="img/S-F02-03-loading.png" width="430" alt="S-F02-03 loading"></a> | <a href="img/S-F02-03-loading-numbered.png"><img src="img/S-F02-03-loading-numbered.png" width="430" alt="S-F02-03 loading numbered"></a> | <sub>1–11, 17–19, 22, 26</sub> |
-| **Error (query failed)**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/S-F02-03-error.png"><img src="img/S-F02-03-error.png" width="430" alt="S-F02-03 error"></a> | <a href="img/S-F02-03-error-numbered.png"><img src="img/S-F02-03-error-numbered.png" width="430" alt="S-F02-03 error numbered"></a> | <sub>1–11, 18, 19, 23–25</sub> |
-| **Error (permission denied)**<br><sub>Hospital Staff</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/S-F02-03-error-denied.png"><img src="img/S-F02-03-error-denied.png" width="430" alt="S-F02-03 error-denied"></a> | <a href="img/S-F02-03-error-denied-numbered.png"><img src="img/S-F02-03-error-denied-numbered.png" width="430" alt="S-F02-03 error-denied numbered"></a> | <sub>1–10, 18, 19, 23, 24</sub> |
-| **Success**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/S-F02-03-success.png"><img src="img/S-F02-03-success.png" width="430" alt="S-F02-03 success"></a> | <a href="img/S-F02-03-success-numbered.png"><img src="img/S-F02-03-success-numbered.png" width="430" alt="S-F02-03 success numbered"></a> | <sub>1–19, 27</sub> |
+| **Default**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv?node-id=7-2)</sub> | <a href="img/S-F02-03-default.png"><img src="img/S-F02-03-default.png" width="430" alt="S-F02-03 default"></a> | <a href="img/S-F02-03-default-numbered.png"><img src="img/S-F02-03-default-numbered.png" width="430" alt="S-F02-03 default numbered"></a> | <sub>1–19</sub> |
+| **Empty**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv?node-id=7-264)</sub> | <a href="img/S-F02-03-empty.png"><img src="img/S-F02-03-empty.png" width="430" alt="S-F02-03 empty"></a> | <a href="img/S-F02-03-empty-numbered.png"><img src="img/S-F02-03-empty-numbered.png" width="430" alt="S-F02-03 empty numbered"></a> | <sub>1–12, 16–19, 22</sub> |
+| **Loading**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv?node-id=7-414)</sub> | <a href="img/S-F02-03-loading.png"><img src="img/S-F02-03-loading.png" width="430" alt="S-F02-03 loading"></a> | <a href="img/S-F02-03-loading-numbered.png"><img src="img/S-F02-03-loading-numbered.png" width="430" alt="S-F02-03 loading numbered"></a> | <sub>1–12, 17–20, 24</sub> |
+| **Error (query failed)**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv?node-id=7-648)</sub> | <a href="img/S-F02-03-error.png"><img src="img/S-F02-03-error.png" width="430" alt="S-F02-03 error"></a> | <a href="img/S-F02-03-error-numbered.png"><img src="img/S-F02-03-error-numbered.png" width="430" alt="S-F02-03 error numbered"></a> | <sub>1–11, 18, 19, 21–23, 26</sub> |
+| **Success**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv?node-id=7-890)</sub> | <a href="img/S-F02-03-success.png"><img src="img/S-F02-03-success.png" width="430" alt="S-F02-03 success"></a> | <a href="img/S-F02-03-success-numbered.png"><img src="img/S-F02-03-success-numbered.png" width="430" alt="S-F02-03 success numbered"></a> | <sub>1–19, 25</sub> |
 
-**State intent:** **Default** — available NBC blood units within the configured near-expiry window, earliest expiry first · **Empty** — successful query with no eligible units in the configured range · **Loading** — query/filter/days calculation pending; skeleton list · **Error** — no reliable list because the query failed; do not show zero · **Success** — successful re-query of the list, with days recalculated and no unit status changed · **Error (permission denied)** — a Hospital Staff or NBC Operations user reaches the screen by URL; no unit data, return to S-F02-02.
+All colours, fonts and corners come from the approved design tokens in
+[ui-conventions.md §6](../../ui-conventions.md#6-design-tokens-and-visual-conventions) (OQ-08, decided 05/12/2026).
 
 ## 3. Element inventory
 
-### 3.1. Shared page frame (all states)
+### 3.1. Page frame (all states)
 
-| # | Element | Type | Content / source | Required | Behaviour / validation |
-|---:|---|---|---|---|---|
-| 1 | NBSP brand | Logo and name | “NBSP”, “Chuỗi cung ứng máu” | Yes | Same brand and proportions as `S-F01-01`. |
-| 2 | Role-aware sidebar | Navigation | Only the menu items authorised for the current actor | Yes | Active item has background, left indicator, bold text; no alert badge on the menu. |
-| 3 | Account header | Session summary | Organisation from session and Vietnamese role | Yes | Never reveal another hospital's identity or data. |
-| 4 | Đăng xuất | Secondary button | Sign-out action | Yes | Ends session → `S-F04-01`. |
-| 5 | Breadcrumb | Text / authorised links | Vietnamese hierarchy; links only to existing screens | Yes | No fabricated home screen. |
-| 6 | Screen heading | H1 | Vietnamese UI title | Yes | Corresponds to the Screen List. |
-| 7 | Screen subtitle | Description | One sentence describing the current task | Yes | No premature confirmation of an action. |
-| 8 | Primary task card | Rounded white card | List/table and controls for the current use case | Yes | Reuses the visual shell, typography and spacing of `S-F01-01`. |
-| 9 | Supporting card | Rounded white card | Details, guidance or related action | Yes | Relevant to actor; may have contextual placeholders. |
+| # | Element | Type | Content / data source | Required | Validation |
+|---|---|---|---|---|---|
+| 1 | NBSP brand | Logo | static: "NBSP", "Chuỗi cung ứng máu" | Yes | none |
+| 2 | Sidebar | Navigation | Dept role group "BỘ PHẬN PHÂN PHỐI NBC": "Hàng đợi yêu cầu", "Tổng quan tồn kho", "Đơn vị máu gần hết hạn" (current); on permission denied, the menu of the signed-in role with no current item | Yes | only authorised items (FR-04-03); current item = background + left bar + bold text; no badge on the menu |
+| 3 | Account header | Text | `session.organisation` in brackets + Vietnamese role label | Yes | never shows another hospital |
+| 4 | Đăng xuất | Secondary button | static | Yes | none |
+| 5 | Breadcrumb | Text + link | "Kho máu / Tổng quan tồn kho / Đơn vị máu gần hết hạn"; only "Tổng quan tồn kho" is a link (S-F02-02) | Yes | "Kho máu" is a group label, as on S-F02-02; links only to Screen List screens |
+| 6 | Title | Header | static: "Đơn vị máu gần hết hạn" (UI Conventions §3.2) | Yes | |
+| 7 | Subtitle | Text | static: "Kiểm tra đơn vị máu khả dụng tại kho NBC, xếp theo hạn dùng sớm nhất." | Yes | |
+| 8 | Primary task card | Card | container for elements 10–16, 20–25 | Yes | |
+| 9 | Supporting card | Card | heading "Thông tin danh sách" + "Quy tắc xem đơn vị máu gần hết hạn."; container for elements 17–19, 26 | Yes | |
 
-### 3.2. Near-expiry list elements
+### 3.2. Near-expiry list
 
-| # | Element | Type | Displayed content / logical source | Required | Validation / behaviour |
-|---:|---|---|---|---|---|
-| 10 | Danh sách đơn vị máu gần hết hạn | Main heading + helper | Available NBC units approaching expiry, configured criterion | Yes | No literal threshold N invented. |
-| 11 | Data-freshness strip | Read-only | Days calculated at `dd/MM/yyyy HH:mm`; NBC sync source timestamp | Recommended | Calculation time separate from external sync time; Unknown = “—”. |
-| 12 | Danh sách theo hạn dùng | Section heading | Near-expiry list title | If loaded | Earliest expiry ascending. |
-| 13 | Làm mới danh sách | Secondary query button | Re-read available near-expiry list | Default / Success | Recalculates days from backend query; never changes unit status. |
-| 14 | Fixed-sort note | Text | “Hạn dùng tăng dần (sớm nhất trước)” | Default / Success | Sorting is fixed by FR-02-03; headers are not user-sort controls. |
-| 15 | Blood-unit table | Read-only table | Unit ID, blood group, expiry date, days left, location | If records | Actual identifiers must be shown complete; all displayed codes are synthetic placeholders. |
-| 16 | Result count / footer | Text | Number of units in displayed result set | Default / Success | No claim of total inventory size; pagination TBD. |
-| 17 | Scope / criterion panel | Key/value list | Kho NBC, available units, configured criterion, expiry ordering | If known | No allocation/threshold-change controls. |
-| 18 | Read-only scope note | Supporting info | No reservation, dispatch, transfer, discard in this view | Yes | Other use cases own mutations. |
-| 19 | Quay lại tổng quan tồn kho | Navigation button | Back to S-F02-02 | Yes | Available also in Empty. |
-| 22 | Loading banner | `role="status"` | “Đang tải danh sách đơn vị máu” | Loading | No counts while query pending. |
-| 23 | List-query error banner | `role="alert"` | “Không tải được danh sách…” | Error | **Cannot infer** the result is empty or zero. |
-| 24 | Empty/error placeholder | State panel | Empty has 0 matches; Error has unknown result | Empty / Error | Different text and meaning for each. |
-| 25 | Thử lại | Primary query button | Re-run near-expiry query | Error | Retry only; no unit modification. |
-| 26 | Loading skeleton rows | Skeleton | Placeholder unit list rows | Loading | No invented IDs/dates while loading. |
-| 27 | Successful reload status | `role="status"` | “Đã tải lại danh sách thành công” | Success | A read/recalculation success, **not** an inventory update. |
+| # | Element | Type | Content / data source | Required | Validation |
+|---|---|---|---|---|---|
+| 10 | Section heading | Text | "Danh sách đơn vị máu gần hết hạn" + "Đơn vị khả dụng tại kho NBC trong khoảng cảnh báo đã cấu hình; không đặt số ngày cố định." | Yes | no window value shown (OQ-04) |
+| 11 | Data-time bar | Text (bar) | left "Tính số ngày còn lại lúc: [Ngày giờ]" = time of the calculation; right "Đồng bộ kho NBC gần nhất: [Ngày giờ]" = `inventory.last_sync_at`; chip "Dữ liệu chưa cập nhật" after it when the NBC snapshot is stale | Yes (not in permission denied) | `dd/MM/yyyy HH:mm`; "—" when unknown (Error); skeleton while loading; calculation time and sync time kept apart (UI Conventions §3 "Sync information") |
+| 12 | Danh sách theo hạn dùng | Section heading | static | Yes (Default, Empty, Loading, Success) | |
+| 13 | Làm mới danh sách | Secondary button | static | Default, Success | re-reads the list and recalculates days; never changes a unit; not a BMS sync |
+| 14 | Fixed-sort note | Text | "Thứ tự cố định: hạn dùng tăng dần (sớm nhất trước)." | Default, Success | headers are not sort controls (FR-02-03) |
+| 15 | Unit table | Read-only table | columns "Mã đơn vị" (`unit.id`), "Nhóm máu" (`unit.blood_type`), "Thể tích túi" (`unit.bag_volume`), "Hạn dùng ↑" (`unit.expiry_date`), "Còn lại" (chip "Còn [N] ngày", `unit.days_left`), "Vị trí lưu trữ" (`unit.storage_location`) | Yes when records exist | unit IDs never truncated; dates `dd/MM/yyyy`; blood type ABO+Rh; bag volume shown with each NBC unit (UI Conventions §2.2); expiry column `aria-sort="ascending"` |
+| 16 | Result count | Text | Default and Success "[n] đơn vị · hạn dùng sớm nhất trước"; Empty "Kết quả: 0 đơn vị phù hợp" | Default, Empty, Success | count of the displayed result only, not of the inventory; not shown in Loading or Error |
+| 17 | Scope and criterion | Key/value | "Phạm vi" Kho NBC; "Chế phẩm" Hồng cầu lắng (release 1, BR-01); "Trạng thái" Khả dụng, chưa thuộc lô hàng; "Tiêu chí" Theo cấu hình hệ thống; "Sắp xếp" Hạn dùng sớm nhất trước | Default, Empty, Loading, Success | no allocation or threshold controls |
+| 18 | Read-only note | Text | "Lưu ý" + "Số ngày còn lại do hệ thống tính khi truy vấn. Danh sách chỉ để xem; không giữ chỗ, điều phối, chuyển kho hay ghi hủy đơn vị tại đây." | Yes (not in permission denied) | other use cases own every change |
+| 19 | Quay lại tổng quan tồn kho | Secondary button | static | Yes, all states | opens S-F02-02 |
+| 20 | Loading banner | Banner (`role="status"`) | "Đang tải danh sách đơn vị máu" + "Hệ thống đang lọc đơn vị khả dụng và tính số ngày còn lại." | Loading | no count while pending |
+| 21 | Error banner | Banner (`role="alert"`) | query failed: "Không tải được danh sách đơn vị máu gần hết hạn" + "Danh sách chưa được hiển thị. Điều này không có nghĩa là không có đơn vị gần hết hạn."; permission denied: "Tài khoản không có quyền truy cập nội dung này." (UI Conventions §4.2) + "Danh sách đơn vị máu gần hết hạn chỉ dành cho Bộ phận Lưu trữ & Phân phối máu NBC." | Error | never read as an empty list or zero |
+| 22 | Result panel | Icon + text | Empty: "Không tìm thấy đơn vị máu gần hết hạn." + "Không có đơn vị khả dụng nào tại kho NBC nằm trong khoảng cảnh báo đã cấu hình tại thời điểm tính."; Error: "Chưa có danh sách" + "Truy vấn thất bại; chưa xác định được số đơn vị gần hết hạn. Thử lại để đọc lại danh sách từ NBSP."; permission denied: "Không hiển thị dữ liệu" + "Quay lại tổng quan tồn kho để xem tồn kho trong phạm vi của tài khoản." | Empty, Error | Empty and Error use different text |
+| 23 | Thử lại | Primary button | static | Error (query failed) | re-runs the query only; not shown for permission denied |
+| 24 | Skeleton rows | Placeholder | table header and 6 grey rows | Loading | no invented IDs or dates |
+| 25 | Re-query success banner | Banner (`role="status"`) | "Đã tải lại danh sách thành công" + "Số ngày còn lại đã được tính lại. Không có trạng thái đơn vị máu nào bị thay đổi." | Success | a read result, not an inventory change |
+| 26 | State note | Text (supporting card) | replaces 17 when there is no list: query failed "Không tải được dữ liệu từ NBSP. Chưa xác định được số đơn vị gần hết hạn."; permission denied "Không hiển thị dữ liệu ngoài phạm vi quyền của tài khoản." | Error | |
 
 ## 4. States
 
-| State | Trigger | Visible result | Data effect |
+| State | What the user sees | Trigger | Data effect |
 |---|---|---|---|
-| Default | Authorised query returns one or more eligible units | Earliest expiry sorted unit table with unit IDs, blood type, expiry, days left, storage location | None; read-only. |
-| Empty | Query succeeds with zero eligible near-expiry units | “Không tìm thấy đơn vị máu gần hết hạn”, 0 matching results | None; not an error. |
-| Loading | Query pending | “Đang tải...” and skeleton rows; result count not shown as numeric | None. |
-| Error | Server/network query failure | Alert, no unit data and no false 0, “Thử lại” | None; not equivalent to Empty. |
-| Success | Manual re-query or successful retry returns records | Updated calculation time, result list and successful reload banner | None; no unit/lot allocation or DB status change. |
-| Error (permission denied) | A role other than the NBC Dept opens the route directly | Alert "Tài khoản không có quyền truy cập nội dung này.", no unit data, no retry; "Quay lại tổng quan tồn kho" | None (SR-10-01, FR-04-03). |
+| Default | Units sorted by expiry date, earliest first, with unit ID, blood type, bag volume, expiry date, days left and storage location; result count | Authorised query returns one or more eligible units | None; read-only |
+| Empty | "Không tìm thấy đơn vị máu gần hết hạn.", "Kết quả: 0 đơn vị phù hợp" | Query succeeds with no eligible unit | None; not an error |
+| Loading | Loading banner, skeleton bar and rows; no count; "Làm mới danh sách" hidden | Query pending | None |
+| Error | **Query failed (drawn):** alert, timestamps "—", no unit data and no false 0, "Thử lại". **Permission denied (not drawn):** "Tài khoản không có quyền truy cập nội dung này.", no data-time bar, no data, no retry, state note 26 and "Quay lại tổng quan tồn kho" | Server or network failure; or a role other than the Dept opens the route directly | None (SR-10-01, FR-04-03) |
+| Success / confirmation | Updated calculation time, list and success banner | "Làm mới danh sách" or "Thử lại" returned records | None; no unit or shipment changes |
 
-**The five states are UI presentation states, not five unit lifecycle states.** The sample dates and days are illustrative only; no configured near-expiry threshold is derived from them.
+**Variant:** when the NBC snapshot is older than the stale limit, the data-time bar shows the chip "Dữ liệu chưa cập nhật" (SR-10-08); the list is still the last valid snapshot. Not drawn as a separate frame (same chip as S-F02-02 element 13).
 
 ## 5. Interactions and navigation
 
-| # | Action | System response | Target |
-|---:|---|---|---|
-| 1 | Open from `S-F02-02`, direct authorised menu or route | Backend verifies Dept role, queries available NBC units, filters by configured warning window, calculates days and sorts ascending | `S-F02-03` (`Loading` → `Default` / `Empty` / `Error`) |
-| 2 | “Làm mới danh sách” / “Thử lại” | Re-read same authorised list and recalculate days | Stays (`Loading` → `Success` / `Empty` / `Error`) |
-| 3 | “Quay lại tổng quan tồn kho” / breadcrumb | Navigate back | `S-F02-02` |
-| 4 | Dept menu “Hàng đợi yêu cầu” | Navigate to request queue | `S-F01-03` |
-| 5 | Sign out | End authenticated session | `S-F04-01` |
-| 6 | Select row / click unit code | **No mutation / no navigation defined** in Screen List | Stays |
-| 7 | Click expiry column | **No user sorting action**; order is fixed | Stays |
+| # | Element | User action | System response | Goes to screen |
+|---|---|---|---|---|
+| 1 | Button "Xem đơn vị máu gần hết hạn" on S-F02-02, menu item or route | open | Backend verifies the Dept role, selects eligible NBC units, applies the window of each product, calculates days and sorts ascending | stays (Loading, then Default, Empty or Error); S-F04-01 first if not signed in |
+| 2 | Làm mới danh sách / Thử lại | click | Re-reads the same authorised list and recalculates days | stays (Loading, then Success, Empty or Error) |
+| 3 | Quay lại tổng quan tồn kho / breadcrumb "Tổng quan tồn kho" | click | Navigates back | S-F02-02 |
+| 4 | Menu item "Hàng đợi yêu cầu" | click | Opens the request queue | S-F01-03 |
+| 5 | Menu item "Tổng quan tồn kho" | click | Opens the inventory dashboard | S-F02-02 |
+| 6 | Đăng xuất | click | Ends the session | S-F04-01 |
+| 7 | Row or unit ID | click | Nothing: no unit detail screen exists | stays |
+| 8 | Column header | click | Nothing: the order is fixed | stays |
 
 ## 6. Screen-level rules
 
 | ID | Rule | Source |
 |---|---|---|
-| SR-10-01 | Only NBC Dept is authorised; never show this menu/action for Hospital or NBC Operations. | Screen List; FR-02-03; FR-04-03 |
-| SR-10-02 | Units must be in NBC scope, available and approaching expiry; hospital-held units excluded. | FR-02-03; SD-UC-10 |
-| SR-10-03 | The near-expiry window is configurable; no UI-coded threshold value or separate setup screen. | W0 scope; UI Conventions OQ-04 |
-| SR-10-04 | Backend calculates remaining days per unit; display value text with date in `dd/MM/yyyy`. | FR-02-03; SD-UC-10 |
-| SR-10-05 | Order by **expiry date ascending**, not chosen by user. | FR-02-03 |
-| SR-10-06 | Read-only: no reserve, transfer, allocate, discard, threshold-configure or incident-report action. | UC-10; Screen List; W1 scope |
-| SR-10-07 | Empty is a successful zero-result query; Error leaves result count unknown. | UI Conventions §2–4 |
-| SR-10-08 | Show source timestamp as context only; query reload does **not** trigger UC-17 BMS sync. | FR-02-05; UI recommendation |
+| SR-10-01 | Only the Dept is authorised; the menu item and S-F02-02 button are never shown to Hospital Staff or NBC Operations, and the backend refuses the route for them. | Screen List; FR-02-03; FR-04-03; S-F02-02 SR-003 |
+| SR-10-02 | Units must be NBC stock, available in the last BMS snapshot, and not already in an NBSP shipment (a dispatched unit stays "available" in the BMS until the Dept issues it there). Hospital-held units are excluded. | FR-02-03; FR-02-05; BR-04; SD-UC-10 |
+| SR-10-03 | The near-expiry window is configured per blood product at deployment; no value is shown or coded in the UI and there is no setup screen. | W0 Table 3; UI Conventions §2.2, OQ-04 |
+| SR-10-04 | The backend calculates the days remaining per unit at the calculation time shown in element 11; dates in `dd/MM/yyyy`. | FR-02-03; SD-UC-10 |
+| SR-10-05 | Order by expiry date ascending; not chosen by the user. | FR-02-03 |
+| SR-10-06 | Read-only: no reserve, transfer, allocate, discard, threshold-configure or incident action. | UC-10; Screen List; W1 scope |
+| SR-10-07 | Empty is a successful zero-result query; Error leaves the result count unknown. | UI Conventions §2.2, §3.1, §4.1 |
+| SR-10-08 | The NBC sync time is context; "Làm mới danh sách" never starts a BMS sync. When the snapshot is older than the stale limit, the chip "Dữ liệu chưa cập nhật" is shown. | FR-02-05; FR-02-02 (stale label); UI Conventions §3 |
 
 ## 7. Linked requirements
 
 | Requirement | Screen responsibility |
 |---|---|
-| FR-02-03 | Read and display eligible units, expiry dates, days left and earliest-expiry-first ordering. |
-| FR-04-03 | Role and data-scope restrictions for NBC Dept. |
-| FR-02-05 / UC-17 (context) | Optionally display latest NBC snapshot source timestamp; no BMS write or sync action. |
-| UC-09 | Entry/return via inventory dashboard `S-F02-02`, not duplicated here. |
+| FR-02-03 | Reads and displays eligible units with blood type, expiry date, storage location and days left, earliest expiry first |
+| FR-02-05 | Supplies the unit-level NBC snapshot (unit ID, blood type, product, bag volume, expiry date, storage location, status) and its timestamp; no write to the BMS |
+| FR-04-03 | Dept-only access; refuses other roles |
+| BR-04 | Units already in an NBSP shipment are left out, as on S-F01-04 |
 
 ## 8. Desktop and accessibility notes
 
-- Images 1440 × 1024 px (1×); controlled vertical scrolling where a larger unit list requires it. Rows keep unit code, blood type, expiry, remaining days and location legible; no truncated IDs.
-- Table has accessible heading, column headers, expiry column `aria-sort="ascending"` and an explicit visible “sớm nhất trước” note. No clickable header unless a sorting function is added to W1.
-- “Còn N ngày”/“N ngày” badges include text; colour is supplemental. Loading uses polite status, Error an assertive alert; Empty shows action to return.
-- Dates from configured time zone; do not interpret display-only sample day values as a business-rule threshold.
+- Frames 1440 × 1024 px (1x); a longer list scrolls vertically. Unit ID, blood type, bag volume, expiry and location are never truncated.
+- The table has a caption, column headers and `aria-sort="ascending"` on "Hạn dùng"; the sort note is visible; headers are not clickable.
+- "Còn [N] ngày" chips carry text; colour only supports it. Loading and success use `role="status"`, errors `role="alert"`.
+- Tab order: menu → Đăng xuất → breadcrumb link → Làm mới danh sách or Thử lại → table → Quay lại tổng quan tồn kho.
+- Body text contrast at least 4.5:1; buttons 36–44 px high.
 
-## 9. Mockup corrections and source consistency
+## 9. Open questions
 
-| Prior source issue | Resolution |
-|---|---|
-| GitHub `s-f02-03` used filename **`screen-specs-s-f02-03.md`** (plural), not the canonical Screen List path | This package uses **`screen-spec-S-F02-03.md`** and correct `img/...` links. On GitHub **rename/delete the old plural file** to avoid two competing specs. |
-| Previous version linked images via `../img` even though the source spec lives alongside `img/` | Corrected all images to `img/...`. |
-| Old mockups had varied heights and 2× 2880-width exports | Unified 5× normal and 5× numbered **1440 × 1024 px** screenshots, preserving desktop visual shell. |
-| Old spec said canonical S-F01-01 unavailable | Reopened S-F01-01 and matched NBSP shell directly; no Hospital-specific business functions copied. |
-| Previous design used a “review tag” in production UI | Replaced by unobtrusive “Dữ liệu minh họa” note; no non-production state tag in layout. |
-
-## 10. Changes in v1.3 (29/11/2026)
-
-- Wireframes rewritten as a Figma script (`external-design/figma-scripts/S-F02-03-wireframes.scripter.js`) that draws the 6 frames and their numbered versions as editable layers, straight from sections 3 and 4. The 6th frame, Error (permission denied), now has its own image files and a row in section 4.
-- Section 2 is one table with four columns (State, Original image, Numbered image, Element numbers shown); images are larger and open at full size on click; element numbers are listed in ascending order and match the badges placed by the script.
-- **To do:** run the script in the Figma file, export the 12 frames as PNG 1x into `img/` (frame name = file name). Until then the old v1.2 images are shown and `S-F02-03-error-denied*.png` is missing.
-
-## 11. Open questions
-
-| ID | Question | Blocking? | Status | Reviewed draft (v1.3, 29/11/2026, wireframe script for Figma added; PNGs in `img/` to be re-exported, see section 10; open questions in section 11) |
+| ID | Question | Blocking? | Status |
 |---|---|---|---|
-| OQ-10-01 | Exact near-expiry warning window per blood product and configuration payload? | Backend | **Open**, never hardcode from sample rows. |
-| OQ-10-02 | Definition of available unit when UC-08 reservations are in progress (exclude reserved and already dispatched?) | Backend | **Closed 04/12/2026**: NBSP reserves nothing (ADR-003 r3). "Available" is the status given by the Blood Management Software in the last per-unit snapshot (FR-02-05); a unit issued in the BMS disappears at the next sync. |
-| OQ-10-03 | How are partial-day, zero-day and expired-unit cases calculated and labelled? | For calculation | **Open**; UI samples are day-level only. |
-| OQ-10-04 | Paging and tie-break for units with equal expiry, unit ID source/schema? | No | Pending backend/display decision. |
-| OQ-10-05 | Screen List `Could` vs W1 FR-02-03 `Should`: which controls deliverable scope? | Scope planning | **Open**; not silently changed. |
-| OQ-10-06 | Whether the source sync time should be shown on this list (not required by FR-02-03)? | No | Display as **proposed freshness context** only. |
-| OQ-10-07 | Must the old Figma frames be replaced with these corrected wireframes? | No | **Closed (v1.3):** the Figma file is rebuilt from this spec by the wireframe script; PNGs are exported from it. |
+| OQ-10-01 | Exact near-expiry window per blood product and the configuration payload. | Backend | Partly answered: configured per product at deployment (W0 Table 3). Values for red blood cells still open (UI Conventions OQ-04); never derive them from sample rows. |
+| OQ-10-02 | Definition of an available unit. | Backend | **Closed 04/12/2026, extended 06/12/2026:** "available" is the status in the last per-unit BMS snapshot (FR-02-05, ADR-003 r3), minus the units already in an NBSP shipment (BR-04), as on S-F01-04. Confirm with the team. |
+| OQ-10-03 | How are partial-day, zero-day and expired cases calculated and labelled? | For calculation | Open. Wireframe uses whole days ("Còn [N] ngày"); a unit past its expiry date is not available in the BMS. |
+| OQ-10-04 | Paging and tie-break for units with the same expiry date; unit ID source. | No | Open. Wireframe: no paging; same-date units keep the backend order (sample [ĐV-004], [ĐV-005]). |
+| OQ-10-05 | Screen List Could vs W1 FR-02-03 Should. | No | **Closed 06/12/2026:** the screen takes the W4 effective priority (Could). |
+| OQ-10-06 | Should the source sync time be shown (not required by FR-02-03)? | No | **Closed 06/12/2026:** yes, as context with the stale chip (UI Conventions §3 "Sync information"). |
+| OQ-10-07 | Must the old Figma frames be replaced? | No | **Closed:** the Figma file holds the v1.5 frames. |
+| OQ-10-08 | UI Conventions §4.2 gives the empty message "…theo phạm vi đang chọn." and points to "S-F02-03 OQ-13", which does not exist; this screen has no scope filter. | No | Open (UI Conventions owner): replace the library text with "Không tìm thấy đơn vị máu gần hết hạn." and the reference with OQ-10-08. |
 
-### Implementation invariants (all states)
+## Changes in v1.5 (06/12/2026)
 
-- **Server authority:** database records and status transitions are controlled by the backend, not a badge, button, ETA, filter or mockup.
-- **Confidentiality:** scoped data must be enforced by the backend (`FR-04-03`, BR-06), not by frontend menu hiding alone.
-- **Message discipline:** distinguish Empty (successful query with no data), Error (unavailable/invalid operation), Loading (pending response) and Success (server-confirmed result). If a mutation response is uncertain, do not claim success or retry without checking the server state first.
-- **Visual standard:** Vietnamese visible labels, date `dd/MM/yyyy`, date/time `dd/MM/yyyy HH:mm`, ABO+Rh notation, text+icon/shape status; no state inferred from colour alone.
+- **BR-04:** units already in an NBSP shipment are left out (SR-10-02, OQ-10-02, element 17 "Khả dụng, chưa thuộc lô hàng").
+- **Table:** new column "Thể tích túi" (UI Conventions §2.2); header "Nhóm máu"; "Còn [N] ngày" chips; same-expiry sample rows; no "Trang 1/1" while paging is open.
+- **Stale label** in the data-time bar (SR-10-08); OQ-10-06 closed.
+- **Numbering:** elements renumbered 1–26 without gaps (old 22–27 are now 20–25; new 26 state note); the "Dữ liệu minh họa" footer removed; the duplicated back button in Empty removed.
+- **Breadcrumb:** "Kho máu" is a group label, as on S-F02-02.
+- **Closed or updated:** OQ-10-01 (per product), OQ-10-05 (W4 Could), OQ-10-07; tokens approved (UI Conventions OQ-08); activity diagram "not needed" per the activity index; new OQ-10-08 on the message library.
+- **Sections:** the old source-consistency section and its note on a plural file name removed (no such file in the repository); the broken five-column header of the open-question table fixed; header line and Use cases / FRs row added as in the other specs.
+- **Wireframes:** the 5 state frames and their numbered versions drawn in Figma (page "S-F02-03 wireframe v1.5") and exported to `img/` from the same model.
+- **Images named by state only** (team decision 06/12/2026): `img/` holds exactly `S-F02-03-<default|empty|loading|error|success>[-numbered].png`; the permission-denied frame was moved in Figma to the page "Removed variants (06/12/2026)" and is described in section 4.
+
+## Changes in v1.3 (29/11/2026)
+
+- Section 2 turned into one four-column table; permission-denied frame added to the plan.
+
+---
 
 ## Completion checklist
 
-- [x] Five normal + five numbered PNGs, 1440 × 1024 px, English spec and Vietnamese UI.
-- [x] NBC Dept only; near-expiry threshold remains configurable and undefined.
-- [x] All required SD-UC-10 unit fields shown, earliest-expiry-first, read-only.
-- [x] Empty vs Error distinguished; no false zero, no added unit-management function.
-- [x] Canonical filenames and image links corrected from older plural-file draft.
-- [ ] Resolve available-unit definition and threshold calculation; replace old plural spec on GitHub.
-- [ ] Run the v1.3 Figma script and export the 12 PNGs into `img/`.
+- [x] Five state frames and five numbered frames, 1440 × 1024 px; English spec, Vietnamese UI.
+- [x] The numbered images match the # column of the element inventory and the "Element numbers shown" column.
+- [x] Dept only; near-expiry window configurable and not shown.
+- [x] All SD-UC-10 unit fields shown, earliest expiry first, read-only.
+- [x] Empty and Error distinguished; no false zero; no unit-management function added.
+- [x] Every colour is a design token (the badge colour is an annotation).
+- [x] Every navigation target exists in the Screen List.
+- [ ] Field names confirmed by the API contract. *(Logical names until the backend contract exists.)*
+- [ ] Near-expiry window values and day calculation confirmed (OQ-10-01, OQ-10-03).
