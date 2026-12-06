@@ -210,9 +210,9 @@ verification sentence, no 28 and 29).
 | 3 | [NEEDS CLARIFICATION: confirm that a record can be sent for verification only once.] | No (AD-UC-13 open question 12) | Open. Default: once (SR-003). |
 | 4 | [NEEDS CLARIFICATION: when the analyst accepts a corrected record, is the corrected value used for the forecast?] | No (AD-UC-13 open question 14) | Open. Default: yes; help 27 says so. |
 | 5 | [NEEDS CLARIFICATION: where do actual transfusion-patient counts come from? Only periodic-transfusion plans give a patient count (FR-03-01), so the column is "—" for usage rows.] | No (AD-UC-13 open question 5) | Open. |
-| 6 | [NEEDS CLARIFICATION: add to ui-conventions §1.2 and §4.2 the labels and texts this screen adds: "Cần quyết định", "Có phản hồi", "Không phản hồi" (UI labels, not database statuses), banner 34, message 35, confirmation 30 and the Accept / Exclude success texts of element 37.] | No | Open. Default: the texts of this spec. |
-| 7 | [NEEDS CLARIFICATION: add the analyst menu labels ("Rà soát dữ liệu nhu cầu", "Xem xét & duyệt dự báo") to ui-conventions §1.3, as was done for Hospital Staff.] | No | Open. |
-| 8 | The shared shell copied from S-F01-01 and S-F01-02 uses 15 px for the menu items and the account name, and a 2 px corner on the menu bar; ui-conventions §6 has no 15 px font or 2 px radius token. Decide for all screens together: add the values to §6 or change the shell. | No | Open (affects every screen with the sidebar). |
+| 6 | The display labels "Cần quyết định", "Có phản hồi" and "Không phản hồi" (UI labels, not database statuses) and the texts of elements 30, 34, 35 and 37 are not yet in ui-conventions §1.2 and §4.2. | No | Deferred: added to ui-conventions together with the texts of the other screens once all specs are stable. Until then this spec is the source of these texts. |
+| 7 | The analyst menu labels ("Rà soát dữ liệu nhu cầu", "Xem xét & duyệt dự báo") are not yet in ui-conventions §1.3, which lists only the Hospital Staff menu. | No | Deferred: added with item 6. The labels equal the screen titles of the Screen List. |
+| 8 | The shared shell copied from S-F01-01 and S-F01-02 uses 15 px for the menu items and the account name, and a 2 px corner on the menu bar; ui-conventions §6 has no 15 px font or 2 px radius token. All colours are tokens. | No | Deferred: decided once for every screen with the sidebar when all screens are done (add the two values to §6, or change the shell everywhere). This screen keeps the shell identical to S-F01-01 and S-F01-02 until then. |
 | 9 | [NEEDS CLARIFICATION: maximum length of the decision note (element 23).] | No | Open. |
 
 ---
@@ -241,7 +241,10 @@ verification sentence, no 28 and 29).
   Transition, Usage Flow, AD-UC-13 v0.10.3, SD-UC-13 v2.1, W1 FR-03-02/03 and W0 BR-08, BR-11.
 - New wireframes built in Figma with the colour variables; images named
   `S-F03-02-[state]-[detail][-numbered].png`. The old images (`S-F03-02-default.png`, `-responded`,
-  `-waiting` …) and the HTML sources in `src/` are removed.
+  `-waiting` …) and the folder `src/` with the two HTML mockups are removed: a screen folder holds only
+  the spec and `img/`. The HTML showed the old "responded" and "waiting" images; the Figma frames
+  `S-F03-02-default-hospital-responded` and `S-F03-02-default-waiting-hospital` and elements 28 and 29
+  now carry that content, so nothing of the flow is lost (the files stay in the Git history).
 - Added: the period strip (plan deadline and cut-off, BR-11), the late-entry tag, the default date
   range from the earliest usage date, the inline exclusion confirmation, the "no response" error,
   the result-unknown state and the empty state of the record card.
