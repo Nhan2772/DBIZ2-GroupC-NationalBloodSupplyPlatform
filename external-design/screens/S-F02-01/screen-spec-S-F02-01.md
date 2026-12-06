@@ -11,7 +11,7 @@
 | Activity diagrams | AD-UC-04 (v0.2), AD-UC-05 (v0.1) |
 | Sequence diagrams | SD-UC-04, SD-UC-05 |
 | Usage flow | Hospital Staff Flow 2 "Record blood usage and planned blood demand" (`usage-flow.md` v2.3): S-F04-01 → **S-F02-01**. The decision "What to record?" is the choice of tab; the loop "More to record?" stays on this screen |
-| Mockup images | `img/s-f02-01-default.png`, `img/s-f02-01-empty.png`, `img/s-f02-01-loading.png`, `img/s-f02-01-error.png`, `img/s-f02-01-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
+| Mockup images | `img/S-F02-01-default.png`, `img/S-F02-01-empty.png`, `img/S-F02-01-loading.png`, `img/S-F02-01-error.png`, `img/S-F02-01-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
 | Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), exported at 2x (2880 px). Height grows with the content: 1035 px (default), 1298 px (empty), 1368 px (loading), 1127 px (error), 1024 px (success); the page scrolls vertically |
 | Figma frame | Not yet in Figma. Draft frames on the design canvas https://claude.ai/artifact/BF77VmyRjL3vdqqTiHCMYU (frames "S-F02-01 · Sử dụng & nhu cầu máu · 1 to 5") |
 | Version | v2.1, 04/12/2026 (changes at the end of this file; the stock count and reason list are not drawn yet) |
@@ -31,7 +31,7 @@
 
 ## 2. Mockup
 
-![S-F02-01 default](img/s-f02-01-default.png)
+![S-F02-01 default](img/S-F02-01-default.png)
 
 **Layout (all states):** sidebar on the left (brand, role group, menu for Hospital Staff); top bar (hospital name, role, Sign out); breadcrumb, title and subtitle; main card on the left of the content area with the three tabs at the top; on the right, the cards of the selected tab: "Tồn kho hiện có" and "Ghi nhận sử dụng gần đây" (usage tab), "Kế hoạch sắp tới" and "Sau khi lưu kế hoạch" (demand tab), "Số dư hiện lưu" (opening balance tab).
 
@@ -41,19 +41,19 @@
 
 | State | Tab | Numbered image | Numbers shown |
 |---|---|---|---|
-| Default | Usage | ![](img/s-f02-01-default-numbered.png) | 1–8, 12–25, 28–34, 36–38 |
-| Empty | Opening balance | ![](img/s-f02-01-empty-numbered.png) | 1–8, 74–90 |
-| Loading | Demand | ![](img/s-f02-01-loading-numbered.png) | 1–8, 10, 50–73 |
-| Error | Usage | ![](img/s-f02-01-error-numbered.png) | 1–9, 12–17, 19–22, 24–31, 33, 35–38 |
-| Success | Usage | ![](img/s-f02-01-success-numbered.png) | 1–8, 11, 28–30, 33, 36–49 |
+| Default | Usage | ![](img/S-F02-01-default-numbered.png) | 1–8, 12–25, 28–34, 36–38 |
+| Empty | Opening balance | ![](img/S-F02-01-empty-numbered.png) | 1–8, 74–90 |
+| Loading | Demand | ![](img/S-F02-01-loading-numbered.png) | 1–8, 10, 50–73 |
+| Error | Usage | ![](img/S-F02-01-error-numbered.png) | 1–9, 12–17, 19–22, 24–31, 33, 35–38 |
+| Success | Usage | ![](img/S-F02-01-success-numbered.png) | 1–8, 11, 28–30, 33, 36–49 |
 
 | State | Image | What it shows |
 |---|---|---|
-| Default (with data) | `img/s-f02-01-default.png` | Usage tab, all fields filled (O−, Hồng cầu lắng, 3 đơn vị, 21/11/2026, Đã sử dụng, reason); stock card with 2 lots and the expected FEFO deduction; Save enabled |
-| Empty | `img/s-f02-01-empty.png` | First use: no opening balance. The screen opens on the opening balance tab: notice, empty product, cut-off date and 8-row table; status "Chưa nhập số dư" |
-| Loading | `img/s-f02-01-loading.png` | Demand tab: a periodic plan (01/12/2026, [Chu kỳ], 5 bệnh nhân, 10 đơn vị mỗi kỳ, B+, Hồng cầu lắng) being saved: saving banner, fields disabled, Save with spinner |
-| Error | `img/s-f02-01-error.png` | Usage tab: quantity above the stock (8 > 6) and missing reason (FR-02-06): banner, a message under each invalid field, a notice in the stock card; values kept |
-| Success | `img/s-f02-01-success.png` | Usage tab: success banner, record summary with the lots deducted and the stock before and after; stock and recent cards updated; next-step buttons |
+| Default (with data) | `img/S-F02-01-default.png` | Usage tab, all fields filled (O−, Hồng cầu lắng, 3 đơn vị, 21/11/2026, Đã sử dụng, reason); stock card with 2 lots and the expected FEFO deduction; Save enabled |
+| Empty | `img/S-F02-01-empty.png` | First use: no opening balance. The screen opens on the opening balance tab: notice, empty product, cut-off date and 8-row table; status "Chưa nhập số dư" |
+| Loading | `img/S-F02-01-loading.png` | Demand tab: a periodic plan (01/12/2026, [Chu kỳ], 5 bệnh nhân, 10 đơn vị mỗi kỳ, B+, Hồng cầu lắng) being saved: saving banner, fields disabled, Save with spinner |
+| Error | `img/S-F02-01-error.png` | Usage tab: quantity above the stock (8 > 6) and missing reason (FR-02-06): banner, a message under each invalid field, a notice in the stock card; values kept |
+| Success | `img/S-F02-01-success.png` | Usage tab: success banner, record summary with the lots deducted and the stock before and after; stock and recent cards updated; next-step buttons |
 
 All colours, fonts and corners come from the design tokens in the UI conventions v2.0, section 6 ([ui-conventions.md](../ui-conventions.md#6-design-tokens)), except the colours listed in open question 10.
 

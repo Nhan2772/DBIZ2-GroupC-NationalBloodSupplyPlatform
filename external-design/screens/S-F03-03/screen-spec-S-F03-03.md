@@ -11,7 +11,7 @@
 | Activity diagrams | AD-UC-14 (v1.1) |
 | Sequence diagrams | SD-UC-14 (v2) |
 | Usage flow | Hospital Staff Flow 3 "Respond to a data verification request" (`usage-flow.md` v2.3): verification email from NBC → S-F04-01 (if signed out) → **S-F03-03** |
-| Mockup images | `img/s-f03-03-default.png`, `img/s-f03-03-empty.png`, `img/s-f03-03-loading.png`, `img/s-f03-03-error.png`, `img/s-f03-03-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
+| Mockup images | `img/S-F03-03-default.png`, `img/S-F03-03-empty.png`, `img/S-F03-03-loading.png`, `img/S-F03-03-error.png`, `img/S-F03-03-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
 | Frame size | 1440 px wide (desktop, UI conventions v2.0 §2.1), exported at 2x (2880 px). Height grows with the content: 1455 px (default), 1024 px (empty), 1527 px (loading), 1551 px (error), 1131 px (success); the page scrolls vertically |
 | Figma frame | Not yet in Figma. Draft frames on the design canvas https://claude.ai/artifact/BF77VmyRjL3vdqqTiHCMYU (frames "S-F03-03 · Phản hồi xác minh · 1 to 5") |
 | Version | v2.2, 04/12/2026 (changes at the end of this file) |
@@ -27,7 +27,7 @@
 
 ## 2. Mockup
 
-![S-F03-03 default](img/s-f03-03-default.png)
+![S-F03-03 default](img/S-F03-03-default.png)
 
 **Layout (all states):** sidebar on the left (brand, role group, menu for Hospital Staff); top bar (hospital name, role, Sign out); breadcrumb, title and subtitle; main card on the left of the content area (request header, flagged record, then the response form, or the response summary in the success state); on the right, the card "Yêu cầu của bệnh viện" (the hospital's verification requests, the open one highlighted) and the card "Trạng thái yêu cầu".
 
@@ -35,19 +35,19 @@
 
 | State | Numbered image | Numbers shown |
 |---|---|---|
-| Default | ![](img/s-f03-03-default-numbered.png) | 1–7, 11–27, 30–36 |
-| Empty | ![](img/s-f03-03-empty-numbered.png) | 1–7, 30, 33–36, 45–46 |
-| Loading | ![](img/s-f03-03-loading-numbered.png) | 1–7, 9, 11–27, 30–36 |
-| Error | ![](img/s-f03-03-error-numbered.png) | 1–8, 11–21, 23–24, 26–36 |
-| Success | ![](img/s-f03-03-success-numbered.png) | 1–7, 10–13, 30–44 |
+| Default | ![](img/S-F03-03-default-numbered.png) | 1–7, 11–27, 30–36 |
+| Empty | ![](img/S-F03-03-empty-numbered.png) | 1–7, 30, 33–36, 45–46 |
+| Loading | ![](img/S-F03-03-loading-numbered.png) | 1–7, 9, 11–27, 30–36 |
+| Error | ![](img/S-F03-03-error-numbered.png) | 1–8, 11–21, 23–24, 26–36 |
+| Success | ![](img/S-F03-03-success-numbered.png) | 1–7, 10–13, 30–44 |
 
 | State | Image | What it shows |
 |---|---|---|
-| Default (with data) | `img/s-f03-03-default.png` | Open request for a planned demand of 40 đơn vị O+; "Sửa dữ liệu" chosen, new value 14 and a reason; Send enabled |
-| Empty | `img/s-f03-03-empty.png` | The hospital has no verification request |
-| Loading | `img/s-f03-03-loading.png` | Sending banner, response cards and fields disabled, Send with spinner |
-| Error | `img/s-f03-03-error.png` | "Sửa dữ liệu" chosen with no new value and no reason (AD-UC-14 d2 [incomplete]): banner and a message under each missing field; the request stays Open |
-| Success | `img/s-f03-03-success.png` | Success banner, request now "Đã phản hồi", response summary, change history, next request |
+| Default (with data) | `img/S-F03-03-default.png` | Open request for a planned demand of 40 đơn vị O+; "Sửa dữ liệu" chosen, new value 14 and a reason; Send enabled |
+| Empty | `img/S-F03-03-empty.png` | The hospital has no verification request |
+| Loading | `img/S-F03-03-loading.png` | Sending banner, response cards and fields disabled, Send with spinner |
+| Error | `img/S-F03-03-error.png` | "Sửa dữ liệu" chosen with no new value and no reason (AD-UC-14 d2 [incomplete]): banner and a message under each missing field; the request stays Open |
+| Success | `img/S-F03-03-success.png` | Success banner, request now "Đã phản hồi", response summary, change history, next request |
 
 The Overdue and Responded views of a request have no image; they are described in section 4. An Overdue request appears in the list of every image.
 

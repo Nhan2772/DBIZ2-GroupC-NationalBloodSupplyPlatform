@@ -56,22 +56,22 @@ external-design/
   screen-transition.md           Navigation between screens
   ui-conventions.md             Project-wide UI conventions (English spec / Vietnamese UI)
   screens/
-    s-fxx-nn/
-      screen-spec-s-fxx-nn.md    Screen specification (see naming exceptions in section 7)
+    S-FXX-NN/
+      screen-spec-S-FXX-NN.md    Screen specification
       img/
-        s-fxx-nn-default.png
-        s-fxx-nn-default-numbered.png
-        s-fxx-nn-empty.png
-        s-fxx-nn-empty-numbered.png
-        s-fxx-nn-loading.png
-        s-fxx-nn-loading-numbered.png
-        s-fxx-nn-error.png
-        s-fxx-nn-error-numbered.png
-        s-fxx-nn-success.png
-        s-fxx-nn-success-numbered.png
+        S-FXX-NN-default.png
+        S-FXX-NN-default-numbered.png
+        S-FXX-NN-empty.png
+        S-FXX-NN-empty-numbered.png
+        S-FXX-NN-loading.png
+        S-FXX-NN-loading-numbered.png
+        S-FXX-NN-error.png
+        S-FXX-NN-error-numbered.png
+        S-FXX-NN-success.png
+        S-FXX-NN-success-numbered.png
 ```
 
-Only the image and Screen Spec **naming patterns** are illustrated above: some screens have additional states, overlays, or filenames. Inspect the actual folder and its Screen Spec before consuming it programmatically. All paths in this tree refer to existing top-level directories, **except that the `s-fxx-nn/` part is a pattern**.
+Only the image and Screen Spec **naming patterns** are illustrated above: some screens have additional states, overlays, or filenames. Inspect the actual folder and its Screen Spec before consuming it programmatically. All paths in this tree refer to existing top-level directories, **except that the `S-FXX-NN/` part is a pattern**.
 
 ## 3. Which file owns which fact
 
@@ -142,7 +142,7 @@ Stakeholder requirement (StR)
 
 **Add or revise a use case.** Update the Use Case Diagram and W0 inventory, then W1 (when functionality changes), corresponding SD/AD, Activity Index, Usage Flow, Screen List and Screen Transition as needed. A diagram existing by filename does not guarantee it is up to date.
 
-**Add or revise a screen.** Verify that its Screen ID exists in the Screen List and its routes exist in Screen Transition. Write the Screen Spec against W0/W1, relevant AD/SD, Usage Flow and UI Conventions. Match elements and states to the PNGs (including numbered exports). Use the canonical [`S-F01-01` Screen Spec](external-design/screens/s-f01-01/screen-spec-s-f01-01.md) as a *format reference*, not as a source of requirements for other use cases.
+**Add or revise a screen.** Verify that its Screen ID exists in the Screen List and its routes exist in Screen Transition. Write the Screen Spec against W0/W1, relevant AD/SD, Usage Flow and UI Conventions. Match elements and states to the PNGs (including numbered exports). Use the canonical [`S-F01-01` Screen Spec](external-design/screens/S-F01-01/screen-spec-S-F01-01.md) as a *format reference*, not as a source of requirements for other use cases.
 
 **Build a screen in DBIZ3.** Read its Screen Spec → linked FRs (W1) → linked BRs (W0) → AD/SD → UI Conventions → relevant role/route definitions. Implement the described states and server-verified outcomes. Do not infer receipt from dispatch, a successful data load from a successful transaction, or data permissions from visual hiding alone.
 
@@ -176,7 +176,7 @@ This section is an **audit snapshot of `main`**, updated on 4 December 2026 for 
 | Activity diagrams | `activity-index.md` and **10 `AD-UC-xx.md` files** | Present. The Activity Index findings, priorities (initial and effective) and object states were brought in line with W0/W1/W4 on 2026-12-04. |
 | External design | `usage-flow.md`, `screen-list.md`, `screen-transition.md`, `ui-conventions.md` | Present; Screen List declares **12 screens** (`S-F03-01` withdrawn on 21/11/2026 and merged into `S-F02-01`). Updated 04/12/2026. |
 | Screen Specs | **12 screen folders** with Screen Specs and `img/` | One spec for each of the 12 screens; `S-F03-01` is withdrawn, so no folder is expected. Existing screens may be drafts and require final review. |
-| Screen Spec filenames | `s-f03-03/screen-spec-s-f03-03-2.md` | This name **differs from** the canonical `screen-spec-s-fxx-nn.md` pattern; resolve references before renaming. (`s-f02-02/screen-spec-s-f02-02.md` now follows the pattern.) |
+| Screen Spec filenames | `screens/S-FXX-NN/screen-spec-S-FXX-NN.md` | All 12 screen folders, specs and images use the uppercase Screen ID (renamed 06/12/2026). |
 | Development | No app source code / automated test suite at repository root | This is a **design handover**, not a working deployable application. |
 
 **Other consistency checkpoints:** the current Screen List marks `S-F03-02` as `Must`, while the associated W4 FR-03-02/FR-03-03 effective priorities are `Should`; the discrepancy should be reviewed in the *owning* sources. Do not silently upgrade an FR’s priority to match a screen. The original root README also linked several old paths (for example `function-list/w1-function-list-2.md` and nested `external-design/usage-flow/`); this replacement README uses the actual paths on `main`.
@@ -185,19 +185,19 @@ This section is an **audit snapshot of `main`**, updated on 4 December 2026 for 
 
 | Screen | Screen Spec on `main` | Notes |
 |---|---|---|
-| `S-F04-01` | [Sign in](external-design/screens/s-f04-01/screen-spec-s-f04-01.md) | Shared login |
-| `S-F01-01` | [Blood request form](external-design/screens/s-f01-01/screen-spec-s-f01-01.md) | Formatting baseline |
-| `S-F01-02` | [Shipment details and receipt](external-design/screens/s-f01-02/screen-spec-s-f01-02.md) | Hospital Staff |
-| `S-F01-03` | [Request queue](external-design/screens/s-f01-03/screen-spec-s-f01-03.md) | NBC Dept |
-| `S-F01-04` | [Order review and dispatch](external-design/screens/s-f01-04/screen-spec-s-f01-04.md) | NBC Dept |
-| `S-F02-01` | [Blood usage record](external-design/screens/s-f02-01/screen-spec-s-f02-01.md) | Hospital Staff |
-| `S-F02-02` | [Inventory dashboard](external-design/screens/s-f02-02/screen-spec-s-f02-02.md) | Three roles |
-| `S-F02-03` | [Near-expiry units](external-design/screens/s-f02-03/screen-spec-s-f02-03.md) | NBC Dept |
+| `S-F04-01` | [Sign in](external-design/screens/S-F04-01/screen-spec-S-F04-01.md) | Shared login |
+| `S-F01-01` | [Blood request form](external-design/screens/S-F01-01/screen-spec-S-F01-01.md) | Formatting baseline |
+| `S-F01-02` | [Shipment details and receipt](external-design/screens/S-F01-02/screen-spec-S-F01-02.md) | Hospital Staff |
+| `S-F01-03` | [Request queue](external-design/screens/S-F01-03/screen-spec-S-F01-03.md) | NBC Dept |
+| `S-F01-04` | [Order review and dispatch](external-design/screens/S-F01-04/screen-spec-S-F01-04.md) | NBC Dept |
+| `S-F02-01` | [Blood usage record](external-design/screens/S-F02-01/screen-spec-S-F02-01.md) | Hospital Staff |
+| `S-F02-02` | [Inventory dashboard](external-design/screens/S-F02-02/screen-spec-S-F02-02.md) | Three roles |
+| `S-F02-03` | [Near-expiry units](external-design/screens/S-F02-03/screen-spec-S-F02-03.md) | NBC Dept |
 | `S-F03-01` | **Withdrawn** | Merged into `S-F02-01` (tab "Nhu cầu theo kế hoạch"); do not create a spec |
 | `S-F03-02` | [Demand data review](external-design/screens/S-F03-02/screen-spec-S-F03-02.md) | NBC Forecasting Analyst |
-| `S-F03-03` | [Verification response](external-design/screens/s-f03-03/screen-spec-s-f03-03-2.md) | Nonstandard filename |
+| `S-F03-03` | [Verification response](external-design/screens/S-F03-03/screen-spec-S-F03-03.md) | Hospital Staff |
 | `S-F03-04` | [Forecast review and approval](external-design/screens/S-F03-04/screen-spec-S-F03-04.md) | NBC Forecasting Analyst |
-| `S-F03-05` | [Published forecast](external-design/screens/s-f03-05/screen-spec-s-f03-05.md) | NBC Operations |
+| `S-F03-05` | [Published forecast](external-design/screens/S-F03-05/screen-spec-S-F03-05.md) | NBC Operations |
 
 ## 8. Reading order for people
 
@@ -217,6 +217,6 @@ This section is an **audit snapshot of `main`**, updated on 4 December 2026 for 
 | 12 | Process design | [Activity Index](activity/activity-index.md) and [ADs](activity/) | Key decisions, branches and business states; check the index caveat in §7 |
 | 13 | User journeys | [Usage Flow](external-design/usage-flow.md) | User work by actor and cross-role handoffs |
 | 14 | External design | [Screen List](external-design/screen-list.md), [Screen Transition](external-design/screen-transition.md), [UI Conventions](external-design/ui-conventions.md) | Screen inventory, navigation and project-wide design rules |
-| 15 | Individual screens | [Screen Specs](external-design/screens/), beginning with [S-F01-01](external-design/screens/s-f01-01/screen-spec-s-f01-01.md) | Data, elements, states, actions and annotated wireframes |
+| 15 | Individual screens | [Screen Specs](external-design/screens/), beginning with [S-F01-01](external-design/screens/S-F01-01/screen-spec-S-F01-01.md) | Data, elements, states, actions and annotated wireframes |
 
 **Before DBIZ3 implementation:** resolve the documented cross-file conflicts and blocking Open Questions in their owning documents, then establish the implementation backlog from W5 + W4. A Markdown file or a PNG being present does **not** mean the related functionality has been approved, built, or tested.

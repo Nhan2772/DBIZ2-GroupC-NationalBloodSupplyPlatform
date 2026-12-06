@@ -12,7 +12,7 @@
 | Usage Flow | NBC Forecasting Analyst Flow 1, [`usage-flow.md`](../../usage-flow.md) |
 | Frame size | **1440 × 1024 px**, desktop, 1× (no mobile mockup) |
 | Mockup images | `img/S-F03-02-{default,empty,loading,error,success}.png`, the two Default variants `img/S-F03-02-{responded,waiting}.png`, and each corresponding `-numbered.png` (14 PNG). HTML sources of the two variants: `src/S-F03-02-{responded,waiting}.html` (1440 × 1024, Inter, UI conventions §6 tokens) |
-| Design reference | **Canonical screen `external-design/screens/s-f01-01`** (same outer layout); project UI Conventions v2.0 |
+| Design reference | **Canonical screen `external-design/screens/S-F01-01`** (same outer layout); project UI Conventions v2.0 |
 | Version | v3.2 · 02/12/2026 (changes at the end of this file) |
 | Status | Draft — pending group review |
 

@@ -10,7 +10,7 @@
 | Activity diagrams | AD-UC-10 not drawn yet ("later", usage-flow v2.3, Dept Flow 2 step 3); behaviour taken from SD-UC-10 |
 | Mockup images | 6 frames, each with a numbered version (section 2): 5 states + Error (permission denied) |
 | Frame width | 1440px (desktop frame 1440 × 1024, exported at 1x) |
-| Figma frame | [NBSP – S-F02-03 Đơn vị máu gần hết hạn (wireframe v1.3)](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv). The 6 frames and their numbered versions are created in this file by running `external-design/figma-scripts/s-f02-03-wireframes.scripter.js` (Figma MCP monthly limit reached on 29/11/2026). Frame name = PNG file name. |
+| Figma frame | [NBSP – S-F02-03 Đơn vị máu gần hết hạn (wireframe v1.3)](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv). The 6 frames and their numbered versions are created in this file by running `external-design/figma-scripts/S-F02-03-wireframes.scripter.js` (Figma MCP monthly limit reached on 29/11/2026). Frame name = PNG file name. |
 | Status | Reviewed draft (v1.3, 29/11/2026, wireframe script for Figma added; PNGs in `img/` to be re-exported, see section 10; open questions in section 11) |
 ## 1. Purpose
 
@@ -22,18 +22,18 @@
 
 ## 2. Mockup
 
-<a href="img/s-f02-03-default.png"><img src="img/s-f02-03-default.png" width="900" alt="S-F02-03 default"></a>
+<a href="img/S-F02-03-default.png"><img src="img/S-F02-03-default.png" width="900" alt="S-F02-03 default"></a>
 
 **Layout:** same NBSP outer shell as S-F01-01: left role-scoped sidebar, NBSP identity, account + sign-out top bar, breadcrumb, Vietnamese heading and subtitle, two white task/support cards. Business contents are intentionally screen-specific. **No HuyếtMạch rebrand, analytics KPI strip, invented global search, avatar card or extra Screen ID.** The numbers on the blue circles map directly to the Element Inventory below; each badge sits to the left of its element (inside the top-right corner for the sidebar and the two cards). The frames contain synthetic display values only. Click an image to open it at full size; the **Figma** link opens the file (frame name = file name).
 
 | State | Original image | Numbered image | Element numbers shown |
 |---|---|---|---|
-| **Default**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/s-f02-03-default.png"><img src="img/s-f02-03-default.png" width="430" alt="s-f02-03 default"></a> | <a href="img/s-f02-03-default-numbered.png"><img src="img/s-f02-03-default-numbered.png" width="430" alt="s-f02-03 default numbered"></a> | <sub>1–19</sub> |
-| **Empty**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/s-f02-03-empty.png"><img src="img/s-f02-03-empty.png" width="430" alt="s-f02-03 empty"></a> | <a href="img/s-f02-03-empty-numbered.png"><img src="img/s-f02-03-empty-numbered.png" width="430" alt="s-f02-03 empty numbered"></a> | <sub>1–11, 17–19, 24</sub> |
-| **Loading**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/s-f02-03-loading.png"><img src="img/s-f02-03-loading.png" width="430" alt="s-f02-03 loading"></a> | <a href="img/s-f02-03-loading-numbered.png"><img src="img/s-f02-03-loading-numbered.png" width="430" alt="s-f02-03 loading numbered"></a> | <sub>1–11, 17–19, 22, 26</sub> |
-| **Error (query failed)**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/s-f02-03-error.png"><img src="img/s-f02-03-error.png" width="430" alt="s-f02-03 error"></a> | <a href="img/s-f02-03-error-numbered.png"><img src="img/s-f02-03-error-numbered.png" width="430" alt="s-f02-03 error numbered"></a> | <sub>1–11, 18, 19, 23–25</sub> |
-| **Error (permission denied)**<br><sub>Hospital Staff</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/s-f02-03-error-denied.png"><img src="img/s-f02-03-error-denied.png" width="430" alt="s-f02-03 error-denied"></a> | <a href="img/s-f02-03-error-denied-numbered.png"><img src="img/s-f02-03-error-denied-numbered.png" width="430" alt="s-f02-03 error-denied numbered"></a> | <sub>1–10, 18, 19, 23, 24</sub> |
-| **Success**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/s-f02-03-success.png"><img src="img/s-f02-03-success.png" width="430" alt="s-f02-03 success"></a> | <a href="img/s-f02-03-success-numbered.png"><img src="img/s-f02-03-success-numbered.png" width="430" alt="s-f02-03 success numbered"></a> | <sub>1–19, 27</sub> |
+| **Default**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/S-F02-03-default.png"><img src="img/S-F02-03-default.png" width="430" alt="S-F02-03 default"></a> | <a href="img/S-F02-03-default-numbered.png"><img src="img/S-F02-03-default-numbered.png" width="430" alt="S-F02-03 default numbered"></a> | <sub>1–19</sub> |
+| **Empty**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/S-F02-03-empty.png"><img src="img/S-F02-03-empty.png" width="430" alt="S-F02-03 empty"></a> | <a href="img/S-F02-03-empty-numbered.png"><img src="img/S-F02-03-empty-numbered.png" width="430" alt="S-F02-03 empty numbered"></a> | <sub>1–11, 17–19, 24</sub> |
+| **Loading**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/S-F02-03-loading.png"><img src="img/S-F02-03-loading.png" width="430" alt="S-F02-03 loading"></a> | <a href="img/S-F02-03-loading-numbered.png"><img src="img/S-F02-03-loading-numbered.png" width="430" alt="S-F02-03 loading numbered"></a> | <sub>1–11, 17–19, 22, 26</sub> |
+| **Error (query failed)**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/S-F02-03-error.png"><img src="img/S-F02-03-error.png" width="430" alt="S-F02-03 error"></a> | <a href="img/S-F02-03-error-numbered.png"><img src="img/S-F02-03-error-numbered.png" width="430" alt="S-F02-03 error numbered"></a> | <sub>1–11, 18, 19, 23–25</sub> |
+| **Error (permission denied)**<br><sub>Hospital Staff</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/S-F02-03-error-denied.png"><img src="img/S-F02-03-error-denied.png" width="430" alt="S-F02-03 error-denied"></a> | <a href="img/S-F02-03-error-denied-numbered.png"><img src="img/S-F02-03-error-denied-numbered.png" width="430" alt="S-F02-03 error-denied numbered"></a> | <sub>1–10, 18, 19, 23, 24</sub> |
+| **Success**<br><sub>Dept</sub><br><sub>[Figma](https://www.figma.com/design/YV3wwLWVScG8wc0t8BTpmv)</sub> | <a href="img/S-F02-03-success.png"><img src="img/S-F02-03-success.png" width="430" alt="S-F02-03 success"></a> | <a href="img/S-F02-03-success-numbered.png"><img src="img/S-F02-03-success-numbered.png" width="430" alt="S-F02-03 success numbered"></a> | <sub>1–19, 27</sub> |
 
 **State intent:** **Default** — available NBC blood units within the configured near-expiry window, earliest expiry first · **Empty** — successful query with no eligible units in the configured range · **Loading** — query/filter/days calculation pending; skeleton list · **Error** — no reliable list because the query failed; do not show zero · **Success** — successful re-query of the list, with days recalculated and no unit status changed · **Error (permission denied)** — a Hospital Staff or NBC Operations user reaches the screen by URL; no unit data, return to S-F02-02.
 
@@ -132,7 +132,7 @@
 
 | Prior source issue | Resolution |
 |---|---|
-| GitHub `s-f02-03` used filename **`screen-specs-s-f02-03.md`** (plural), not the canonical Screen List path | This package uses **`screen-spec-s-f02-03.md`** and correct `img/...` links. On GitHub **rename/delete the old plural file** to avoid two competing specs. |
+| GitHub `s-f02-03` used filename **`screen-specs-s-f02-03.md`** (plural), not the canonical Screen List path | This package uses **`screen-spec-S-F02-03.md`** and correct `img/...` links. On GitHub **rename/delete the old plural file** to avoid two competing specs. |
 | Previous version linked images via `../img` even though the source spec lives alongside `img/` | Corrected all images to `img/...`. |
 | Old mockups had varied heights and 2× 2880-width exports | Unified 5× normal and 5× numbered **1440 × 1024 px** screenshots, preserving desktop visual shell. |
 | Old spec said canonical S-F01-01 unavailable | Reopened S-F01-01 and matched NBSP shell directly; no Hospital-specific business functions copied. |
@@ -140,9 +140,9 @@
 
 ## 10. Changes in v1.3 (29/11/2026)
 
-- Wireframes rewritten as a Figma script (`external-design/figma-scripts/s-f02-03-wireframes.scripter.js`) that draws the 6 frames and their numbered versions as editable layers, straight from sections 3 and 4. The 6th frame, Error (permission denied), now has its own image files and a row in section 4.
+- Wireframes rewritten as a Figma script (`external-design/figma-scripts/S-F02-03-wireframes.scripter.js`) that draws the 6 frames and their numbered versions as editable layers, straight from sections 3 and 4. The 6th frame, Error (permission denied), now has its own image files and a row in section 4.
 - Section 2 is one table with four columns (State, Original image, Numbered image, Element numbers shown); images are larger and open at full size on click; element numbers are listed in ascending order and match the badges placed by the script.
-- **To do:** run the script in the Figma file, export the 12 frames as PNG 1x into `img/` (frame name = file name). Until then the old v1.2 images are shown and `s-f02-03-error-denied*.png` is missing.
+- **To do:** run the script in the Figma file, export the 12 frames as PNG 1x into `img/` (frame name = file name). Until then the old v1.2 images are shown and `S-F02-03-error-denied*.png` is missing.
 
 ## 11. Open questions
 
