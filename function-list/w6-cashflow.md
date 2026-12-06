@@ -1,21 +1,5 @@
 # W6 Financial Appraisal: Cash Flow, NPV, IRR and Payback
 
-> DBIZ2 Group C. v4 (06/12/2026). Mirror of the sheet `W6_Financial_Appraisal` in `W6_Financial_Appraisal_v4.xlsx` (sheets `W2_Rollup`, `W5_Handover`, `W6_Financial_Appraisal`; every figure is a formula). **Provisional:** costs trace to W2/W5 v3, but the benefit drivers and the one-time onboarding cost are placeholders (9 yellow cells). Do not present NPV or IRR as observed results (README); read the break-even and sensitivity tables (section 4).
-
-## What changed from the previous W6
-
-| Topic | Previous W6 | v4 | Source |
-|---|---|---|---|
-| Scenario costs | Sheet: 46.500.000 / 60.920.000 / 77.580.000 VND (a roll-up in no repository version); markdown: v3 costs with v1 benefits | 47.460.000 / 63.300.000 / 79.460.000 VND, 170.2 / 229.0 / 287.2 p-h, computed from the 55 L3 rows | W2 v3, W5 v3 (04/12/2026) |
-| Effective priorities | Per-feature hours of an older W4 (FR-01-09 Could, FR-03-01 Must) | FR-01-09 Should; FR-02-03, FR-02-04, FR-03-01, FR-03-04, FR-04-04, FR-04-05 Could | W4 v3 |
-| Benefit coverage rule | Share of the whole feature's effort in scope | Share of the effort of the L2 functions that drive each benefit (section 1.6) | Review 06/12/2026 |
-| Wastage benefit (D2) | 39–66 % credited in Pessimistic and Base | 0 % until the near-expiry list FR-02-03 (Could) is built | W4 v3; FR-02-03 |
-| One-time cost | 0 | Onboarding (W5 question 7) and personal-data compliance documents (ADR-008), placeholders | W5 §4–§5; ADR-008 |
-| Volumes | Unspecified product | Red blood cells only | BR-01; W5 questions 5, 13 |
-| Running cost note | Hosting, support, maintenance | Also the email-service subscription; to check against the hosting quote | ADR-006, ADR-008; Architecture point 10 |
-| Decision signal | ACCEPT | ACCEPT (provisional) while placeholders remain | W5 §5; README |
-| Sensitivity and self-check | Announced, not in the export | Sections 4 and 5 present; all checks OK | — |
-
 ## 1. Assumptions
 
 ### 1.1 General
