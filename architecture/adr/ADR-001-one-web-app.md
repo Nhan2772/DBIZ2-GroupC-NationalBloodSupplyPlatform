@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-19 (architecture v1) |
-| Last revision | r2, 2026-11-29 (alternatives added; no change to the decision) |
+| Date | 19/11/2026 (architecture v1) |
+| Last revision | r2, 29/11/2026 (alternatives added; no change to the decision) |
 | Related | [ADR-002](ADR-002-identity-provider.md), [ADR-010](ADR-010-module-ownership.md); NFR-09 |
 
 ## Context
@@ -46,5 +46,5 @@ release.
 
 | Rev | Date | Change |
 |---|---|---|
-| r1 | 2026-11-19 | Decision accepted (architecture v1). |
-| r2 | 2026-11-29 | Alternatives added; consequence on W0 Table 3 marked as still open. Decision unchanged. |
+| r1 | 19/11/2026 | Decision accepted (architecture v1). |
+| r2 | 29/11/2026 | Alternatives added; consequence on W0 Table 3 marked as still open. Decision unchanged. |

@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Status | **Proposed** |
-| Date | 2026-11-29 (architecture v3) |
-| Last revision | r2, 2026-12-04 (reservation cases removed; outage recorded with existing functions) |
+| Date | 29/11/2026 (architecture v3) |
+| Last revision | r2, 04/12/2026 (reservation cases removed; outage recorded with existing functions) |
 | Related | [ADR-003](ADR-003-bms-integration.md), [ADR-006](ADR-006-notifications.md); StR-10, SyR-04; FR-01-03, FR-01-08, FR-01-09, FR-02-07 |
 
 ## Context
@@ -56,5 +56,5 @@ The request history then shows the outage in the note, and the hospital inventor
 
 | Rev | Date | Change |
 |---|---|---|
-| r1 | 2026-11-29 | **Proposed** in architecture v3: idempotent reservation, unknown result, reconciliation job, manual dispatch record (FR-01-10). |
-| r2 | 2026-12-04 | **Proposed:** reservation cases removed (ADR-003 r3, NBSP reads only); manual dispatch record replaced by Not approved "Other" and a hospital stock count; reconciliation job withdrawn from ADR-004. |
+| r1 | 29/11/2026 | **Proposed** in architecture v3: idempotent reservation, unknown result, reconciliation job, manual dispatch record (FR-01-10). |
+| r2 | 04/12/2026 | **Proposed:** reservation cases removed (ADR-003 r3, NBSP reads only); manual dispatch record replaced by Not approved "Other" and a hospital stock count; reconciliation job withdrawn from ADR-004. |

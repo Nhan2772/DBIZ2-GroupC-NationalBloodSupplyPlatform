@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-19 (architecture v1) |
-| Last revision | r2, 2026-11-29 (alternatives added; module list updated; details in ADR-010) |
+| Date | 19/11/2026 (architecture v1) |
+| Last revision | r2, 29/11/2026 (alternatives added; module list updated; details in ADR-010) |
 | Related | [ADR-005](ADR-005-forecast-model-outside.md), [ADR-010](ADR-010-module-ownership.md); NFR-08 |
 
 ## Context
@@ -48,5 +48,5 @@ talk to each other only through their module interfaces.
 
 | Rev | Date | Change |
 |---|---|---|
-| r1 | 2026-11-19 | Decision accepted. |
-| r2 | 2026-11-29 | Alternatives added; Access and Audit module and schema-per-module named, with details in ADR-010. Decision unchanged. |
+| r1 | 19/11/2026 | Decision accepted. |
+| r2 | 29/11/2026 | Alternatives added; Access and Audit module and schema-per-module named, with details in ADR-010. Decision unchanged. |

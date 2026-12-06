@@ -108,5 +108,5 @@ One sequence diagram per use case, at analysis level: the lifelines are the elem
 | UC-14 Respond to Data Verification Request | [SD-UC-14](SD-UC-14.md) | Done (v2 02/12: input check, one result notification; aligned with AD-UC-14 v1.1) |
 | UC-15 Review and Approve Blood Forecast | [SD-UC-15](SD-UC-15.md) | Done (v2.2 02/12: trigger = period Finalised by FR-03-08, early or at cut-off) |
 | UC-16 View Validated Blood Forecast | [SD-UC-16](SD-UC-16.md) | Done |
-| UC-17 Synchronise NBC Inventory | [SD-UC-17](SD-UC-17.md) | Done (new use case, approved 2026-11-01) |
+| UC-17 Synchronise NBC Inventory | [SD-UC-17](SD-UC-17.md) | Done (new use case, approved 01/11/2026) |
 

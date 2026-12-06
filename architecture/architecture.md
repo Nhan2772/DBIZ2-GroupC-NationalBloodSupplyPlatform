@@ -8,11 +8,11 @@ functional design, physical design, three layers. Decisions are recorded as ADRs
 
 | Field | Value |
 |---|---|
-| Version | v4 (2026-12-04) |
+| Version | v4 (04/12/2026) |
 | Inputs | [CVCA](../context/cvca.md) (stakeholder requirements), [Context Diagram v4.2](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case-diagram.md) |
 | Checked against | [W0 Scope](../function-list/w0-scope.md), [W1 Function List](../function-list/w1-function-list.md), [Screen List](../external-design/screen-list.md), [UI Conventions](../external-design/ui-conventions.md), sequence diagrams `SD-UC-01` to `SD-UC-17` |
 | Scope | NBC (National Blood Center) and its 180+ receiving hospitals. Provincial blood units and lower-tier hospitals are future scope (Module 3). |
-| Status of v4 | v4 aligns the architecture with the frozen use cases, sequence diagrams and activity diagrams (review of 2026-12-04): NBSP only reads the Blood Management Software. Items still marked **Proposed** (ADR amendments, NFR targets) become binding only when the team accepts them (section 6, point 15). |
+| Status of v4 | v4 aligns the architecture with the frozen use cases, sequence diagrams and activity diagrams (review of 04/12/2026): NBSP only reads the Blood Management Software. Items still marked **Proposed** (ADR amendments, NFR targets) become binding only when the team accepts them (section 6, point 15). |
 
 **Numbering.** Functions in section 3 use `SF-nn` (system function). `F-01` to `F-04` always mean
 the four business features of W0 Table 2, and `FR-xx-yy` the L2 functions of W1.
@@ -30,7 +30,7 @@ Derived from the value flows of the CVCA and the data flows of the Context Diagr
 | StR-05 | NBC staff need a network-wide view of inventory and alerts when stock is low or near expiry. | NBC Dept and NBC Operations | Context: inventory dashboard, near-expiry units, below-threshold alerts |
 | StR-06 | NBC needs the platform to work with its existing Blood Management Software, without entering stock twice. The BMS stays the source of record: NBSP reads it and never writes to it. | NBC | CVCA: API sync with BMS; Context: scheduled API sync, available units read at dispatch; Use Case Diagram note on UC-08 |
 | StR-07 | Only authorised staff of a hospital or NBC may see or change data, and only within their role. | NBC, Hospitals, MoH | Health data handled by a public service under MoH/NIHBT direction |
-| StR-09 | (1) Personal data in NBSP, which is limited to user accounts because NBSP stores no patient data (BR-11), must be protected as the law requires. (2) NBC wants every decision that changes forecast input or output to be traceable to a person; this is an NBC requirement, not a legal duty. | NBC, Hospitals, MoH | (1) Law on Personal Data Protection No. 91/2025/QH15 and Decree 356/2025/ND-CP (in force from 2026-01-01; Decree 356 replaces Decree 13/2023/ND-CP). (2) W1 FR-03-03, FR-03-04, FR-03-06 (who and when), FR-04-04 (full history, Could) |
+| StR-09 | (1) Personal data in NBSP, which is limited to user accounts because NBSP stores no patient data (BR-11), must be protected as the law requires. (2) NBC wants every decision that changes forecast input or output to be traceable to a person; this is an NBC requirement, not a legal duty. | NBC, Hospitals, MoH | (1) Law on Personal Data Protection No. 91/2025/QH15 and Decree 356/2025/ND-CP (in force from 01/01/2026; Decree 356 replaces Decree 13/2023/ND-CP). (2) W1 FR-03-03, FR-03-04, FR-03-06 (who and when), FR-04-04 (full history, Could) |
 | StR-10 | A hospital must still get blood for an **Emergency** request when NBSP or the BMS is not available. | 180+ Hospitals, NBC | W0 BR-01 urgency "Emergency"; ADR-003 (dispatch is blocked when the BMS is down) |
 
 
@@ -204,13 +204,13 @@ frozen (section 6, point 12).
 |---|---|---|
 | [ADR-001](adr/ADR-001-one-web-app.md) | One responsive web app with a Hospital workspace and an NBC workspace, no native app | Accepted |
 | [ADR-002](adr/ADR-002-identity-provider.md) | Release 1: NBSP signs users in itself; accounts created by an NBSP administrator; external identity provider later | Accepted (amended); r3 amendment Proposed |
-| [ADR-003](adr/ADR-003-bms-integration.md) | One BMS adapter, read only: periodic sync for stock, direct read of available units at dispatch; NBSP never writes to the BMS | Accepted (r3 2026-12-04) |
-| [ADR-004](adr/ADR-004-scheduler.md) | A Scheduler for timed jobs: sync (with the threshold check), cut-off, draft forecast, Overdue check, review reminder | Accepted (r2 accepted 2026-12-04) |
+| [ADR-003](adr/ADR-003-bms-integration.md) | One BMS adapter, read only: periodic sync for stock, direct read of available units at dispatch; NBSP never writes to the BMS | Accepted (r3 04/12/2026) |
+| [ADR-004](adr/ADR-004-scheduler.md) | A Scheduler for timed jobs: sync (with the threshold check), cut-off, draft forecast, Overdue check, review reminder | Accepted (r2 accepted 04/12/2026) |
 | [ADR-005](adr/ADR-005-forecast-model-outside.md) | Model built and retrained outside NBSP; NBSP runs a versioned package as a batch job in its own runtime | Accepted; r2 amendment Proposed |
 | [ADR-006](adr/ADR-006-notifications.md) | Notifications by email through an external email service, with in-app entry points; no notification centre | Accepted; r2 clarification Proposed |
 | [ADR-007](adr/ADR-007-modular-monolith.md) | Business layer as one deployable with separate modules and one database | Accepted |
 | [ADR-008](adr/ADR-008-hosting-data-protection.md) | Host NBSP in a data centre in Viet Nam with encryption, backups and access logging | Proposed |
-| [ADR-009](adr/ADR-009-bms-failure-emergency-fallback.md) | Emergency requests during a BMS or NBSP outage: manual procedure, then recorded with existing functions (no reservation to reconcile) | Proposed (r2 2026-12-04) |
+| [ADR-009](adr/ADR-009-bms-failure-emergency-fallback.md) | Emergency requests during a BMS or NBSP outage: manual procedure, then recorded with existing functions (no reservation to reconcile) | Proposed (r2 04/12/2026) |
 | [ADR-010](adr/ADR-010-module-ownership.md) | Access and Audit module; Inventory service owns hospital inventory; one transaction for cross-module writes | Proposed |
 
 Every ADR now lists the alternatives that were considered and keeps a revision history.
@@ -222,28 +222,28 @@ visible.
 
 | # | Input | Finding | Handling | Status |
 |---|---|---|---|---|
-| 1 | CVCA | NBC reports performance results to NIHBT, but no use case produces reports. | StR-08 withdrawn on 2026-11-29. "Reports to MoH/NIHBT" recorded as Won't-have in W0 Table 3 (2026-12-04); the data stays in the NBSP database for a later release. | Closed |
+| 1 | CVCA | NBC reports performance results to NIHBT, but no use case produces reports. | StR-08 withdrawn on 29/11/2026. "Reports to MoH/NIHBT" recorded as Won't-have in W0 Table 3 (04/12/2026); the data stays in the NBSP database for a later release. | Closed |
 | 2 | CVCA | Donors, NIHBT, Viettel and VNPT exchange donor, campaign and HIS/LIS data with NBC, but no use case uses it. | Out of scope for release 1: the BMS stays the source for donation (W0 Table 3, row 1); forecasting uses accepted demand data and NBC allocation history (FR-03-05). No second adapter. | Closed |
 | 3 | Context Diagram | Thresholds need a configuration path. | Set by the NBSP administrator at deployment (W0 Table 3, UI Conventions OQ-07); Context v4.1 has no "configure threshold" flow. | Closed |
 | 4 | Context Diagram | Which alerts hospitals receive. | Hospitals get verification requests only; no dispatch message, no low-stock alerts (ADR-006, W0 Table 3). | Closed |
 | 5 | Context / Use Case Diagram | "Real-time" versus "periodically synced" inventory. | ADR-003; Context v4.1 already says "scheduled API sync". | Closed |
 | 6 | Use Case Diagram | Stray "Hospital" actor and loose line to UC-09 in the old drawing. | The Mermaid diagram links Hospital Staff to UC-09 and has no stray actor. Fix any exported drawing the same way. | Closed |
 | 7 | Use Case Diagram | Draft forecast comes from a background job that is not a use case. | Scheduler (ADR-004). | Closed |
-| 8 | W1 | Account administration, password reset, configuration values (SyR-17) and manual dispatch record (SyR-18) have no FR or estimate. | Recorded as Won't-have in W0 Table 3 (2026-12-04): accounts and configuration through an administrator script with no NBSP screen, costed in W1 FR-04-02-BE (M, 8 h); a dispatch made during an outage is recorded with existing functions (Not approved "Other" and a hospital stock count, ADR-009 r2). SyR-18 and SF-19 withdrawn. W2 to W6 recalculated (W2 v3). | Closed |
-| 9 | Context Diagram | ADR-006 names an external Email service, but Context v4.1 shows only the BMS. | Added in Context Diagram v4.2 (2026-12-04). | Closed |
-| 10 | W1, W6 | ADR-006 promises email INT work and a running cost; W1 has no email INT row and W6 has only the general 12 % running cost. | W1 row FR-03-06-INT (Must, S, 4 h) carries the email integration used by every notice; the subscription sits inside the 12 % running cost of W6 (2026-12-04). | Closed |
+| 8 | W1 | Account administration, password reset, configuration values (SyR-17) and manual dispatch record (SyR-18) have no FR or estimate. | Recorded as Won't-have in W0 Table 3 (04/12/2026): accounts and configuration through an administrator script with no NBSP screen, costed in W1 FR-04-02-BE (M, 8 h); a dispatch made during an outage is recorded with existing functions (Not approved "Other" and a hospital stock count, ADR-009 r2). SyR-18 and SF-19 withdrawn. W2 to W6 recalculated (W2 v3). | Closed |
+| 9 | Context Diagram | ADR-006 names an external Email service, but Context v4.1 shows only the BMS. | Added in Context Diagram v4.2 (04/12/2026). | Closed |
+| 10 | W1, W6 | ADR-006 promises email INT work and a running cost; W1 has no email INT row and W6 has only the general 12 % running cost. | W1 row FR-03-06-INT (Must, S, 4 h) carries the email integration used by every notice; the subscription sits inside the 12 % running cost of W6 (04/12/2026). | Closed |
 | 11 | W0 | ADR-001 asks for "Native mobile app" as Won't-have; W0 Table 3 has no such row, and the row "Regenerating a rejected forecast item" appears twice. | W0 Table 3 has the native-app row and no duplicate. | Closed |
-| 12 | Use Case Diagram, SDs | `use-case-diagram.md` says SD lifelines are the elements of the physical design, but every SD uses one "NBSP Backend" lifeline. | The SDs are frozen. Section 4 states that the "NBSP Backend" lifeline stands for the business-layer elements and that the allocation table gives the module calls (2026-12-04). | Closed |
-| 13 | README | README says the `adr/` directory does not exist, and its numbering caution refers to the old `F-xx` functions. | README updated (2026-12-04). | Closed |
+| 12 | Use Case Diagram, SDs | `use-case-diagram.md` says SD lifelines are the elements of the physical design, but every SD uses one "NBSP Backend" lifeline. | The SDs are frozen. Section 4 states that the "NBSP Backend" lifeline stands for the business-layer elements and that the allocation table gives the module calls (04/12/2026). | Closed |
+| 13 | README | README says the `adr/` directory does not exist, and its numbering caution refers to the old `F-xx` functions. | README updated (04/12/2026). | Closed |
 | 14 | Section 2.2 | NFR targets are proposed, not agreed with NBC. | Confirm or change each Proposed value; add the agreed ones to W1 as NC rows where they need work. | Open |
-| 15 | Section 5 | ADR-008, ADR-009, ADR-010 and the r2/r3 amendments are Proposed. | ADR-003 r3 and ADR-004 r2 accepted on 2026-12-04. ADR-002 r3, ADR-005 r2, ADR-006 r2, ADR-008, ADR-009 r2 and ADR-010 still need a team decision. | Open |
+| 15 | Section 5 | ADR-008, ADR-009, ADR-010 and the r2/r3 amendments are Proposed. | ADR-003 r3 and ADR-004 r2 accepted on 04/12/2026. ADR-002 r3, ADR-005 r2, ADR-006 r2, ADR-008, ADR-009 r2 and ADR-010 still need a team decision. | Open |
 
 ## Change log
 
 | Version | When | Change | Why |
 |---|---|---|---|
-| v1 | 2026-11-19 | Web app, Order service, Clinical data service, Forecast service, Inventory service, Scheduler, BMS adapter, Notification adapter, NBSP database; ADR-001 to ADR-007 | First version from CVCA, Context Diagram and Use Case Diagram |
-| v2 | 2026-11-22 to 2026-11-29 | ADR files added under `adr/`; ADR-002 amended (NBSP signs users in itself); decision-log references (D-xx) replaced by ADR and W0 references; StR-08 removed | ADRs moved to their own files; decision log retired |
-| v3 | 2026-11-29 | Functions renamed `SF-xx` and traced to W1 FRs; StR-09, StR-10, SyR-15 to SyR-18 and NFR table added; Access and Audit module added; hospital inventory assigned to the Inventory service; Scheduler also runs Overdue and cut-off; Open points brought in line with Context v4.1 and given a status; ADR-008, ADR-009, ADR-010 added (Proposed); every ADR given alternatives and a revision history | Architecture review of 2026-11-29 |
-| v4 | 2026-12-04 | NBSP only reads the BMS (StR-06, SyR-04, NFR-03, SF-04; ADR-003 r3, ADR-009 r2); stock count added to SyR-05 and SF-06; StR-09 split into a legal part and an NBC traceability part; SyR-08 and SyR-16 completed; SyR-18 and SF-19 withdrawn; threshold check called by the sync (SF-15); ADR-004 r2 accepted; open points 1 and 8 to 13 closed | Review of all documents against the frozen use cases, SDs and ADs |
-| v4.1 | 2026-12-04 | Plan-deadline flag run and draft retry added to SyR-16, SF-10 and the Scheduler; SF-11 started by the Finalised period; NFR-08 by hand while FR-04-05 (Could) is not built; SyR-01 bag volume; administrator script in SF-18 | Logic review of the same day (W1 FR-03-02, FR-03-05, FR-03-08) |
+| v1 | 19/11/2026 | Web app, Order service, Clinical data service, Forecast service, Inventory service, Scheduler, BMS adapter, Notification adapter, NBSP database; ADR-001 to ADR-007 | First version from CVCA, Context Diagram and Use Case Diagram |
+| v2 | 22/11/2026 to 29/11/2026 | ADR files added under `adr/`; ADR-002 amended (NBSP signs users in itself); decision-log references (D-xx) replaced by ADR and W0 references; StR-08 removed | ADRs moved to their own files; decision log retired |
+| v3 | 29/11/2026 | Functions renamed `SF-xx` and traced to W1 FRs; StR-09, StR-10, SyR-15 to SyR-18 and NFR table added; Access and Audit module added; hospital inventory assigned to the Inventory service; Scheduler also runs Overdue and cut-off; Open points brought in line with Context v4.1 and given a status; ADR-008, ADR-009, ADR-010 added (Proposed); every ADR given alternatives and a revision history | Architecture review of 29/11/2026 |
+| v4 | 04/12/2026 | NBSP only reads the BMS (StR-06, SyR-04, NFR-03, SF-04; ADR-003 r3, ADR-009 r2); stock count added to SyR-05 and SF-06; StR-09 split into a legal part and an NBC traceability part; SyR-08 and SyR-16 completed; SyR-18 and SF-19 withdrawn; threshold check called by the sync (SF-15); ADR-004 r2 accepted; open points 1 and 8 to 13 closed | Review of all documents against the frozen use cases, SDs and ADs |
+| v4.1 | 04/12/2026 | Plan-deadline flag run and draft retry added to SyR-16, SF-10 and the Scheduler; SF-11 started by the Finalised period; NFR-08 by hand while FR-04-05 (Could) is not built; SyR-01 bag volume; administrator script in SF-18 | Logic review of the same day (W1 FR-03-02, FR-03-05, FR-03-08) |

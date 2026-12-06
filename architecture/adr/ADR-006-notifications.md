@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Status | Accepted; r2 clarification **Proposed** |
-| Date | 2026-11-19 (architecture v1) |
-| Last revision | r2.1, 2026-12-04 |
+| Date | 19/11/2026 (architecture v1) |
+| Last revision | r2.1, 04/12/2026 |
 | Related | [ADR-004](ADR-004-scheduler.md), [ADR-008](ADR-008-hosting-data-protection.md); SyR-07, SyR-12; NFR-06 |
 
 ## Context
@@ -68,6 +68,6 @@ a sign-in. Failed sends are retried by the adapter and logged.
 
 | Rev | Date | Change |
 |---|---|---|
-| r1 | 2026-11-19 | Decision accepted: notifications in-app and by email. |
-| r2 | 2026-11-29 | **Proposed:** "in-app" defined as the place of each subject (no inbox), email content rule, retry and logging. Title adjusted. Open consequences on the Context Diagram, W1 and W6 marked. Alternatives added. |
-| r2.1 | 2026-12-04 | Table completed (draft not generated, review reminder and deadline notice); "not notified" paragraph with the phone procedure; consequences on the Context Diagram, W1 and W6 closed. Status of r2 unchanged (Proposed). |
+| r1 | 19/11/2026 | Decision accepted: notifications in-app and by email. |
+| r2 | 29/11/2026 | **Proposed:** "in-app" defined as the place of each subject (no inbox), email content rule, retry and logging. Title adjusted. Open consequences on the Context Diagram, W1 and W6 marked. Alternatives added. |
+| r2.1 | 04/12/2026 | Table completed (draft not generated, review reminder and deadline notice); "not notified" paragraph with the phone procedure; consequences on the Context Diagram, W1 and W6 closed. Status of r2 unchanged (Proposed). |

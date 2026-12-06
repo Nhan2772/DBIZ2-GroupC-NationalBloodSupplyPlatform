@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-19 (architecture v1) |
-| Last revision | r3.1, 2026-12-04 (units already in an NBSP shipment are left out at dispatch) |
+| Date | 19/11/2026 (architecture v1) |
+| Last revision | r3.1, 04/12/2026 (units already in an NBSP shipment are left out at dispatch) |
 | Related | [ADR-004](ADR-004-scheduler.md), [ADR-009](ADR-009-bms-failure-emergency-fallback.md); SyR-04, SyR-13; NFR-03 |
 
 ## Context
@@ -74,7 +74,7 @@ supplier and a new revision of UC-08.
 
 | Rev | Date | Change |
 |---|---|---|
-| r1 | 2026-11-19 | Decision accepted; timeout, idempotency key and release rule added before 2026-11-22. |
-| r2 | 2026-11-29 | Alternatives added. The note "Context Diagram wording to be corrected" removed: Context v4.1 is corrected. Failure cases handed to ADR-009. Decision unchanged. |
-| r3 | 2026-12-04 | **Accepted:** reservation removed; NBSP only reads the BMS (sync, and direct read at dispatch and at submit), as in the frozen Use Case Diagram, AD-UC-08 and SD-UC-08. Target state recorded. |
-| r3.1 | 2026-12-04 | Clarification, decision unchanged: NBSP leaves out the units already in one of its own shipments, because the BMS lists them as available until the Dept issues them (W0 BR-04, W1 FR-01-03); snapshot lag recorded as a known limitation. |
+| r1 | 19/11/2026 | Decision accepted; timeout, idempotency key and release rule added before 22/11/2026. |
+| r2 | 29/11/2026 | Alternatives added. The note "Context Diagram wording to be corrected" removed: Context v4.1 is corrected. Failure cases handed to ADR-009. Decision unchanged. |
+| r3 | 04/12/2026 | **Accepted:** reservation removed; NBSP only reads the BMS (sync, and direct read at dispatch and at submit), as in the frozen Use Case Diagram, AD-UC-08 and SD-UC-08. Target state recorded. |
+| r3.1 | 04/12/2026 | Clarification, decision unchanged: NBSP leaves out the units already in one of its own shipments, because the BMS lists them as available until the Dept issues them (W0 BR-04, W1 FR-01-03); snapshot lag recorded as a known limitation. |

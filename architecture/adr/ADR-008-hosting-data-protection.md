@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Status | **Proposed** |
-| Date | 2026-11-29 (architecture v3) |
+| Date | 29/11/2026 (architecture v3) |
 | Related | [ADR-002](ADR-002-identity-provider.md), [ADR-005](ADR-005-forecast-model-outside.md), [ADR-006](ADR-006-notifications.md), [ADR-007](ADR-007-modular-monolith.md); StR-09; NFR-01, NFR-04 to NFR-07 |
 
 ## Context
@@ -14,7 +14,7 @@
   staff (names, contact phone, email, sign-in records) and health-related operational data (blood
   usage, discards, planned demand). It keeps no patient-identifying data (BR-11).
 - Personal data processing in Viet Nam is governed by the Law on Personal Data Protection
-  No. 91/2025/QH15 and Decree 356/2025/ND-CP, both in force from 2026-01-01 (Decree 356 replaces
+  No. 91/2025/QH15 and Decree 356/2025/ND-CP, both in force from 01/01/2026 (Decree 356 replaces
   Decree 13/2023/ND-CP).
 - NBSP must reach the Blood Management Software inside NBC, run batch containers for the forecast
   model ([ADR-005](ADR-005-forecast-model-outside.md)) and stay available for Emergency requests
@@ -62,4 +62,4 @@
 
 | Rev | Date | Change |
 |---|---|---|
-| r1 | 2026-11-29 | **Proposed** in architecture v3. |
+| r1 | 29/11/2026 | **Proposed** in architecture v3. |

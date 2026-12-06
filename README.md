@@ -171,9 +171,9 @@ This section is an **audit snapshot of `main`**, updated on 4 December 2026 for 
 | Project | `project/project-brief.md` | Present. There is no separate decision log: decisions live in the W0 business rules, W1 acceptance criteria, the ADRs and the resolved open questions of each document. |
 | Context | `context/cvca.md`, `context/context-diagram.md` | Present. |
 | Use cases | `use-case/use-case-diagram.md`, `SD-UC-01.md` through `SD-UC-17.md` | Present; diagram content still needs normal review and trace checks. |
-| Architecture | `architecture/architecture.md` | Present (v4, 2026-12-04). Decisions are listed in Architecture §5, one file each in `architecture/adr/` (ADR-001 to ADR-010). |
+| Architecture | `architecture/architecture.md` | Present (v4, 04/12/2026). Decisions are listed in Architecture §5, one file each in `architecture/adr/` (ADR-001 to ADR-010). |
 | Function List | W0, W1, W2, W4, W5, W6 | All six current filenames exist as mapped in section 2. **W4 effective priorities** govern scope. |
-| Activity diagrams | `activity-index.md` and **10 `AD-UC-xx.md` files** | Present. The Activity Index findings, priorities (initial and effective) and object states were brought in line with W0/W1/W4 on 2026-12-04. |
+| Activity diagrams | `activity-index.md` and **10 `AD-UC-xx.md` files** | Present. The Activity Index findings, priorities (initial and effective) and object states were brought in line with W0/W1/W4 on 04/12/2026. |
 | External design | `usage-flow.md`, `screen-list.md`, `screen-transition.md`, `ui-conventions.md` | Present; Screen List declares **12 screens** (`S-F03-01` withdrawn on 21/11/2026 and merged into `S-F02-01`). Updated 04/12/2026. |
 | Screen Specs | **12 screen folders** with Screen Specs and `img/` | One spec for each of the 12 screens; `S-F03-01` is withdrawn, so no folder is expected. Existing screens may be drafts and require final review. |
 | Screen Spec filenames | `screens/S-FXX-NN/screen-spec-S-FXX-NN.md` | All 12 screen folders, specs and images use the uppercase Screen ID (renamed 06/12/2026). |

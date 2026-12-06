@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Status | Accepted; r2 amendment **Proposed** |
-| Date | 2026-11-19 (architecture v1) |
-| Last revision | r2, 2026-11-29 |
+| Date | 19/11/2026 (architecture v1) |
+| Last revision | r2, 29/11/2026 |
 | Related | [ADR-004](ADR-004-scheduler.md), [ADR-007](ADR-007-modular-monolith.md); SyR-08 |
 
 ## Context
@@ -66,7 +66,7 @@ to review.
 
 | Rev | Date | Change |
 |---|---|---|
-| r1 | 2026-11-19 | Decision accepted. |
-| r2 | 2026-11-29 | **Proposed:** package runs as a versioned batch container with a fixed contract, outside the deployable; activation rule. Alternatives added. |
-| r2.1 | 2026-12-04 | Package contract aligned with W1 FR-03-05 (period data except Excluded records, NBC-wide values, skipped hospitals); period length per blood product. Status of r2 unchanged (Proposed). |
-| r2.2 | 2026-12-04 | Input of the package contract refers to the definition of the demand data of a period in W0 BR-11; the look-back on usage history is decided inside the package. Status of r2 unchanged (Proposed). |
+| r1 | 19/11/2026 | Decision accepted. |
+| r2 | 29/11/2026 | **Proposed:** package runs as a versioned batch container with a fixed contract, outside the deployable; activation rule. Alternatives added. |
+| r2.1 | 04/12/2026 | Package contract aligned with W1 FR-03-05 (period data except Excluded records, NBC-wide values, skipped hospitals); period length per blood product. Status of r2 unchanged (Proposed). |
+| r2.2 | 04/12/2026 | Input of the package contract refers to the definition of the demand data of a period in W0 BR-11; the look-back on usage history is decided inside the package. Status of r2 unchanged (Proposed). |

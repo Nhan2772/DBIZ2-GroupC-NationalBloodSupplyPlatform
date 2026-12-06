@@ -118,7 +118,7 @@ flowchart LR
   late -->|"[session expired]"| S04_01
 ```
 
-NBC Operations shares S-F02-02 with the Dept (decided 2026-11-06); the screen is owned in section 2. The alert (UC-11) is a notification with no screen of its own, so the entry point "Below-threshold alert received" leads to S-F02-02. The review-deadline notice (FR-03-06) leads to S-F03-05, which shows the last approved forecast of an earlier period, labelled as such, while the new one is not published (FR-03-07).
+NBC Operations shares S-F02-02 with the Dept (decided 06/11/2026); the screen is owned in section 2. The alert (UC-11) is a notification with no screen of its own, so the entry point "Below-threshold alert received" leads to S-F02-02. The review-deadline notice (FR-03-06) leads to S-F03-05, which shows the last approved forecast of an earlier period, labelled as such, while the new one is not published (FR-03-07).
 
 ## Checks
 

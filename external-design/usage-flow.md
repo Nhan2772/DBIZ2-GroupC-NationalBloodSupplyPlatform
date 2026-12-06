@@ -9,7 +9,7 @@
 | Date | 04/12/2026 (v2.3: 20/11/2026) |
 | Sources | W0 Table 1 (use case inventory); Use Case Diagram; W1 Function List; W4 effective priorities; AD-UC-01, AD-UC-04, AD-UC-05, AD-UC-08 (v0.7.2), AD-UC-11 (v1.1), AD-UC-13 (v0.10.3), AD-UC-14 (v1.1.1), AD-UC-15 (v1.4.1), AD-UC-17 (v0.5.2); W0 BR-04, BR-11, BR-12 and Table 3; ADR-003, ADR-009; NBC Forecasting Operations usage flow v0.3 (UC-13, UC-15); `screen-list.md` (12 screens); `activity/activity-index.md` |
 
-Actor names, decided 2026-11-06: "NBC Staff" is split into the **NBC Blood Storage and Distribution Department** (short name "the Dept") and the **Operations (Forecast) side**: NBC Forecasting Analyst and NBC Operations. The Forecasting Analyst flows come from the Forecasting workstream file (v0.3). Sign in (UC-06 for Hospital Staff, UC-12 for NBC users) is one shared screen, `S-F04-01`. NBC Operations also uses UC-09 and UC-11 (decided 2026-11-06), so the screen S-F02-02 is shared: it is owned in the Dept flows and the Operations flows refer to it. The below-threshold alert (UC-11) has no screen of its own: it is sent by email to the Dept and NBC Operations, and S-F02-02 shows a banner and a below-threshold label on the affected blood types (see `screen-list.md`). Hospital Staff also uses UC-09 (S-F02-02).
+Actor names, decided 06/11/2026: "NBC Staff" is split into the **NBC Blood Storage and Distribution Department** (short name "the Dept") and the **Operations (Forecast) side**: NBC Forecasting Analyst and NBC Operations. The Forecasting Analyst flows come from the Forecasting workstream file (v0.3). Sign in (UC-06 for Hospital Staff, UC-12 for NBC users) is one shared screen, `S-F04-01`. NBC Operations also uses UC-09 and UC-11 (decided 06/11/2026), so the screen S-F02-02 is shared: it is owned in the Dept flows and the Operations flows refer to it. The below-threshold alert (UC-11) has no screen of its own: it is sent by email to the Dept and NBC Operations, and S-F02-02 shows a banner and a below-threshold label on the affected blood types (see `screen-list.md`). Hospital Staff also uses UC-09 (S-F02-02).
 
 ## Before you draw: is Lesson 4 still true?
 
@@ -19,7 +19,7 @@ Actor names, decided 2026-11-06: "NBC Staff" is split into the **NBC Blood Stora
 |---|---|---|---|
 | 1 | UC-17 Synchronise NBC Inventory (time, external system BMS) exists; UC-11 is called at its end. | This file | Done |
 | 2 | "NBC Staff" is split. Texts that still say "NBC Staff": UC list rows UC-07 to UC-12; W1 EARS of FR-01-02, FR-01-03, FR-02-03, FR-02-04, FR-04-02. The AD files are fixed. | UC list, W1, Use Case Diagram, Context Diagram | Done (checked 21/11/2026: W0 Table 1, W1 EARS, Use Case Diagram and Context Diagram v4 use the split names) |
-| 3 | Thresholds are loaded at deployment and never change (decided 2026-11-06): no use case, no screen. The Context Diagram still shows NBC Operations "configure thresholds": remove or reword it. Add the assumption to the UC list. | Context Diagram, UC list assumptions | Done (checked 21/11/2026: Context Diagram v4 has no "configure thresholds"; W0 Table 3 records threshold configuration as Won't-have) |
+| 3 | Thresholds are loaded at deployment and never change (decided 06/11/2026): no use case, no screen. The Context Diagram still shows NBC Operations "configure thresholds": remove or reword it. Add the assumption to the UC list. | Context Diagram, UC list assumptions | Done (checked 21/11/2026: Context Diagram v4 has no "configure thresholds"; W0 Table 3 records threshold configuration as Won't-have) |
 | 4 | NBC Operations also receives alerts (UC-11) and views the inventory dashboard (UC-09). UC-10 stays with the Dept. Update the UC list actors: UC-09 = Dept, NBC Operations, Hospital Staff; UC-11 = Dept, NBC Operations; EARS of FR-02-04 ("responsible NBC Staff"). | UC list, Use Case Diagram, FR-02-04 | Done (checked 21/11/2026: W0 Table 1 UC-09 and UC-11 actors, Use Case Diagram, W1 FR-02-04 name both recipients) |
 | 5 | AD-UC-08 revised to v0.4 (one approve-and-dispatch action, BMS lane, shortage blocks dispatch, no "not approved" branch). W1 FR-01-03 needs the two proposed IF clauses; FR-01-04 and UC-02 should say "dispatched", not "approved". | W1 FR-01-03, FR-01-04, UC-02 | W1 part Done (checked 21/11/2026: FR-01-03 has the IF clauses, FR-01-04 says "dispatched"). The "not approved" part is superseded: AD-UC-08 v0.5 adds Not approved with a reason (FR-01-09); see Dept Flow 1 |
 
@@ -203,7 +203,7 @@ flowchart LR
 | 1 | UC-12 Sign in with NBC account | "not needed" (as in the Dept Flow 1) | S-F04-01 |
 | 2 | UC-09 View Inventory Dashboard | "later" (Should) | S-F02-02 |
 
-NBC Operations also receives the alert (UC-11, decided 2026-11-06). When the person arrives because of an alert, the flow continues at step 2. UC-11 is not a box because the system triggers it, and it has no screen (it is a notification).
+NBC Operations also receives the alert (UC-11, decided 06/11/2026). When the person arrives because of an alert, the flow continues at step 2. UC-11 is not a box because the system triggers it, and it has no screen (it is a notification).
 
 ## Use cases without a flow
 

@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Status | **Proposed** |
-| Date | 2026-11-29 (architecture v3) |
+| Date | 29/11/2026 (architecture v3) |
 | Related | [ADR-002](ADR-002-identity-provider.md), [ADR-007](ADR-007-modular-monolith.md); SyR-03, SyR-05, SyR-14, SyR-15 |
 
 ## Context
@@ -67,5 +67,5 @@ Architecture v2 left three responsibilities without a clear owner:
 
 | Rev | Date | Change |
 |---|---|---|
-| r1 | 2026-11-29 | **Proposed** in architecture v3. |
-| r1.1 | 2026-12-04 | Inventory service also owns the stock-count adjustments (FR-02-07). Status unchanged (Proposed). |
+| r1 | 29/11/2026 | **Proposed** in architecture v3. |
+| r1.1 | 04/12/2026 | Inventory service also owns the stock-count adjustments (FR-02-07). Status unchanged (Proposed). |

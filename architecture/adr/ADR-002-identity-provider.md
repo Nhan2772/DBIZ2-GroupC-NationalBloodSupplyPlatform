@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Status | Accepted (amended for release 1); r3 amendment **Proposed** |
-| Date | 2026-11-19 (architecture v1) |
-| Last revision | r3, 2026-11-29 |
+| Date | 19/11/2026 (architecture v1) |
+| Last revision | r3, 29/11/2026 |
 | Related | [ADR-008](ADR-008-hosting-data-protection.md), [ADR-010](ADR-010-module-ownership.md); SyR-14, SyR-17; NFR-05 |
 
 ## Context
@@ -50,7 +50,7 @@ stays a later option.
 - Hospital and NBC accounts share the sign-in screen S-F04-01 (UC-06, UC-12).
 - Account administration, password reset and configuration values have no screen in release 1
   (W0 Table 3): they are done with an administrator script, costed in W1 FR-04-02-BE
-  ([Architecture §6](../architecture.md#6-open-points), point 8, closed 2026-12-04). Administration
+  ([Architecture §6](../architecture.md#6-open-points), point 8, closed 04/12/2026). Administration
   delegated to each hospital is left to a later release.
 - Moving to an external identity provider later needs a new ADR that supersedes this one. Keeping
   roles and data scope inside NBSP (not in the identity provider) makes that move smaller.
@@ -59,7 +59,7 @@ stays a later option.
 
 | Rev | Date | Change |
 |---|---|---|
-| r1 | 2026-11-19 | Decision taken with architecture v1. The original wording is not kept in the repository. |
-| r2 | before 2026-11-22 | Amended for release 1: NBSP signs users in itself; accounts are created by an NBSP administrator; external identity provider becomes a later option. |
-| r3 | 2026-11-29 | **Proposed:** module ownership, password and session rules, administrator tool for accounts and reset. Alternatives added. |
-| r3.1 | 2026-12-04 | Consequence on account administration updated: Won't-have screen, administrator tool (W0 Table 3). Status of r3 unchanged (Proposed). |
+| r1 | 19/11/2026 | Decision taken with architecture v1. The original wording is not kept in the repository. |
+| r2 | before 22/11/2026 | Amended for release 1: NBSP signs users in itself; accounts are created by an NBSP administrator; external identity provider becomes a later option. |
+| r3 | 29/11/2026 | **Proposed:** module ownership, password and session rules, administrator tool for accounts and reset. Alternatives added. |
+| r3.1 | 04/12/2026 | Consequence on account administration updated: Won't-have screen, administrator tool (W0 Table 3). Status of r3 unchanged (Proposed). |

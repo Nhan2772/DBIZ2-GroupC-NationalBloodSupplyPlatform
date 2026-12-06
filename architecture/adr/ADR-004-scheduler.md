@@ -4,9 +4,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted (r2 accepted 2026-12-04) |
-| Date | 2026-11-19 (architecture v1) |
-| Last revision | r2.3, 2026-12-04 |
+| Status | Accepted (r2 accepted 04/12/2026) |
+| Date | 19/11/2026 (architecture v1) |
+| Last revision | r2.3, 04/12/2026 |
 | Related | [ADR-003](ADR-003-bms-integration.md), [ADR-005](ADR-005-forecast-model-outside.md), [ADR-009](ADR-009-bms-failure-emergency-fallback.md); SyR-13, SyR-16 |
 
 ## Context
@@ -27,7 +27,7 @@ Scheduler only retries it after a failure (item 4). The threshold check in the I
 called by the sync itself, in the same run, after each valid sync (SD-UC-11, SD-UC-17); it is not
 a separate Scheduler job.
 
-**r2 amendment (Accepted 2026-12-04).** The Scheduler also starts:
+**r2 amendment (Accepted 04/12/2026).** The Scheduler also starts:
 
 1. the **Overdue check** in the Forecast service at each verification deadline (FR-03-04);
 2. the **cut-off job** in the Forecast service at the forecast cut-off, which excludes unresolved
@@ -67,8 +67,8 @@ row in the database).
 
 | Rev | Date | Change |
 |---|---|---|
-| r1 | 2026-11-19 | Decision accepted: sync, threshold check, draft forecast. Overdue and cut-off named only as candidates. |
-| r2 | 2026-11-29 | **Proposed:** Overdue check, cut-off job and reservation reconciliation added as Scheduler jobs; job rules (idempotent, logged, single instance). Alternatives added. |
-| r2.1 | 2026-12-02 | **Proposed:** forecast review reminder added as a Scheduler job (item 4). |
-| r2.2 | 2026-12-04 | r2 **accepted** (the frozen SD-UC-13 and SD-UC-14 and W1 FR-03-04, FR-03-06, FR-03-08 rely on it). Reservation reconciliation withdrawn (ADR-003 r3, ADR-009 r2). Threshold check described as called by the sync in the same run. |
-| r2.3 | 2026-12-04 | Draft forecast described as a job started by the Finalised period, not by time; draft retry (item 4) and plan-deadline flag run (item 5) added. |
+| r1 | 19/11/2026 | Decision accepted: sync, threshold check, draft forecast. Overdue and cut-off named only as candidates. |
+| r2 | 29/11/2026 | **Proposed:** Overdue check, cut-off job and reservation reconciliation added as Scheduler jobs; job rules (idempotent, logged, single instance). Alternatives added. |
+| r2.1 | 02/12/2026 | **Proposed:** forecast review reminder added as a Scheduler job (item 4). |
+| r2.2 | 04/12/2026 | r2 **accepted** (the frozen SD-UC-13 and SD-UC-14 and W1 FR-03-04, FR-03-06, FR-03-08 rely on it). Reservation reconciliation withdrawn (ADR-003 r3, ADR-009 r2). Threshold check described as called by the sync in the same run. |
+| r2.3 | 04/12/2026 | Draft forecast described as a job started by the Finalised period, not by time; draft retry (item 4) and plan-deadline flag run (item 5) added. |
