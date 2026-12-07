@@ -14,7 +14,7 @@
 | Failure end state(s) | The shipment is not Dispatched: the confirmation is rejected, nothing changes (FR-01-07). |
 | FRs covered | `FR-01-05` · `FR-01-07` |
 | Business rules applied | BR-03 (confirm only a Dispatched shipment, only once) |
-| Version / status | v0.2 · Draft (02/12/2026: Q1 closed by FR-01-07; header, screens and verification log aligned with SD-UC-03) |
+| Version / status | v0.2 · Reviewed (02/12/2026: Q1 closed by FR-01-07; header, screens and verification log aligned with SD-UC-03) |
 | Author | Vu Thanh Nhan |
 
 ## 1. Diagram

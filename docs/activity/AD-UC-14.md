@@ -14,8 +14,8 @@
 | Failure end state(s) | (a) A correction or supplement has no value or note: nothing is saved, the entered data is kept on screen and the request stays Open. (b) The deadline passes without a response: the request is Overdue, the Analyst is notified that there is no response and the hospital can no longer respond. |
 | FRs covered | `FR-03-04` · `FR-04-04` |
 | Business rules applied | BR-11 (the response deadline is at the latest the forecast cut-off of the period; the duration itself is configuration, W0 Table 3) |
-| Version / status | v1.1.1 · Draft (04/12/2026, text only, no node or flow changed: open question 6 resolved, deadline at the latest the forecast cut-off (W0 BR-11)) |
-| Author | Phung Duc Minh |
+| Version / status | v1.1.1 · Reviewed (04/12/2026, text only, no node or flow changed: open question 6 resolved, deadline at the latest the forecast cut-off (W0 BR-11)) |
+| Author | Le Thanh Nga |
 
 ## 1. Diagram
 

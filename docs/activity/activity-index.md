@@ -23,23 +23,23 @@ covers two use cases.
 
 | Use case | Name | Feature | Initial priority (W1) | Effective priority (W4) | Activity diagram | Status | Reason if not needed |
 |---|---|---|---|---|---|---|---|
-| UC-01 | Request Blood Provision | F-01 | Must | Must | AD-UC-01.md | v0.5.1 Draft |  |
+| UC-01 | Request Blood Provision | F-01 | Must | Must | AD-UC-01.md | v0.5.1 Reviewed |  |
 | UC-02 | View Shipment Details | F-01 | Must | Must | not needed |  | Read-only display; no decision, one lane |
-| UC-03 | Confirm Blood Received | F-01 | Must | Must | AD-UC-03.md | v0.2 Draft |  |
-| UC-04 | Record Blood Usage | F-02 | Must | Must | AD-UC-04.md | v0.3.1 Draft |  |
-| UC-05 | Log Surgical Schedules with Blood Demand | F-03 | Must | Could | AD-UC-05.md | v0.3.2 Draft |  |
+| UC-03 | Confirm Blood Received | F-01 | Must | Must | AD-UC-03.md | v0.2 Reviewed |  |
+| UC-04 | Record Blood Usage | F-02 | Must | Must | AD-UC-04.md | v0.3.1 Reviewed |  |
+| UC-05 | Log Surgical Schedules with Blood Demand | F-03 | Must | Could | AD-UC-05.md | v0.3.2 Reviewed |  |
 | UC-06 | Sign in with Hospital account | F-04 | Must | Must | not needed |  | Same sign-in for every flow, no business decision |
 | UC-07 | View Request Queue | F-01 | Must | Must | not needed |  | Single display step |
-| UC-08 | Approve & Dispatch Blood Order | F-01 | Must | Must | AD-UC-08.md | v0.7.2 Draft |  |
+| UC-08 | Approve & Dispatch Blood Order | F-01 | Must | Must | AD-UC-08.md | v0.7.2 Reviewed |  |
 | UC-09 | View Inventory Dashboard | F-02 | Must | Should | not needed |  | Single display step |
 | UC-10 | View Near-Expiry Blood Units | F-02 | Should | Could | not needed |  | Should priority; one lane; only a list or empty-list display |
-| UC-11 | Receive Below-Threshold Alert | F-02 | Must | Could | AD-UC-11.md | v1.1 Draft |  |
+| UC-11 | Receive Below-Threshold Alert | F-02 | Must | Could | AD-UC-11.md | v1.1 Reviewed |  |
 | UC-12 | Sign in with NBC account | F-04 | Must | Must | not needed |  | Same sign-in for every flow, no business decision |
-| UC-13 | Validate Clinical Demand Data | F-03 | Must | Must (FR-03-08; FR-03-02, FR-03-03 Should) | AD-UC-13.md | v0.10.3 Draft |  |
-| UC-14 | Respond to Data Verification Request | F-03 | Must | Could | AD-UC-14.md | v1.1.1 Draft |  |
-| UC-15 | Review and Approve Blood Forecast | F-03 | Must | Must | AD-UC-15.md | v1.4.1 Draft |  |
+| UC-13 | Validate Clinical Demand Data | F-03 | Must | Must (FR-03-08; FR-03-02, FR-03-03 Should) | AD-UC-13.md | v0.10.3 Reviewed |  |
+| UC-14 | Respond to Data Verification Request | F-03 | Must | Could | AD-UC-14.md | v1.1.1 Reviewed |  |
+| UC-15 | Review and Approve Blood Forecast | F-03 | Must | Must | AD-UC-15.md | v1.4.1 Reviewed |  |
 | UC-16 | View Validated Blood Forecast | F-03 | Must | Must | not needed |  | Single display step |
-| UC-17 | Synchronise NBC Inventory | F-02 | Must | Must | AD-UC-17.md | v0.5.2 Draft |  |
+| UC-17 | Synchronise NBC Inventory | F-02 | Must | Must | AD-UC-17.md | v0.5.2 Reviewed |  |
 
 UC-17 is time-triggered and its function FR-02-05 is Must (W1), so it has a diagram. UC-05, UC-11 and UC-14 keep their diagrams although their effective priority is Could: the rule uses the initial priority, and the diagrams were drawn before W4. The effective priority of a use case is the highest effective priority of its functions.
 

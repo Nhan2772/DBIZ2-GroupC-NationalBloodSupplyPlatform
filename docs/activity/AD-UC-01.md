@@ -14,7 +14,7 @@
 | Failure end state(s) | None in this flow: invalid input is rejected with reasons and the flow returns to validation until the input is valid. Abandoning the request is not modeled (no FR covers it). |
 | FRs covered | `FR-01-01` · `FR-01-06` |
 | Business rules applied | BR-01 (valid blood type, blood product, bag volume, urgency, quantity), BR-10 (needed-by date and time, contact name and phone, optional reason, maximum quantity) |
-| Version / status | v0.5.1 · Draft (04/12/2026, text only, no node or flow changed: bag volume in a1 and the tests; open question 1 resolved by BR-10) |
+| Version / status | v0.5.1 · Reviewed (04/12/2026, text only, no node or flow changed: bag volume in a1 and the tests; open question 1 resolved by BR-10) |
 | Author | Vu Thanh Nhan |
 
 ## 1. Diagram

@@ -14,7 +14,7 @@
 | Failure end state | The Blood Management Software reports fewer available units than requested: the request is `Not approved` with reason "No eligible stock" and the number of eligible units (FR-01-08). |
 | FRs covered | FR-01-03, FR-01-08, FR-01-09 |
 | Business rules applied | BR-02 (Not approved with a reason), BR-04 (no partial dispatch), BR-09 |
-| Version / status | v0.7.2 · Draft (04/12/2026, text only, no node or flow changed: open question 4 resolved, h1 = UC-01 / FR-01-01 / S-F01-01) |
+| Version / status | v0.7.2 · Reviewed (04/12/2026, text only, no node or flow changed: open question 4 resolved, h1 = UC-01 / FR-01-01 / S-F01-01) |
 | Author | Dao Bich Hang |
 
 ## 1. Diagram

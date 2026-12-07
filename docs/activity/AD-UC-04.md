@@ -14,7 +14,7 @@
 | Failure end state(s) | None in this flow: a record that is invalid or exceeds the inventory is rejected with a reason and the flow returns to the check until the record is accepted. Abandoning the record is not modeled (no FR covers it). |
 | FRs covered | `FR-02-01` · `FR-02-06` |
 | Business rules applied | BR-09 (FEFO: a Discarded record with reason Expired deducts expired lots, every other record deducts lots not expired on the usage date, earliest expiry first) · BR-12 (valid values) |
-| Version / status | v0.3.1 · Draft (04/12/2026, text only, no node or flow changed: Q2 resolved by BR-12; FEFO note and tests follow BR-09; precondition with go-live fallback) |
+| Version / status | v0.3.1 · Reviewed (04/12/2026, text only, no node or flow changed: Q2 resolved by BR-12; FEFO note and tests follow BR-09; precondition with go-live fallback) |
 | Author | Nguyen Minh Anh |
 
 ## 1. Diagram
