@@ -15,7 +15,7 @@
 | FRs covered | `FR-03-02` · `FR-03-03` · `FR-03-08` · `FR-04-04` · cross-reference `FR-03-04` (UC-14) · `FR-04-03` not drawn (precondition, non-countable) |
 | Business rules applied | BR-08 (a flagged record still unresolved at the forecast cut-off is excluded and flagged) · BR-11 (demand data of a period, plan deadline, forecast cut-off). Initial anomaly detection rules from the UC list: Missing Data, Invalid Value, Spike, Inconsistency, Duplicate, Late Entry (no BR IDs yet for these rules; final rules are open question 2). One verification request per record (proposed, open question 12) |
 | Version / status | v0.10.3 · Draft (04/12/2026, text only, no node or flow changed: open question 15 resolved, verification deadline at the latest the cut-off (W0 BR-11)) |
-| Author | Phung Duc Minh (Project Brief) |
+| Author | Phung Duc Minh |
 
 ## 1. Diagram
 
