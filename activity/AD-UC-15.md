@@ -15,7 +15,7 @@
 | FRs covered | `FR-03-05` · `FR-03-06` · `FR-04-04` · `FR-04-03` not drawn (precondition, non-countable) |
 | Business rules applied | BR-07 (only approved items are published; each publication is a new version, earlier versions kept) · BR-11 (the draft uses the demand data of the period, FR-03-05) |
 | Version / status | v1.4.1 · Draft (04/12/2026, text only: open question 3 resolved, draft retry after a model error) |
-| Author | Dao Bich Hang (Project Brief) |
+| Author | Dao Bich Hang |
 
 ## 1. Diagram
 
