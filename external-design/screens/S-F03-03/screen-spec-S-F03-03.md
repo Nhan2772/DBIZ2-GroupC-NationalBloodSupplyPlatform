@@ -12,7 +12,7 @@
 | Sequence diagrams | SD-UC-14 (v2) |
 | Usage flow | Hospital Staff Flow 3 "Respond to a data verification request" (`usage-flow.md` v2.4): verification email from NBC → S-F04-01 (if signed out) → **S-F03-03** |
 | Mockup images | `img/S-F03-03-default.png`, `img/S-F03-03-empty.png`, `img/S-F03-03-loading.png`, `img/S-F03-03-error.png`, `img/S-F03-03-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
-| Frame size | 1440 px wide (desktop, UI conventions §2.1), exported at 2x (2880 px). Height grows with the content: 1455 px (default), 1024 px (empty), 1527 px (loading), 1551 px (error), 1131 px (success); the page scrolls vertically |
+| Frame width | 1440 px wide (desktop, UI conventions §2.1), exported at 2x (2880 px). Height grows with the content: 1455 px (default), 1024 px (empty), 1527 px (loading), 1551 px (error), 1131 px (success); the page scrolls vertically |
 | Figma frame | Not yet in Figma. Draft frames on the design canvas https://claude.ai/artifact/BF77VmyRjL3vdqqTiHCMYU (frames "S-F03-03 · Phản hồi xác minh · 1 to 5") |
 | Version | v2.2, 04/12/2026 (changes at the end of this file) |
 | Status | Draft |

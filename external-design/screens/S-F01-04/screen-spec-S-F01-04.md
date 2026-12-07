@@ -11,9 +11,9 @@
 | Activity diagrams | AD-UC-08 v0.7.2, SD-UC-08 v4.2 (checked against this spec on 04/12/2026) |
 | Usage flow | NBC Dept Flow 1 "Fulfil hospital blood requests": S-F01-03 → **S-F01-04** → S-F01-03 |
 | Mockup images | `img/S-F01-04-default.png`, `img/S-F01-04-empty.png`, `img/S-F01-04-loading-opening.png`, `img/S-F01-04-loading-dispatch.png`, `img/S-F01-04-loading-not-approve.png`, `img/S-F01-04-error-invalid-eta.png`, `img/S-F01-04-error-insufficient-stock.png` (insufficient stock), `img/S-F01-04-error-unit-taken.png`, `img/S-F01-04-error-not-pending.png`, `img/S-F01-04-error-bms-open.png`, `img/S-F01-04-error-bms-submit.png`, `img/S-F01-04-error-shipment-not-saved.png`, `img/S-F01-04-error-uncertain-result.png`, `img/S-F01-04-success-dispatched.png`, `img/S-F01-04-success-not-approved.png`, `img/S-F01-04-default-modal-confirm.png`, `img/S-F01-04-default-modal-not-approve.png`, `img/S-F01-04-error-insufficient-stock-modal-not-approve.png`; numbered: the same names ending in `-numbered.png` (section 2) |
-| Frame size | 1440 px wide (desktop, UI conventions §2.1), 1024 px high in all states |
-| Source of the mockup | `nbsp-ui-mockups.html` v4 (06/12/2026), tab "S-F01-04" (15 states; after a confirm the demo shows the matching loading state, then the success state; the two modals open from the buttons, and "Xác nhận không phê duyệt" leads to the state "Success: không phê duyệt" with the reason chosen) |
-| Version | v2.4, 06/12/2026 (changes at the end of this file; PNG mockups exported from the HTML v4) |
+| Frame width | 1440 px wide (desktop, UI conventions §2.1), 1024 px high in all states |
+| Figma frame | not used (drawn in HTML) |
+| Version | v2.4, 06/12/2026 (changes at the end of this file; PNG mockups exported from HTML) |
 | Status | Draft |
 
 ## 1. Purpose
@@ -195,7 +195,7 @@ Data groups (W0 Table 4): **Blood request & shipment records** (ILF) and **NBC i
 
 ## Completion checklist
 
-- [x] The mockup images are separate files, named with the Screen ID, at the frame width. *(exported from `nbsp-ui-mockups.html` v4 on 06/12/2026, 18 images; names follow `S-F01-04-[state]-[detail]`)*
+- [x] The mockup images are separate files, named with the Screen ID, at the frame width. *(exported from HTML on 06/12/2026, 18 images; names follow `S-F01-04-[state]-[detail]`)*
 - [x] The numbered images exist, and their numbers match the # column of the element inventory. *(exported from v4 on 06/12/2026)*
 - [x] Every visible element in the mockup appears in the element inventory.
 - [ ] Every colour in the mockup is a design token from ui-conventions.md §6. *(all approved tokens, except the backdrop at 50 %: open question 14)*
@@ -207,14 +207,14 @@ Data groups (W0 Table 4): **Blood request & shipment records** (ILF) and **NBC i
 
 ## Changes in v2.4 (06/12/2026)
 
-- Mockup `nbsp-ui-mockups.html` v4 now carries every text of v2.3 (no "giữ chỗ" left: confirm modal with the unit list, BMS and save errors, decision result) and the bag volume in the request info and the unit table.
+- The HTML mockup now carries every text of v2.3 (no "giữ chỗ" left: confirm modal with the unit list, BMS and save errors, decision result) and the bag volume in the request info and the unit table.
 - Status label of `Not approved` is "Không được phê duyệt" (ui-conventions §1.2, S-F01-02) in elements 9, 19 and 23; question 3 reworded.
 - Not-approve modal (19): "Không còn đủ tồn kho hợp lệ" is offered only when stock is short (insufficient stock, or empty with 0), preselected with N; otherwise only the three FR-01-09 reasons (BR-02, screen-list.md). New SR-014.
 - Shipment summary (21) lists the dispatched unit IDs with bag volume and expiry date, the reminder to issue them in the BMS and "Sao chép mã đơn vị" (W0 Table 3, FR-01-03). New SR-015, interaction 9b.
 - New error state "Blood Management Software not answering when the request opens" (FR-01-03 first read), elements 24 and 25, interaction 9a, SR-013; the former BMS state is named "at submit".
 - Element 10 adds the BR-04 condition "not already in another NBSP shipment" and the column list; element 11 shows the read made at submit after a refused submit; element 13 is disabled when no dispatch is possible; the insufficient-stock reason (14) no longer refers to the periodic sync; the empty state is triggered by the BMS read, not the snapshot.
 - Insufficient stock: unit boxes locked and ETA disabled; the modal preselects the reason.
-- Folder, spec and image names in upper case with the Screen ID, as S-F01-01 and S-F04-01: `S-F01-04/screen-spec-S-F01-04.md`, images `S-F01-04-[state]-[detail]` with `-numbered` for the numbered copy (for example `S-F01-04-error-bms-open-numbered.png`); all 18 images and their numbered copies exported from HTML v4, plus the new modal image for the stock-short case.
+- Folder, spec and image names in upper case with the Screen ID, as S-F01-01 and S-F04-01: `S-F01-04/screen-spec-S-F01-04.md`, images `S-F01-04-[state]-[detail]` with `-numbered` for the numbered copy (for example `S-F01-04-error-bms-open-numbered.png`); all 18 images and their numbered copies exported from HTML, plus the new modal image for the stock-short case.
 - Three states that were only described are now drawn: Loading "opening the request" (element 26, skeletons), Loading "non-approval being recorded" (spinner on element 16, second loading text of element 8) and Error "uncertain result" (status "Chưa xác định", element 27 "Làm mới dữ liệu", interaction 9c). Images `loading-opening`, `loading-dispatch` (was `loading`), `loading-not-approve`, `error-uncertain-result`. "Quay lại hàng đợi" stays enabled while the request opens.
 - Colours follow the tokens approved on 05/12/2026; section 8 rewritten. Question 6 closed; new questions 14 (backdrop token) and 15 (outage wording seen by the hospital).
 
@@ -224,7 +224,7 @@ Data groups (W0 Table 4): **Blood request & shipment records** (ILF) and **NBC i
 - Units are read from the BMS when the screen opens (element 10, sync note 11 reworded); bag volume added to the request info (9) and the unit table (10), BR-01, BR-04.
 - Not-approve modal: "Không còn đủ tồn kho hợp lệ" preselected with the number of eligible units when stock is short (FR-01-08); decision result shows that number and reminds the Dept to phone for Emergency and Urgent requests (W0 Table 3). Questions 8 and 9 closed.
 - BMS not answering: link to the NBC outage procedure for Emergency requests (ADR-009 r2).
-- **To do:** redraw the PNG mockups with the new texts. *(Done in v2.4: exported from HTML v4.)*
+- **To do:** redraw the PNG mockups with the new texts. *(Done in v2.4: exported from HTML.)*
 
 ## Changes in v2.2 (21/11/2026)
 

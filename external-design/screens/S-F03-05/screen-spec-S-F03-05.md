@@ -11,9 +11,9 @@
 | Activity diagrams | none: UC-16 is "not needed", a display step with no decision (`usage-flow.md` v2.4). Sequence: SD-UC-16 |
 | Usage flow | NBC Operations Flow 1 "View the validated forecast" (`usage-flow.md` v2.4): S-F04-01 → **S-F03-05**; menu to S-F02-02 (Flow 2) |
 | Mockup images | `img/S-F03-05-default.png`, `img/S-F03-05-default-one-hospital.png`, `img/S-F03-05-default-previous-period.png`, `img/S-F03-05-default-stale-inventory.png`, `img/S-F03-05-empty.png`, `img/S-F03-05-loading.png`, `img/S-F03-05-error.png`; numbered: the same names ending in `-numbered.png` (section 2) |
-| Frame size | 1440 px wide (desktop, UI conventions §2.1), 1024 px high in all states |
-| Source of the mockup | `nbsp-ui-mockups.html` v4 (06/12/2026), tab "S-F03-05" (states Default, Một bệnh viện, Kỳ trước, Tồn kho chưa cập nhật, Empty, Loading, Error) |
-| Version | v2.1, 06/12/2026 (changes at the end of this file; PNG mockups exported from the HTML v4) |
+| Frame width | 1440 px wide (desktop, UI conventions §2.1), 1024 px high in all states |
+| Figma frame | not used (drawn in HTML) |
+| Version | v2.1, 06/12/2026 (changes at the end of this file; PNG mockups exported from HTML) |
 | Status | Draft |
 
 ## 1. Purpose
@@ -168,7 +168,7 @@ Data groups (W0 Table 4): **Forecast, review & version history** (ILF) and **NBC
 
 ## Completion checklist
 
-- [x] The mockup images are separate files, named with the Screen ID, at the frame width. *(exported from `nbsp-ui-mockups.html` v4 on 06/12/2026; names follow `S-F03-05-[state]-[detail]`)*
+- [x] The mockup images are separate files, named with the Screen ID, at the frame width. *(exported from HTML on 06/12/2026; names follow `S-F03-05-[state]-[detail]`)*
 - [x] The numbered images exist, and their numbers match the # column of the element inventory. *(exported from v4 on 06/12/2026; elements 26 to 29 added in v2.1)*
 - [x] Every visible element in the mockup appears in the element inventory.
 - [x] Every colour in the mockup is a design token from ui-conventions.md §6 (approved 05/12/2026; checked against v4).
@@ -183,7 +183,7 @@ Data groups (W0 Table 4): **Forecast, review & version history** (ILF) and **NBC
 - Previous-period display added (FR-03-07 IF clause, SD-UC-16 v2, ui-conventions §3.2): new variant "Default, previous period", elements 26 (tag "Kỳ trước") and 27 (notice); the empty state now means no approved forecast at all; SR-005 rewritten; the email entry point (FR-03-06) added to section 1.
 - Stale inventory label added (FR-03-07, ui-conventions §1.2, §4.2): new variant "Default, inventory not up to date", elements 28 and 29, SR-010.
 - Forecast period follows BR-11 (release 1: weekly, Monday to Sunday) and is shown as a date range; the list includes the next period even when not yet published (element 11); sample data and question 1 updated; question 2 narrowed to the display format (BR-11 defines the measure); question 4 and question 6 updated.
-- Colours follow the tokens approved on 05/12/2026; section 8 rewritten. Mockup source `nbsp-ui-mockups.html` v4 (two new states); all images exported again.
+- Colours follow the tokens approved on 05/12/2026; section 8 rewritten. Mockup source updated (HTML, two new states); all images exported again.
 - Folder, spec and image names in upper case with the Screen ID, as S-F01-01 and S-F04-01: `S-F03-05/screen-spec-S-F03-05.md`, images `S-F03-05-[state]-[detail]` with `-numbered` for the numbered copy (`default-one-hospital`, `default-previous-period`, `default-stale-inventory`).
 
 ## Changes in v2.0 (21/11/2026)

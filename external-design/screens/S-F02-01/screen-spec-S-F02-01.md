@@ -12,7 +12,7 @@
 | Sequence diagrams | SD-UC-04, SD-UC-05 |
 | Usage flow | Hospital Staff Flow 2 "Record blood usage and planned blood demand" (`usage-flow.md` v2.4): S-F04-01 → **S-F02-01**. The decision "What to record?" is the choice of tab; the loop "More to record?" stays on this screen |
 | Mockup images | `img/S-F02-01-default.png`, `img/S-F02-01-empty.png`, `img/S-F02-01-loading.png`, `img/S-F02-01-error.png`, `img/S-F02-01-success.png`; numbered: the same five names ending in `-numbered.png` (section 2) |
-| Frame size | 1440 px wide (desktop, UI conventions §2.1), exported at 2x (2880 px). Height grows with the content: 1035 px (default), 1298 px (empty), 1368 px (loading), 1127 px (error), 1024 px (success); the page scrolls vertically |
+| Frame width | 1440 px wide (desktop, UI conventions §2.1), exported at 2x (2880 px). Height grows with the content: 1035 px (default), 1298 px (empty), 1368 px (loading), 1127 px (error), 1024 px (success); the page scrolls vertically |
 | Figma frame | Not yet in Figma. Draft frames on the design canvas https://claude.ai/artifact/BF77VmyRjL3vdqqTiHCMYU (frames "S-F02-01 · Sử dụng & nhu cầu máu · 1 to 5") |
 | Version | v2.1, 04/12/2026 (changes at the end of this file; the stock count and reason list are not drawn yet) |
 | Status | Draft |

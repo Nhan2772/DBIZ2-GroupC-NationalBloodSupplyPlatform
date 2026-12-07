@@ -11,9 +11,9 @@
 | Activity diagrams | AD-UC-08 (a pending request is opened from here). UC-07 has no AD: "not needed", a single display step (usage-flow.md) |
 | Usage flow | NBC Dept Flow 1 "Fulfil hospital blood requests" (`usage-flow.md` v2.4): S-F04-01 → **S-F01-03** → S-F01-04 |
 | Mockup images | `img/S-F01-03-default.png`, `img/S-F01-03-empty.png`, `img/S-F01-03-loading.png`, `img/S-F01-03-error.png`, `img/S-F01-03-success-dispatched.png`, `img/S-F01-03-success-not-approved.png`; numbered: the same names ending in `-numbered.png` (section 2) |
-| Frame size | 1440 px wide (desktop, UI conventions §2.1), 1024 px high in all states (the 9-column table fits the 1104 px card without horizontal scroll) |
-| Source of the mockup | `nbsp-ui-mockups.html` v4 (06/12/2026), tab "S-F01-03" |
-| Version | v2.3, 06/12/2026 (changes at the end of this file; PNG mockups exported from the HTML v4) |
+| Frame width | 1440 px wide (desktop, UI conventions §2.1), 1024 px high in all states (the 9-column table fits the 1104 px card without horizontal scroll) |
+| Figma frame | not used (drawn in HTML) |
+| Version | v2.3, 06/12/2026 (changes at the end of this file; PNG mockups exported from HTML) |
 | Status | Draft |
 
 ## 1. Purpose
@@ -151,10 +151,10 @@ Data group (W0 Table 4): **Blood request & shipment records** (ILF).
 
 ## Completion checklist
 
-- [x] The mockup images are separate files, named with the Screen ID, at the frame width. *(exported from `nbsp-ui-mockups.html` v4 on 06/12/2026; names follow `S-F01-03-[state]-[detail]`)*
+- [x] The mockup images are separate files, named with the Screen ID, at the frame width. *(exported from HTML on 06/12/2026; names follow `S-F01-03-[state]-[detail]`)*
 - [x] The numbered images exist, and their numbers match the # column of the element inventory. *(exported from v4 on 06/12/2026)*
 - [x] Every visible element in the mockup appears in the element inventory.
-- [x] Every colour in the mockup is a design token from ui-conventions.md §6 (approved 05/12/2026; checked against `nbsp-ui-mockups.html` v4).
+- [x] Every colour in the mockup is a design token from ui-conventions.md §6 (approved 05/12/2026; checked against the HTML mockup).
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in.
 - [x] Every navigation target is a Screen ID that exists in the Screen List.
@@ -166,7 +166,7 @@ Data group (W0 Table 4): **Blood request & shipment records** (ILF).
 - Colours follow the tokens approved on 05/12/2026 (ui-conventions §6, OQ-08): secondary text #566A60, control and chip borders #7A8C82, disabled #DCE5DE, error banner on error-bg; section 8 rewritten with the new contrast values.
 - Bag volume added to the second line of the "Nhóm máu · chế phẩm" cell (element 12; BR-01, BR-04, ui-conventions §2.2). The "Trạng thái" column is kept: W1 FR-01-02-FE asks for the urgency and status display.
 - Question 8 (automatic refresh, notice of new requests) closed as not in release 1 (team decision 06/12/2026); new open question 9 (needed-by time close or passed); nothing drawn for them.
-- Mockup source `nbsp-ui-mockups.html` v4; all images exported again.
+- Mockup source updated (HTML); all images exported again.
 - Folder, spec and image names in upper case with the Screen ID, as S-F01-01 and S-F04-01: `S-F01-03/screen-spec-S-F01-03.md`, images `S-F01-03-[state]-[detail]` with `-numbered` for the numbered copy; the dispatched success image is now `S-F01-03-success-dispatched.png`.
 
 ## Changes in v2.2 (21/11/2026)
