@@ -15,7 +15,7 @@
 | FRs covered | `FR-03-04` · `FR-04-04` |
 | Business rules applied | BR-11 (the response deadline is at the latest the forecast cut-off of the period; the duration itself is configuration, W0 Table 3) |
 | Version / status | v1.1.1 · Draft (04/12/2026, text only, no node or flow changed: open question 6 resolved, deadline at the latest the forecast cut-off (W0 BR-11)) |
-| Author | Phung Duc Minh (Project Brief) |
+| Author | Phung Duc Minh |
 
 ## 1. Diagram
 
